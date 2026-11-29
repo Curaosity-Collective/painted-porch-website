@@ -608,6 +608,20 @@ async function scheduleProcess(runId: string) {
   }
 }
 
+// Start the run's next step once this one has saved its progress. The call runs after the
+// response is sent (EdgeRuntime.waitUntil), so each invocation waits only for the next
+// step's own work, never for the rest of the chain. If the call fails or the runtime drops
+// it, the auto-backup-process-queue cron job resumes the run once it looks stalled.
+// Before 2026-11-29 nothing chained the steps: the first scheduled weekly backup advanced
+// one table or file per 20 minutes, driven only by that cron job.
+function queueNextStep(runId: string) {
+  const next = scheduleProcess(runId).catch((err) => {
+    console.warn(`Next backup step for run ${runId} not started: ${errorText(err)}; cron will resume it`);
+  });
+  const runtime = (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } }).EdgeRuntime;
+  if (runtime?.waitUntil) runtime.waitUntil(next);
+}
+
 // A run that logged nothing for this long has lost its self-chained next step. Each step
 // ends well inside the Edge Function time limit (at most about 400 s), so a run that is
 // still advancing always logs sooner than this.
@@ -1021,6 +1035,7 @@ async function processBackupRun(runId: string) {
       return await finalizeBackup(sb, state);
     }
 
+    queueNextStep(runId);
     return { ok: true, stage: state.stage };
   } catch (error) {
     await failBackupRun(sb, state, error);
