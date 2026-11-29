@@ -608,13 +608,34 @@ async function scheduleProcess(runId: string) {
   }
 }
 
-// A run that logged nothing for this long has lost its self-chained next step. Each step
-// ends well inside the Edge Function time limit (at most about 400 s), so a run that is
-// still advancing always logs sooner than this.
-const STALLED_RUN_MS = 15 * 60 * 1000;
+// A step exports one table or copies one file and does not start the next step itself.
+// So one invocation works through steps for up to PROCESS_BUDGET_MS and then stops, and
+// the auto-backup-process-queue job (every 10 minutes) resumes a run that has logged
+// nothing for STALLED_RUN_MS. The threshold is longer than any invocation (the budget
+// plus one step), so two invocations never work on the same run at once. Until
+// 29 Nov 2026 an invocation did one step and the threshold was 15 minutes: the first
+// weekly backup advanced one item every 20 minutes.
+const PROCESS_BUDGET_MS = 90 * 1000;
+const STALLED_RUN_MS = 5 * 60 * 1000;
 
-// Called by the auto-backup-process-queue cron job. It resumes only a stalled run, so it
-// never processes a step at the same time as the run's own chain.
+function isStillRunning(result: unknown): boolean {
+  const r = result as { ok?: boolean; stage?: string } | null;
+  return !!r && r.ok === true && (r.stage === "tables" || r.stage === "storage");
+}
+
+async function processBackupRunWithinBudget(runId: string) {
+  const until = Date.now() + PROCESS_BUDGET_MS;
+  let steps = 1;
+  let result = await processBackupRun(runId);
+  while (isStillRunning(result) && Date.now() < until) {
+    result = await processBackupRun(runId);
+    steps++;
+  }
+  return { ...result, steps };
+}
+
+// Called by the auto-backup-process-queue cron job. It resumes only a run that has gone
+// quiet, so it never works on a run while another invocation is still on it.
 async function processNextRunningRun() {
   const sb = admin();
   const { data: runs, error } = await sb
@@ -634,7 +655,7 @@ async function processNextRunningRun() {
   });
   if (!stalled) return { ok: true, processed: false, running: (runs ?? []).length };
 
-  return await processBackupRun(stalled.id);
+  return await processBackupRunWithinBudget(stalled.id);
 }
 
 async function startBackupRun(
@@ -1623,7 +1644,7 @@ Excluded: storage binaries (re-upload those separately when needed)
     if (action === "process") {
       requireAdminOrInternal();
       if (!runId) return jsonResponse({ error: "run_id required" }, 400);
-      const result = await processBackupRun(runId);
+      const result = await processBackupRunWithinBudget(runId);
       return jsonResponse(result, 202);
     }
 
