@@ -162,7 +162,7 @@ export default function GitHubSyncHealth() {
           <code className="block p-2 bg-muted rounded text-xs break-all">
             https://{import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co/functions/v1/github-webhook
           </code>
-          <p>Use the <code>GITHUB_WEBHOOK_SECRET</code> value as the webhook secret. A daily commit-freshness check also runs in the background as a backstop.</p>
+          <p>Use the <code>GITHUB_WEBHOOK_SECRET</code> value as the webhook secret. A daily check also runs in the background as a backstop: it alerts when GitHub can't be reached or the latest workflow run failed, not when the repo has simply had no recent commits.</p>
         </CardContent>
       </Card>
     </div>
