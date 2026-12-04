@@ -22,7 +22,7 @@ removes the "what if this happens again" anxiety.
 | Storage files (blog images, videos, email assets) | ⚠️ Each full backup copies them into its folder in the private `backups` bucket (`<backup folder>/storage/<bucket>/...`). The downloadable restore zip lists them (`storage-manifest.json`) but leaves the files out |
 | Auth users (passwords) | ❌ Cannot be exported. Team gets re-invited. |
 | Edge Functions code | ✅ Already in repo (`supabase/functions/`) — redeploys cleanly |
-| RLS policies + DB functions | ✅ Already in repo (`supabase/migrations/`) — runs cleanly on a fresh project |
+| RLS policies + DB functions | ✅ Already in repo (`supabase/migrations/`). The 96 files from before this project's database are archived in `supabase/migrations-pre-2026-05-05/` and must not run (PPS-DEC-0029 item 11). Whether the folder runs cleanly end to end on a fresh project hasn't been tested since `[TBD]` |
 | Edge Function secrets | ⚠️ Re-entered manually (you have the values; list below) |
 | Cloud auth email templates | ⚠️ Reconfigured in new project's Auth dashboard (templates live in `supabase/functions/auth-email-hook/`) |
 
