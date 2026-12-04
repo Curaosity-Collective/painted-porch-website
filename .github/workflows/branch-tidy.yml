@@ -16,6 +16,11 @@ on:
         description: "List what would be deleted without deleting"
         type: boolean
         default: true
+      delete_branches:
+        description: "Also delete these branches you've checked (separate with spaces or commas). Never main, protected, open-PR or the newest Lovable branch."
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -38,4 +43,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          DELETE_BRANCHES: ${{ github.event_name == 'workflow_dispatch' && inputs.delete_branches || '' }}
         run: node scripts/branch-tidy.mjs

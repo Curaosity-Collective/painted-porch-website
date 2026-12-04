@@ -2,10 +2,14 @@
 // on main and idle for a week; lists the rest that hold commits main lacks for a person
 // to look at. Rules and reasons: scripts/lib/branch-tidy-rules.mjs.
 //
+// A manual run can also name branches to delete (DELETE_BRANCHES), for ones a person has
+// checked that hold commits main lacks; main, protected, open-PR and the newest Lovable
+// branch are still refused.
+//
 // Env: GITHUB_REPOSITORY, GH_TOKEN, DRY_RUN ("true" lists without deleting),
-// GITHUB_STEP_SUMMARY (optional).
+// DELETE_BRANCHES (optional), GITHUB_STEP_SUMMARY (optional).
 import { appendFileSync } from "node:fs";
-import { planTidy } from "./lib/branch-tidy-rules.mjs";
+import { parseRequestedBranches, planRequested, planTidy } from "./lib/branch-tidy-rules.mjs";
 
 const repo = process.env.GITHUB_REPOSITORY;
 const token = process.env.GH_TOKEN;
@@ -60,11 +64,22 @@ for (const b of rawBranches) {
 }
 
 const plan = planTidy({ branches, defaultBranch, openPrHeads, now: new Date() });
+const requested = planRequested({
+  requested: parseRequestedBranches(process.env.DELETE_BRANCHES),
+  branches,
+  defaultBranch,
+  openPrHeads,
+});
+// A branch a person named comes out of "for review" and is deleted with the rest.
+const named = new Set(requested.remove.map((r) => r.name));
+plan.review = plan.review.filter((r) => !named.has(r.name));
+plan.keep = plan.keep.filter((r) => !named.has(r.name));
+const toRemove = [...plan.remove.filter((r) => !named.has(r.name)), ...requested.remove];
 const shaOf = new Map(branches.map((b) => [b.name, b.sha]));
 
 const deleted = [];
-const skipped = [];
-for (const { name, reason } of plan.remove) {
+const skipped = [...requested.refused.map((r) => ({ name: r.name, reason: `named, but refused: ${r.reason}` }))];
+for (const { name, reason } of toRemove) {
   if (dryRun) { deleted.push({ name, reason: `${reason} (dry run, not deleted)` }); continue; }
   // Delete only the commit that was checked: a push since then means someone is using it.
   const ref = await gh(`repos/${repo}/git/ref/heads/${refPath(name)}`);

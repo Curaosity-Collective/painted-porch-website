@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planTidy } from "../../scripts/lib/branch-tidy-rules.mjs";
+import { parseRequestedBranches, planRequested, planTidy } from "../../scripts/lib/branch-tidy-rules.mjs";
 
 /**
  * Weekly branch tidy. PPS Admin, 2026-12-04: "whichever will allow automatic branch tidiness".
@@ -72,5 +72,51 @@ describe("branch tidy rules", () => {
     ]);
     expect(p.where("lovable-sync-100")).toBe("keep");
     expect(p.where("lovable-sync")).toBe("remove");
+  });
+});
+
+describe("branches a person names in a manual run", () => {
+  const branches = [
+    branch("main", { protected: true }),
+    branch("lovable-sync", { aheadBy: 3 }),
+    branch("lovable-sync-100", { lastCommitDate: daysAgo(20), aheadBy: 27 }),
+    branch("lovable-sync-200", { lastCommitDate: daysAgo(10) }),
+    branch("claude/in-review"),
+    branch("claude/fresh", { lastCommitDate: daysAgo(1), aheadBy: 1 }),
+  ];
+  const run = (requested: string[]) =>
+    planRequested({ requested, branches, defaultBranch: "main", openPrHeads: ["claude/in-review"] });
+
+  it("splits the box on spaces, commas and new lines, dropping repeats", () => {
+    expect(parseRequestedBranches(" a, b\nc  a ,, ")).toEqual(["a", "b", "c"]);
+    expect(parseRequestedBranches(undefined)).toEqual([]);
+  });
+
+  it("deletes named branches even when they hold commits main lacks, or are recent", () => {
+    const p = run(["lovable-sync", "lovable-sync-100", "claude/fresh"]);
+    expect(p.remove.map((r) => r.name)).toEqual(["lovable-sync", "lovable-sync-100", "claude/fresh"]);
+    expect(p.remove[0].reason).toBe("named in a manual run; held 3 commit(s) not on main");
+    expect(p.refused).toEqual([]);
+  });
+
+  it("still refuses main, open-PR branches, the newest Lovable branch and unknown names", () => {
+    const p = run(["main", "claude/in-review", "lovable-sync-200", "no-such"]);
+    expect(p.remove).toEqual([]);
+    expect(p.refused).toEqual([
+      { name: "main", reason: "default branch" },
+      { name: "claude/in-review", reason: "has an open pull request" },
+      { name: "lovable-sync-200", reason: "newest Lovable sync branch" },
+      { name: "no-such", reason: "no such branch" },
+    ]);
+  });
+
+  it("refuses a protected branch other than main", () => {
+    const p = planRequested({
+      requested: ["release"],
+      branches: [branch("release", { protected: true })],
+      defaultBranch: "main",
+      openPrHeads: [],
+    });
+    expect(p.refused).toEqual([{ name: "release", reason: "protected" }]);
   });
 });
