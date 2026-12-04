@@ -1,7 +1,10 @@
-// GitHub sync check - fetches latest commit via GitHub API and validates freshness.
-// Used for: manual admin trigger, scheduled cron freshness check.
+// GitHub sync check - reads the repository, its latest commit and latest workflow run
+// via the GitHub API, and alerts when GitHub can't be reached or that run failed.
+// A quiet repository (no recent commits) is not a failure: see assess.ts.
+// Used for: manual admin trigger, scheduled daily cron check.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { getCronSecret } from '../_shared/cron-secret.ts'
+import { assessSyncCheck } from './assess.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -15,7 +18,6 @@ const TOKEN = Deno.env.get('GITHUB_TOKEN') ?? ''
 const REPO = Deno.env.get('GITHUB_REPO') ?? ''
 
 const ALERT_EMAILS = ['admin@paintedporchstrategies.com', 'operations@paintedporchstrategies.com']
-const STALE_HOURS = 72 // alert if no commit activity in this window
 const ALERT_COOLDOWN_MS = 30 * 60 * 1000
 
 Deno.serve(async (req) => {
@@ -94,21 +96,14 @@ Deno.serve(async (req) => {
       }
     } catch {}
 
-    let isStale = ageHours !== null && ageHours > STALE_HOURS && source === 'cron'
-    let wfFailed = wfConclusion === 'failure' || wfConclusion === 'timed_out'
-
-    const message = wfFailed
-      ? `Latest workflow concluded: ${wfConclusion}`
-      : isStale
-        ? `No commits in ${ageHours?.toFixed(0)}h on ${branch}`
-        : `Healthy. Last commit ${ageHours?.toFixed(1) ?? '?'}h ago on ${branch}.`
+    const { failed, message } = assessSyncCheck({ branch, ageHours, workflowConclusion: wfConclusion })
 
     await supabase.from('github_sync_events').insert({
-      source, event_type: 'check', status: (wfFailed || isStale) ? 'failure' : 'success', message,
+      source, event_type: 'check', status: failed ? 'failure' : 'success', message,
       payload: { branch, commit_sha: commit?.sha, commit_date: commitDate, workflow_status: wfStatus, workflow_conclusion: wfConclusion },
     })
 
-    if (wfFailed || isStale) {
+    if (failed) {
       await markFailure(supabase, message, source, nowIso)
     } else {
       await supabase.from('github_sync_status').update({
@@ -118,7 +113,7 @@ Deno.serve(async (req) => {
       }).eq('id', 1)
     }
 
-    return new Response(JSON.stringify({ ok: true, status: (wfFailed || isStale) ? 'error' : 'healthy', message, branch, commit_sha: commit?.sha, commit_date: commitDate, workflow_status: wfStatus, workflow_conclusion: wfConclusion }), {
+    return new Response(JSON.stringify({ ok: true, status: failed ? 'error' : 'healthy', message, branch, commit_sha: commit?.sha, commit_date: commitDate, workflow_status: wfStatus, workflow_conclusion: wfConclusion }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   } catch (err) {
@@ -141,7 +136,7 @@ async function markFailure(supabase: any, message: string, source: string, nowIs
           templateName: 'github-sync-alert',
           recipientEmail: to,
           idempotencyKey: `gh-sync-check-${nowIso}-${to}`,
-          templateData: { source, eventType: 'commit_freshness/workflow', errorMessage: message, detectedAt: nowIso, repo: REPO, adminUrl: 'https://paintedporchstrategies.com/admin/emails/queue' },
+          templateData: { source, eventType: 'sync_check', errorMessage: message, detectedAt: nowIso, repo: REPO, adminUrl: 'https://paintedporchstrategies.com/admin/emails/queue' },
         },
       }).catch(() => {})
     }
