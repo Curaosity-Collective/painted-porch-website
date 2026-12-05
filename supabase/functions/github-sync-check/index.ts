@@ -4,7 +4,7 @@
 // Used for: manual admin trigger, scheduled daily cron check.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { getCronSecret } from '../_shared/cron-secret.ts'
-import { assessSyncCheck } from './assess.ts'
+import { assessSyncCheck, pickJudgedRun } from './assess.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -81,22 +81,24 @@ Deno.serve(async (req) => {
     const commitDate = commit?.commit?.author?.date ?? commit?.commit?.committer?.date
     const ageHours = commitDate ? (now.getTime() - new Date(commitDate).getTime()) / 36e5 : null
 
-    // Latest workflow run
+    // Latest workflow run not started by a pull request (see pickJudgedRun in assess.ts)
     let wfStatus: string | null = null
     let wfConclusion: string | null = null
+    let wfLabel: string | null = null
     try {
-      const wfRes = await fetch(`https://api.github.com/repos/${REPO}/actions/runs?per_page=1`, {
+      const wfRes = await fetch(`https://api.github.com/repos/${REPO}/actions/runs?per_page=50`, {
         headers: { Authorization: `Bearer ${TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'pps-sync-monitor' },
       })
       if (wfRes.ok) {
         const wfJson = await wfRes.json()
-        const run = wfJson?.workflow_runs?.[0]
+        const run = pickJudgedRun(wfJson?.workflow_runs)
         wfStatus = run?.status ?? null
         wfConclusion = run?.conclusion ?? null
+        wfLabel = run ? `${run.name ?? 'workflow'} on ${run.head_branch ?? '?'}` : null
       }
     } catch {}
 
-    const { failed, message } = assessSyncCheck({ branch, ageHours, workflowConclusion: wfConclusion })
+    const { failed, message } = assessSyncCheck({ branch, ageHours, workflowConclusion: wfConclusion, workflowLabel: wfLabel })
 
     await supabase.from('github_sync_events').insert({
       source, event_type: 'check', status: failed ? 'failure' : 'success', message,
