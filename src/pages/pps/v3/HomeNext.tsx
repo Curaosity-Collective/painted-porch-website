@@ -105,9 +105,9 @@ const PILLARS = [
 
 const STAGES = [
   { letter: "P", name: "Prepare", question: "What are we actually built to carry?", bar: "border-prepare", ink: "text-prepare-deep" },
-  { letter: "A", name: "Align", question: "Does the room actually agree, on the same thing?", bar: "border-align", ink: "text-align-deep" },
+  { letter: "A", name: "Align", question: "Does the team actually agree, on the same thing?", bar: "border-align", ink: "text-align-deep" },
   { letter: "T", name: "Take Off", question: "How do we launch so the vision holds?", bar: "border-gold", ink: "text-[#8A5A00]" },
-  { letter: "H", name: "Create Habits", question: "What keeps this from evaporating?", bar: "border-habits", ink: "text-habits-deep" },
+  { letter: "H", name: "Create Habits", question: "What keeps this moving forward vs. backsliding?", bar: "border-habits", ink: "text-habits-deep" },
 ];
 
 const OFFERS = [
