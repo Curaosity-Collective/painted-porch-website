@@ -119,8 +119,8 @@ const OFFERS = [
     to: "/envision-shift",
     body: (
       <>
-        An honest read of what your organization can carry before you commit: the Epic <ShIFt /> Organizational
-        Appraisal, six interviews from executives to the frontline.
+        An 360-degree read of what your organization can carry before you commit. Our&nbsp;Organizational Appraisal:
+        six interviews from executives to the frontline.
       </>
     ),
     note: "Begins with a Clarity Call",
