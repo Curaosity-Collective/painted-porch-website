@@ -307,7 +307,7 @@ export default function HomeNext() {
           </div>
           <div className="flex min-w-0 flex-col gap-4">
             <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
-              The 3 AM questions that decide what you build next
+              The 3 AM questions that decide what you build and become next...
             </h3>
             <ul className="flex flex-col gap-3">
               {THREE_AM.map((q) => (
