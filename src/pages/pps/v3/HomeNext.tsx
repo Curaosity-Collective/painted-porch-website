@@ -364,7 +364,7 @@ export default function HomeNext() {
               Every Major <ShIFt /> Changes Three Things at Once
             </h2>
             <p className="max-w-[40em] text-[17px] leading-relaxed">
-              A good idea still meets the organization you already have. Before anything is built, we read all three.
+              A good idea still meets the organization you already have. Before anything is built, we read and reinforce all three.
             </p>
           </div>
           <ul className="grid gap-6 md:grid-cols-3">
