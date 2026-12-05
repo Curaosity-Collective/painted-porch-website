@@ -145,7 +145,7 @@ const OFFERS = [
     body: (
       <>
         The invitation at Take Off. Retained advisory while your team designs and leads its own Epic <ShIFt />,
-        reinforcing the habits that make it how you work.
+        reinforcing the habits that make it not just how you work, but the innovative identity you're creating.
       </>
     ),
     note: "Retained monthly advisory",
