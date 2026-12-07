@@ -71,6 +71,9 @@ jobs:
     name: Lovable edits are on main first
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -93,6 +96,38 @@ jobs:
             exit 1
           fi
           echo "${newest} is fully contained in this merge."
+
+      # A held Lovable sync (an older branch whose pull request is still open, e.g. a failed
+      # check) is not the newest, so the step above misses it: on 5 Dec 2026 PR #88's edits
+      # stayed off main while PR #91 merged. PPS Admin, 2026-12-07: "Yes, go ahead with item 1".
+      # Lovable's own sync pull requests skip this, so one held sync can't stop later ones
+      # from merging on their own; they are checked by the step above.
+      - name: Fail while any open Lovable sync pull request has commits this merge lacks
+        if: ${{ !startsWith(github.head_ref, 'lovable-sync') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          heads=$(gh api "repos/${REPO}/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == env.REPO) | select(.head.ref | startswith("lovable-sync")) | "\(.number) \(.head.ref) \(.head.sha)"')
+          if [ -z "$heads" ]; then
+            echo "No Lovable sync pull request is open."
+            exit 0
+          fi
+          failed=0
+          while read -r number ref sha; do
+            git fetch --no-tags --quiet origin "$sha" || git fetch --no-tags --quiet origin "+refs/heads/${ref}:refs/remotes/origin/${ref}"
+            missing=$(git rev-list --count "HEAD..${sha}")
+            if [ "$missing" != "0" ]; then
+              echo "::error title=Held Lovable sync not on main::PR #${number} (${ref}) has ${missing} commit(s) that this merge would leave out. Bring that pull request onto main first (fix what held it, or include its branch in this pull request), then re-run this check."
+              git log --oneline --max-count=20 "HEAD..${sha}"
+              failed=1
+            else
+              echo "PR #${number} (${ref}) is fully contained in this merge."
+            fi
+          done <<< "$heads"
+          exit "$failed"
 
   main-pr-audit:
     name: Verify main changes came through a PR
