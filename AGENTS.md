@@ -40,6 +40,21 @@ code.
 
 Every Google Doc used as an Ops Hub knowledge-base view must have a substantive, committed repository source. The repository is authoritative; the Doc is a supporting visual view. Use native Google Docs, not uploaded Word or Markdown files. Keep source path, full commit, version/status and source/view links aligned. Project snapshots are dated references: check current repository main and the linked Doc before relying on a current decision. Deliver repository and native-Doc links by default, not ZIP or Word exports.
 
+### Automations
+
+Every automation this project runs is listed in the Collective's automation register, kept in the
+internal operations hub (DEC-034). An automation is anything that runs without a person driving each
+step: a scheduled job, a webhook, a database trigger, a workflow that runs on a merge, or a platform
+automation.
+
+- **When you draft, build, change or retire one,** update its register row in the same change, through a
+  pull request. If you can't reach the register (Lovable can't), name the automation and what changed in
+  your reply and in the commit message, so the weekly register check picks it up.
+- **When one stops working,** record it in its row and create a task in Nifty's *Tools & Tech Backlog*
+  list (Collective Operations).
+- **Claude sessions also log their maintenance work** in the register's maintenance log: pull requests
+  created, checked, tested, merged or deployed, Supabase changes, and Google Drive or Doc updates.
+
 ### Working instructions
 
 These are the Claude organization instructions, copied here so every agent working in this repo follows them, not only Claude.
