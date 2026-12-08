@@ -17,7 +17,7 @@ function FaqLink({ to, children }: { to: string; children: ReactNode }) {
 }
 
 /**
- * Organized around the Clarity Call, the three ShIFts, team workshops and self-led resources
+ * Organized around the Decision Clarity Session, the three ShIFts, team workshops and self-led resources
  * (PPS Admin approved the outline, 2026-11-06). IGNITE, AMPLIFY and EMBODY aren't used as names
  * (PPS-DEC-0025). No prices here: each answer links to the page that carries its price.
  */
@@ -61,7 +61,7 @@ const sitewideFaqCategories: FAQCategory[] = [
         question: "Where should we start?",
         answer: (
           <>
-            Most organizations start with a <FaqLink to="/#clarity-call">Clarity Call</FaqLink>: 60 minutes with Amy to read
+            Most organizations start with a <FaqLink to="/#clarity-call">Decision Clarity Session</FaqLink>: 60 minutes with Amy to read
             where you are and the first decisive move to make. If you'd rather explore on your own first,{" "}
             try <FaqLink to="/start-here">Find Your Next ShIFt</FaqLink>, a three-minute directional guide that points you to a good
             starting point for you, your team or your organization.
@@ -69,13 +69,13 @@ const sitewideFaqCategories: FAQCategory[] = [
         ),
       },
       {
-        question: "What happens in a Clarity Call?",
+        question: "What happens in a Decision Clarity Session?",
         answer: (
           <>
             It's 60 minutes with Amy Yackowski. Bring the vision you haven't had the words for, or the roadblock everyone
             else has accepted as normal. Together you'll read whether your current architecture can carry the shIFt, where
             misalignment would tax your momentum, and the first decisive move to make. Every engagement, including the Epic
-            ShIFt Organizational Appraisal, begins here. <FaqLink to="/#clarity-call">Book a Clarity Call</FaqLink>.
+            ShIFt Organizational Appraisal, begins here. <FaqLink to="/#clarity-call">Book a Decision Clarity Session</FaqLink>.
           </>
         ),
       },
@@ -121,7 +121,7 @@ const sitewideFaqCategories: FAQCategory[] = [
             The appraisal is an interview-led organizational 360: six interviews, three with executives and three with people
             from mid-level through the frontline, read across the three Painted Porch Pillars™. It produces your P.A.T.H.
             Compass, which shows where you can move now, what needs reinforcement first, and your recommended next step. It
-            begins with a Clarity Call. <FaqLink to="/envision-shift">How the appraisal works</FaqLink>
+            begins with a Decision Clarity Session. <FaqLink to="/envision-shift">How the appraisal works</FaqLink>
           </>
         ),
       },
@@ -271,7 +271,7 @@ const sitewideFaqCategories: FAQCategory[] = [
 export default function FAQPage() {
   useDocumentSeo({
     title: "FAQ | Painted Porch Strategies",
-    description: "Answers to the most common questions about Painted Porch Strategies, Phase Zero, the Clarity Call, the three ShIFts, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
+    description: "Answers to the most common questions about Painted Porch Strategies, Phase Zero, the Decision Clarity Session, the three ShIFts, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
     ogImage: faqHero,
   });
   const isLoaded = useHeroLoaded();

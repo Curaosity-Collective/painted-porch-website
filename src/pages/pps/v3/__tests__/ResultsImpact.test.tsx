@@ -48,7 +48,7 @@ describe("ResultsImpact (draft)", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Proof, Not Promises$/);
     const tally = screen.getByRole("region", { name: "The Running Tally" });
-    for (const figure of ["28", "$31,474", "5%"]) {
+    for (const figure of ["28", "$31,749", "5%"]) {
       expect(within(tally).getByText(figure)).toBeInTheDocument();
     }
   });
@@ -102,9 +102,9 @@ describe("ResultsImpact (draft)", () => {
     for (const span of ifSpans) expect(span.className).toContain("font-bold");
   });
 
-  it("starts with a Clarity Call and offers the quiz as the quiet alternative", () => {
+  it("starts with a Decision Clarity Session and offers the quiz as the quiet alternative", () => {
     const { container } = renderPage();
-    expect(screen.getByRole("link", { name: /Start with a Clarity Call/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Start with a Decision Clarity Session/ })).toHaveAttribute(
       "href",
       "/#clarity-call",
     );

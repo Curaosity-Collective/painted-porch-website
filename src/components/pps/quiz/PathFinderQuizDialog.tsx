@@ -630,7 +630,7 @@ export default function PathFinderQuizDialog({ open, onOpenChange }: Props) {
                 </p>
                 <p className="text-[11px] italic text-foreground/70 mb-2">
                   Why: {result.strongestNextStep.kind === "blueDoor"
-                    ? "Your answers point to an organization-level question — not a training gap. The Organizational Appraisal is your best next step, and a Clarity Call is where it begins."
+                    ? "Your answers point to an organization-level question — not a training gap. The Organizational Appraisal is your best next step, and a Decision Clarity Session is where it begins."
                     : `Your answers point most strongly to ${(result.headline || "this area").toLowerCase()} — and this is the tightest match.`}
                 </p>
                 {(result.strongestNextStep.offering as { isComingSoon?: boolean }).isComingSoon && (
@@ -798,7 +798,7 @@ export default function PathFinderQuizDialog({ open, onOpenChange }: Props) {
                 if (/once the organizational appraisal|once the epic shift (organizational )?appraisal|once the blue door|after the blue door|after blue door/.test(h))
                   return "These build on the Organizational Appraisal, so they can be sequenced to what it surfaces about your organization.";
                 if (/organizational appraisal|epic shift (organizational )?appraisal|blue.?door|deeper/.test(h))
-                  return "The best next step toward any deeper, organization-wide engagement. It begins with a Clarity Call.";
+                  return "The best next step toward any deeper, organization-wide engagement. It begins with a Decision Clarity Session.";
                 if (/speaking|keynote/.test(h))
                   return `A bookable keynote on ${headlineLower}.`;
                 if (/free|resource|porch/.test(h))

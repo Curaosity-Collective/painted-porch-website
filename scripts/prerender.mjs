@@ -136,7 +136,7 @@ const ORG_REF = { "@id": `${SITE}/#organization` };
 
 // The self-guided Blue Door is retired (PPS-DEC-0017); its old /blue-door
 // address redirects to the Organizational Appraisal (PPS-DEC-0018), which is not
-// sold directly: it begins with a Clarity Call, so its Offer carries a price
+// sold directly: it begins with a Decision Clarity Session, so its Offer carries a price
 // but no purchase availability. Verified by src/test/blue-door-offer-schema.test.ts.
 const SERVICE_LD = {
   "/envision-shift": {

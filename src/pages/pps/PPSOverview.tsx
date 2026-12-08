@@ -217,7 +217,7 @@ function OverviewContent() {
           </p>
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Link to={clarityCallSectionHref()} className={SOLID_BUTTON}>
-              Start with a Clarity Call
+              Start with a Decision Clarity Session
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <FindYourNextShiftButton />
@@ -303,12 +303,12 @@ function OverviewContent() {
               Ready for Your Next <ShIFt />?
             </h2>
             <p className="mx-auto mt-4 max-w-[30em] text-[17px] leading-relaxed text-foreground/80">
-              A Clarity Call is 60 minutes with Amy on where your organization stands and the first decisive move to
+              A Decision Clarity Session is 60 minutes with Amy on where your organization stands and the first decisive move to
               make. It's also where the Organizational Appraisal begins.
             </p>
             <div className="mt-7">
               <Link to={clarityCallSectionHref()} className={SOLID_BUTTON}>
-                Start with a Clarity Call
+                Start with a Decision Clarity Session
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

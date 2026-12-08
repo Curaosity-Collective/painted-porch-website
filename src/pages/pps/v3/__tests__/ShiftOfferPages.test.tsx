@@ -68,9 +68,9 @@ describe("ArchitectShift (draft)", () => {
     expectEveryIfStyled(container);
   });
 
-  it("starts with a Clarity Call and offers the quiz as the quiet alternative", () => {
+  it("starts with a Decision Clarity Session and offers the quiz as the quiet alternative", () => {
     renderPage(ArchitectShift);
-    expect(screen.getByRole("link", { name: /Start with a Clarity Call/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Start with a Decision Clarity Session/ })).toHaveAttribute(
       "href",
       "/?clarity=architect#clarity-call",
     );
@@ -96,9 +96,9 @@ describe("EmbodyShift (draft)", () => {
     expectEveryIfStyled(container);
   });
 
-  it("starts with a Clarity Call", () => {
+  it("starts with a Decision Clarity Session", () => {
     renderPage(EmbodyShift);
-    expect(screen.getByRole("link", { name: /Start with a Clarity Call/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Start with a Decision Clarity Session/ })).toHaveAttribute(
       "href",
       clarityCallSectionHref("embody"),
     );
@@ -126,12 +126,12 @@ describe("Our Partnership Promise on the three ShIFt pages (PPS Admin, 2026-11-0
     ["Architect ShIFt", ArchitectShift],
     ["Embody ShIFt", EmbodyShift],
   ] as const) {
-    it(`${name} shows it once, before the closing Clarity Call, and not the homepage's If yes / If not yet / If not us`, () => {
+    it(`${name} shows it once, before the closing Decision Clarity Session, and not the homepage's If yes / If not yet / If not us`, () => {
       const { container } = renderPage(Page);
       const heading = screen.getByRole("heading", { level: 2, name: PARTNERSHIP_PROMISE.title });
       expect(screen.getAllByTestId("partnership-promise")).toHaveLength(1);
       expect(screen.getByTestId("partnership-promise")).toHaveTextContent(PARTNERSHIP_PROMISE.body);
-      const clarity = screen.getAllByRole("link", { name: /Start with a Clarity Call/ })[0];
+      const clarity = screen.getAllByRole("link", { name: /Start with a Decision Clarity Session/ })[0];
       expect(heading.compareDocumentPosition(clarity) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       // The If yes / If not yet / If not us boxes stay on the homepage only.
       expect(container.textContent).not.toMatch(/If not yet|We Aren't Here to Tell You Yes/);

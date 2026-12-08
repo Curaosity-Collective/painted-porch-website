@@ -1,6 +1,6 @@
 /**
  * The FAQ, rewritten from the outline PPS Admin approved on 2026-11-06: organized around the
- * Clarity Call, the three ShIFts, team workshops and self-led resources, with IGNITE, AMPLIFY
+ * Decision Clarity Session, the three ShIFts, team workshops and self-led resources, with IGNITE, AMPLIFY
  * and EMBODY no longer used as names (PPS-DEC-0025) and no retired offers.
  */
 import { describe, it, expect, vi } from "vitest";
@@ -47,10 +47,10 @@ describe("FAQ page", () => {
     expect(checked).toBe(36);
   });
 
-  it("sends Clarity Call questions to the homepage section", () => {
+  it("sends Decision Clarity Session questions to the homepage section", () => {
     const { container } = renderFaq();
-    fireEvent.click(screen.getByRole("button", { name: "What happens in a Clarity Call?" }));
-    expect(screen.getByRole("link", { name: "Book a Clarity Call" })).toHaveAttribute("href", "/#clarity-call");
+    fireEvent.click(screen.getByRole("button", { name: "What happens in a Decision Clarity Session?" }));
+    expect(screen.getByRole("link", { name: "Book a Decision Clarity Session" })).toHaveAttribute("href", "/#clarity-call");
     expect(container).toBeTruthy();
   });
 });

@@ -88,7 +88,7 @@ export const HEADER_MENU: NavGroup[] = [
 /**
  * The offers for leaders and teams: out of the header, kept in the footer's
  * "Leaders & Teams" column (plan §1; PPS Admin, 2026-11-06). The name says who
- * they serve, not where to start: an organization starts with the Clarity Call.
+ * they serve, not where to start: an organization starts with the Decision Clarity Session.
  */
 export const PATHWAY_LINKS: NavLink[] = [
   // For Individuals gathers the three offers for individual leaders (PPS Admin, 2026-11-07).

@@ -110,7 +110,7 @@ const faqs: { q: ReactNode; a: ReactNode; key: string }[] = [
     ),
     a: (
       <>
-        It's the first step. Architect <ShIFt /> builds on the appraisal, which begins with a Clarity Call. Your P.A.T.H.
+        It's the first step. Architect <ShIFt /> builds on the appraisal, which begins with a Decision Clarity Session. Your P.A.T.H.
         Compass grounds the intensive in shared evidence about your organization's architecture and capability.
       </>
     ),
@@ -389,7 +389,7 @@ export default function ArchitectShift() {
               stage of becoming — and what's blocking progress.
               This interview-led organizational 360 includes six interviews (three executives, and three people from
               mid-level through the frontline) and your P.A.T.H. Compass. It's the first step into Architect <ShIFt />, and it
-              begins with a Clarity Call.
+              begins with a Decision Clarity Session.
             </p>
             <Link
               to="/envision-shift"
@@ -436,15 +436,15 @@ export default function ArchitectShift() {
 
       <CTABand
         tone="align"
-        title="Every Journey Starts With a Clarity Call"
+        title="Every Journey Starts With a Decision Clarity Session"
         body={
           <>
             Architect <ShIFt onDark /> follows the Organizational Appraisal, and the appraisal
-            begins with a Clarity Call.
+            begins with a Decision Clarity Session.
           </>
         }
         to={clarityCallSectionHref("architect")}
-        label="Start with a Clarity Call"
+        label="Start with a Decision Clarity Session"
         image={fortifyFramework.url}
         imagePositionClassName="object-[50%_50%]"
         photoProfile="cta-photo-charcoal cta-photo-bright"

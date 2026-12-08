@@ -349,10 +349,10 @@ export default function AboutNext() {
 
       <CTABand
         title="Author What Comes Next"
-        body="If your organization is being called toward something greater, start with a Clarity Call: 60 minutes with Amy to see what's possible."
+        body="If your organization is being called toward something greater, start with a Decision Clarity Session: 60 minutes with Amy to see what's possible."
         to={clarityCallSectionHref()}
-        label="Start with a Clarity Call"
-        // A lens bringing a colorful map into focus: the clarity the Clarity Call brings (PPS Admin,
+        label="Start with a Decision Clarity Session"
+        // A lens bringing a colorful map into focus: the clarity the Decision Clarity Session brings (PPS Admin,
         // 2026-11-24, replacing the Blue Door-coded door). The charcoal wash sets the band apart from the teal footer, as on the other main pages.
         image={clarityLens.url}
         imageAlt="A magnifying glass bringing a colorful map into focus on a porch table painted in bright colors"

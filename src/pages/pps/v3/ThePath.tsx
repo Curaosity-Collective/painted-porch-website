@@ -538,9 +538,9 @@ export default function ThePath() {
 
       <CTABand
         title="Find Out Where You Are on the P.A.T.H."
-        body="Every journey starts with a Clarity Call: 60 minutes with Amy to read where your organization is on the P.A.T.H. and what makes sense next."
+        body="Every journey starts with a Decision Clarity Session: 60 minutes with Amy to read where your organization is on the P.A.T.H. and what makes sense next."
         to={clarityCallSectionHref("path")}
-        label="Start with a Clarity Call"
+        label="Start with a Decision Clarity Session"
         // A colorful hanging mobile: separate parts finding balance together (PPS Admin, 2026-11-24).
         image={kineticMobile}
         photoProfile="cta-photo-charcoal cta-photo-bright"

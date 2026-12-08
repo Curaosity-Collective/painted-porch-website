@@ -66,7 +66,7 @@ describe("Retired Blue Door — prerendered HTML (PPS-DEC-0017)", () => {
     );
     expect(block).toContain('name: "The Organizational Appraisal"');
     expect(block).toContain('price: "24000"');
-    // Not sold directly: it begins with a Clarity Call, so no purchase availability.
+    // Not sold directly: it begins with a Decision Clarity Session, so no purchase availability.
     expect(block).not.toContain("availability");
   });
 });

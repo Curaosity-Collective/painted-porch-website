@@ -21,7 +21,7 @@ import { getSiteUrl } from "@/lib/site-url";
  * every retired Blue Door link now lands on (PPS-DEC-0017).
  *
  * Changes from the draft:
- * - The closing call to action starts a Clarity Call through the working
+ * - The closing call to action starts a Decision Clarity Session through the working
  *   contact form until the GHL booking calendar is connected (PPS-DEC-0019),
  *   instead of the draft's unconnected /ready quiz.
  * - The "After your Compass" note linking to /architect-shift returns when that
@@ -264,7 +264,7 @@ export default function EnvisionShift() {
                   {EPIC_SHIFT_APPRAISAL.priceDisplay}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-foreground">
-                  Every appraisal begins with a Clarity Call.
+                  Every appraisal begins with a Decision Clarity Session.
                 </p>
               </div>
             </Reveal>
@@ -324,12 +324,12 @@ export default function EnvisionShift() {
         title="Ready to Begin?"
         body={
           <>
-            The Organizational Appraisal begins with a Clarity Call. Start there, and the appraisal
+            The Organizational Appraisal begins with a Decision Clarity Session. Start there, and the appraisal
             becomes your natural next step.
           </>
         }
         to={clarityCallSectionHref("appraisal")}
-        label="Start with a Clarity Call"
+        label="Start with a Decision Clarity Session"
         secondary={
           <>
             Not sure where to begin?{" "}

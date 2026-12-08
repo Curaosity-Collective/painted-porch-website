@@ -38,4 +38,7 @@ export const CHARITIES: Charity[] = [
   { name: "Girls on the Run", href: "https://www.girlsontherun.org/" },
   { name: "Blood Cancer NZ", href: "https://www.bloodcancer.org.nz/" },
   { name: "Alzheimer's Association", href: "https://act.alz.org/" },
+  { name: "One N Ten", href: "https://onenten.org/" },
+  { name: "Samaritan", href: "https://www.samaritannj.org/" },
+  { name: "Colorectal Cancer Alliance", href: "http://www.colorectalcancer.org/" },
 ];
