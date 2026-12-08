@@ -196,7 +196,7 @@ export default function ResultsImpact() {
             strange to run our own practice any other way. Giving isn't a campaign here; it's part of our ethos and how we're built.
           </p>
           <p>
-            It also keeps us honest about who we want as clients. The leaders who light up at this page tend to be the
+            It also keeps us honest about who we want as clients and who's a good fit for our style of work. The leaders who light up at this page tend to be the
             ones building organizations worth carrying the good change we seek.
           </p>
           <p>
