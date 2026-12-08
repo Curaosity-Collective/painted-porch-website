@@ -11,7 +11,7 @@ import { verifySiteVideoUrl } from "@/lib/verifySiteVideo";
 import VideoFallback from "@/components/pps/VideoFallback";
 import impactCta from "@/assets/images/impact-cta-begin.jpg";
 import { Eyebrow } from "@/components/pps/Eyebrow";
-import { CHARITIES } from "@/data/charities";
+import { CHARITIES, charityIcon } from "@/data/charities";
 import { FEATURED_TESTIMONIALS } from "@/pages/pps/v3/testimonials";
 // Hero video URL is loaded from the site_videos registry (slot: "impact-hero").
 // Manage at /admin/videos. No fallback file is bundled, videos must live in Cloud Storage.
@@ -207,7 +207,7 @@ export default function OurImpact() {
                   className="bg-white rounded-lg px-4 py-5 flex flex-col items-center justify-center gap-2 text-center font-poppins font-semibold text-sm text-navy shadow-sm hover:shadow-md hover:text-primary transition-all duration-200"
                 >
                   <img
-                    src={`https://www.google.com/s2/favicons?domain=${domain}&sz=32`}
+                    src={charityIcon(charity, 32)}
                     alt={`${charity.name} icon`}
                     className="w-6 h-6 rounded-sm"
                     loading="lazy"

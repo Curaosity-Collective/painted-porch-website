@@ -6,7 +6,7 @@ import ClientLogoMarquee from "@/components/pps/ClientLogoMarquee";
 import { SmartLink } from "@/components/pps/SmartLink";
 import { usePathFinderQuiz } from "@/components/pps/quiz/PathFinderQuizProvider";
 import { clarityCallSectionHref } from "@/config/epicShiftAppraisal";
-import { CHARITIES } from "@/data/charities";
+import { CHARITIES, charityIcon } from "@/data/charities";
 import { useDocumentSeo } from "@/hooks/useDocumentSeo";
 import { CLIENT_TESTIMONIALS } from "./testimonials";
 
@@ -166,7 +166,7 @@ export default function ResultsImpact() {
                   className="flex h-full flex-col items-center justify-center gap-3 rounded bg-white px-4 py-5 text-center text-sm font-semibold leading-snug text-foreground shadow-sm transition-shadow hover:text-heading hover:shadow-md"
                 >
                   <img
-                    src={`https://www.google.com/s2/favicons?domain=${new URL(c.href).hostname}&sz=64`}
+                    src={charityIcon(c)}
                     alt=""
                     width={32}
                     height={32}
