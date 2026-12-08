@@ -193,7 +193,7 @@ export default function ResultsImpact() {
         <Prose>
           <p>
             We ask organizations to build for the long term: to think about what their choices sustain. It would be
-            strange to run our own practice any other way. Giving isn't a campaign here; it's load-bearing.
+            strange to run our own practice any other way. Giving isn't a campaign here; it's part of our ethos and how we're built.
           </p>
           <p>
             It also keeps us honest about who we want as clients. The leaders who light up at this page tend to be the
