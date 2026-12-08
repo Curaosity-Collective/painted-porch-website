@@ -123,7 +123,7 @@ const OFFERS = [
         six interviews from executives to the frontline.
       </>
     ),
-    note: "Begins with a Clarity Call",
+    note: "Begins with a Decision Clarity Session",
     cta: "Explore Envision",
   },
   {
@@ -190,7 +190,7 @@ const OTHER_WAYS = [
 export default function HomeNext() {
   const { open: openQuiz } = usePathFinderQuiz();
   const { data: posts } = useFeaturedPosts(3);
-  // Clarity Call links elsewhere land on this page's Clarity Call section and carry their
+  // Decision Clarity Session links elsewhere land on this page's Decision Clarity Session section and carry their
   // topic (?clarity=architect), which the section's Book button passes on to the form.
   const [searchParams] = useSearchParams();
   const clarityTopic = clarityCallTopicFrom(searchParams.get("clarity"));
@@ -444,7 +444,7 @@ export default function HomeNext() {
               href="#clarity-call"
               className="cta-label inline-flex min-h-[48px] items-center rounded border-2 border-primary px-6 font-bold text-primary transition-colors hover:bg-primary hover:text-white"
             >
-              Start with a Clarity Call
+              Start with a Decision Clarity Session
             </a>
             <span className="text-[15px]">Not sure where you are? Start with a 60-minute conversation.</span>
           </div>
@@ -525,7 +525,7 @@ export default function HomeNext() {
         </div>
       </section>
 
-      {/* 8 · Clarity Call */}
+      {/* 8 · Decision Clarity Session */}
       <section id="clarity-call" aria-labelledby="home-clarity" className="scroll-mt-24 bg-[#00505C] text-white">
         <div className={`${SECTION} flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-[72px]`}>
           <figure className="w-full max-w-md shrink-0 lg:w-[400px]">
@@ -542,7 +542,7 @@ export default function HomeNext() {
             </figcaption>
           </figure>
           <div className="flex min-w-0 flex-col gap-5">
-            <Eyebrow onDark>Start With a Clarity Call</Eyebrow>
+            <Eyebrow onDark>Start With a Decision Clarity Session</Eyebrow>
             <h2 id="home-clarity" className={H2.replace("text-primary", "text-white")}>
               What's Your Organization Built to Lead Next?
             </h2>
@@ -553,9 +553,9 @@ export default function HomeNext() {
               make.
             </p>
             <p className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-              <span className="font-display text-[40px] font-bold leading-none text-[#F4C05E]">$750</span>
+              <span className="font-display text-[40px] font-bold leading-none text-[#F4C05E]">$1,100</span>
               <span className="text-sm font-semibold uppercase tracking-[0.08em] text-[#D5E7EA]">
-                60 minutes · Normally $1,000
+                60 minutes
               </span>
             </p>
             <blockquote>
@@ -569,7 +569,7 @@ export default function HomeNext() {
             </blockquote>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3.5 pt-1">
               <Link to={bookClarityCallHref} className={`${GOLD_BUTTON} focus-visible:outline-white`}>
-                Book a Clarity Call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Book a Decision Clarity Session <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <button
                 type="button"

@@ -2,7 +2,7 @@
  * PPS Admin (2026-11-05): Architect Change is the workshop inside the
  * Architect ShIFt engagement, not a standalone workshop. For an architectural
  * signal the quiz recommends Architect ShIFt instead, beginning with a
- * Clarity Call, and never Architect Change.
+ * Decision Clarity Session, and never Architect Change.
  */
 import { describe, it, expect } from "vitest";
 import { buildResult, type Answers } from "../pathFinderQuiz";
@@ -24,7 +24,7 @@ describe("Architect ShIFt replaces Architect Change in the quiz", () => {
       const arch = r.primaryGroup?.offerings.find((o) => o.key === "architectShift");
       expect(arch, JSON.stringify(answers)).toBeDefined();
       expect(arch!.url).toBe("/architect-shift");
-      expect(arch!.blurb).toMatch(/^Begins with a Clarity Call\./);
+      expect(arch!.blurb).toMatch(/^Begins with a Decision Clarity Session\./);
       expect(arch!.tier).toBe("Engagement");
     }
   });

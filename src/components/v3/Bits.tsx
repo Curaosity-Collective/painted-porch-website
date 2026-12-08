@@ -57,7 +57,7 @@ export function PageHero({
   imageAlt?: string;
   tone?: keyof typeof HERO_TONES;
   ghost?: string;
-  /** Optional button under the intro: a link (the Phase Zero page's Clarity Call), or an action such as
+  /** Optional button under the intro: a link (the Phase Zero page's Decision Clarity Session), or an action such as
    *  opening the Find Your Next ShIFt guide. */
   action?: { label: ReactNode; to: string } | { label: ReactNode; onClick: () => void } | { label: ReactNode; href: string };
   /** Optional quieter link under the action (Speaking Topics: "Inquire About a Topic"). */

@@ -188,7 +188,7 @@ export default function PhaseZeroNext() {
         }
         video={{ slotKey: "home-hero", poster: paintedFloor, alt: "Porch floorboards painted in bands of color, glowing in the sun between white columns" }}
         ghost="0"
-        action={{ label: "Start with a Clarity Call", to: clarityCallSectionHref() }}
+        action={{ label: "Start with a Decision Clarity Session", to: clarityCallSectionHref() }}
       />
 
       {/* 2 · Why it exists */}
@@ -495,14 +495,14 @@ export default function PhaseZeroNext() {
         </div>
       </section>
 
-      {/* 9 · Our Partnership Promise, then the Clarity Call */}
+      {/* 9 · Our Partnership Promise, then the Decision Clarity Session */}
       <PartnershipPromiseNote />
 
       <CTABand
         title="Every Future Begins With a Clearer Understanding of Who You're Becoming"
-        body="Phase Zero starts with a Clarity Call: 60 minutes with Amy to see where your organization stands and what makes sense next."
+        body="Phase Zero starts with a Decision Clarity Session: 60 minutes with Amy to see where your organization stands and what makes sense next."
         to={clarityCallSectionHref()}
-        label="Start with a Clarity Call"
+        label="Start with a Decision Clarity Session"
         image={phaseZeroHero}
         imageAlt="Weathered stone columns in warm evening light beside new scaffolding, a structure still being built"
         photoProfile="cta-photo-charcoal"

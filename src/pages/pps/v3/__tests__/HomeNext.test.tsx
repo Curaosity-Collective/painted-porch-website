@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
  * set while approving its wireframe on 2026-11-05: the IF in shIFt
  * (PPS-DEC-0022, item 6), no prices on the homepage's ShIFt cards (item 5),
  * the P.A.T.H. as four stages with three ShIFts partnering on them, offer
- * names without "Epic" (PPS-DEC-0018), and Clarity Call calls to action.
+ * names without "Epic" (PPS-DEC-0018), and Decision Clarity Session calls to action.
  */
 
 const openQuiz = vi.fn();
@@ -95,16 +95,16 @@ describe("HomeNext (draft go-forward homepage)", () => {
   it("lists Other Ways In without prices; workshop prices live on the Workshops page", () => {
     renderHome();
     // PPS-DEC-0022 item 5; PPS Admin (2026-11-05) took the workshop price off the homepage.
-    // (The Clarity Call section keeps its own price, as the approved wireframe specifies.)
+    // (The Decision Clarity Session section keeps its own price, as the approved wireframe specifies.)
     const other = sectionByHeading(/Other Ways In/);
     expect(other.textContent).not.toMatch(/\$\s?\d/);
     expect(other.textContent).not.toMatch(/Starting at/i);
     expect(within(other).getByRole("link", { name: /Team Workshops/ })).toHaveAttribute("href", "/workshops");
   });
 
-  it("sends the Clarity Call button to the contact form and both quiz actions to the quiz", () => {
+  it("sends the Decision Clarity Session button to the contact form and both quiz actions to the quiz", () => {
     renderHome();
-    expect(screen.getByRole("link", { name: /Book a Clarity Call/ })).toHaveAttribute("href", CLARITY_CALL_CONTACT_HREF);
+    expect(screen.getByRole("link", { name: /Book a Decision Clarity Session/ })).toHaveAttribute("href", CLARITY_CALL_CONTACT_HREF);
     // The form opens at the form, not the top of the contact page (PPS Admin, 2026-11-06).
     expect(CLARITY_CALL_CONTACT_HREF).toMatch(/#contact-form$/);
     fireEvent.click(screen.getByRole("button", { name: /^Find Your Next Sh ?IF ?t$/ }));
@@ -112,16 +112,16 @@ describe("HomeNext (draft go-forward homepage)", () => {
     expect(openQuiz).toHaveBeenCalledTimes(2);
   });
 
-  it("passes the topic a Clarity Call link carried on to the form, and ignores unknown topics", () => {
-    // PPS Admin (2026-11-06): Clarity Call links elsewhere land on this section first.
+  it("passes the topic a Decision Clarity Session link carried on to the form, and ignores unknown topics", () => {
+    // PPS Admin (2026-11-06): Decision Clarity Session links elsewhere land on this section first.
     const { unmount } = renderHome("/?clarity=architect#clarity-call");
-    expect(screen.getByRole("link", { name: /Book a Clarity Call/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Book a Decision Clarity Session/ })).toHaveAttribute(
       "href",
       clarityCallHrefFor("Architect ShIFt"),
     );
     unmount();
     renderHome("/?clarity=anything-else");
-    expect(screen.getByRole("link", { name: /Book a Clarity Call/ })).toHaveAttribute("href", CLARITY_CALL_CONTACT_HREF);
+    expect(screen.getByRole("link", { name: /Book a Decision Clarity Session/ })).toHaveAttribute("href", CLARITY_CALL_CONTACT_HREF);
   });
 
   it("colors the Promise boxes green, yellow, red", () => {

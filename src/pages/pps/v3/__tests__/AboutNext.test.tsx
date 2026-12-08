@@ -96,9 +96,9 @@ describe("AboutNext (draft)", () => {
     for (const span of ifSpans) expect(span.className).toContain("font-bold");
   });
 
-  it("starts with a Clarity Call and offers the quiz as the quiet alternative", () => {
+  it("starts with a Decision Clarity Session and offers the quiz as the quiet alternative", () => {
     renderPage();
-    expect(screen.getByRole("link", { name: /Start with a Clarity Call/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Start with a Decision Clarity Session/ })).toHaveAttribute(
       "href",
       "/#clarity-call",
     );

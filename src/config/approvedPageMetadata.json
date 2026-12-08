@@ -34,9 +34,9 @@
   },
   "/about/impact": {
     "title": "Results & Impact | Painted Porch Strategies",
-    "description": "What our clients say, the organizations we've worked alongside, and where 5% of every fee has gone: $31,474 given to client-chosen charities to date.",
+    "description": "What our clients say, the organizations we've worked alongside, and where 5% of every fee has gone: $31,749 given to client-chosen charities to date.",
     "ogTitle": "Results & Impact | Painted Porch Strategies",
-    "ogDescription": "What our clients say, the organizations we've worked alongside, and where 5% of every fee has gone: $31,474 given to client-chosen charities to date.",
+    "ogDescription": "What our clients say, the organizations we've worked alongside, and where 5% of every fee has gone: $31,749 given to client-chosen charities to date.",
     "source": "src/pages/pps/v3/ResultsImpact.tsx",
     "pageOwnsSeo": true,
     "imageSource": "src/assets/images/impact-cta-begin.jpg",
@@ -169,9 +169,9 @@
   },
   "/resources/faq": {
     "title": "FAQ | Painted Porch Strategies",
-    "description": "Answers to the most common questions about Painted Porch Strategies, Phase Zero, the Clarity Call, the three ShIFts, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
+    "description": "Answers to the most common questions about Painted Porch Strategies, Phase Zero, the Decision Clarity Session, the three ShIFts, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
     "ogTitle": "FAQ | Painted Porch Strategies",
-    "ogDescription": "Answers to the most common questions about Painted Porch Strategies, Phase Zero, the Clarity Call, the three ShIFts, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
+    "ogDescription": "Answers to the most common questions about Painted Porch Strategies, Phase Zero, the Decision Clarity Session, the three ShIFts, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
     "source": "src/pages/pps/resources/FAQPage.tsx",
     "pageOwnsSeo": true,
     "imageSource": "src/assets/faq-hero.jpg",

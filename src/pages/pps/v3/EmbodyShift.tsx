@@ -173,12 +173,12 @@ export default function EmbodyShift() {
         }
         body={
           <>
-            Every journey starts with a Clarity Call. If you're finishing Architect <ShIFt onDark />, the invitation to
+            Every journey starts with a Decision Clarity Session. If you're finishing Architect <ShIFt onDark />, the invitation to
             Embody opens at your retrospective.
           </>
         }
         to={clarityCallSectionHref("embody")}
-        label="Start with a Clarity Call"
+        label="Start with a Decision Clarity Session"
         secondary={
           <>
             Not sure where to begin?{" "}

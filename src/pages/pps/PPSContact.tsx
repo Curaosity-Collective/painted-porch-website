@@ -20,7 +20,7 @@ const allInterestOptions = [
   { value: "assessments", label: "Assessments" },
   { value: "self-paced", label: "Self-Paced Learning" },
   { value: "leadership-lab", label: "Leadership Lab" },
-  { value: "Clarity Call", label: "Clarity Call" },
+  { value: "Clarity Call", label: "Decision Clarity Session" },
   { value: "blue-door", label: "Organizational Appraisal" },
   { value: "workshops", label: "Team Workshops" },
   { value: "strategic-partnership", label: "Strategic Partnership" },
@@ -265,7 +265,7 @@ export default function PPSContact() {
         ghost="C"
       />
 
-      {/* Contact Form. Clarity Call links open the page here (PPS Admin, 2026-11-06). */}
+      {/* Contact Form. Decision Clarity Session links open the page here (PPS Admin, 2026-11-06). */}
       <section id={CONTACT_FORM_SECTION_ID} className="scroll-mt-20 py-16 md:py-24 bg-white">
         <div className="container max-w-7xl mx-auto px-6">
           <div className="max-w-2xl mx-auto">
@@ -274,7 +274,7 @@ export default function PPSContact() {
                 Drop Us a Line
               </h2>
               <p className="text-body text-muted-foreground">
-                Choose a Clarity Call, an Organizational Appraisal, or another interest below, and we'll start a conversation on the porch.
+                Choose a Decision Clarity Session, an Organizational Appraisal, or another interest below, and we'll start a conversation on the porch.
               </p>
             </div>
 

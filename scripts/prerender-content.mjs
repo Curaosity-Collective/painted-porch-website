@@ -84,8 +84,8 @@ export const routes = [
         body: "The P.A.T.H.™ is the four stages of change: Prepare, Align, Take Off, Create Habits. It begins at Phase Zero™, which spans Prepare and Align. Envision ShIFt partners at Prepare, Architect ShIFt at Align, and Embody ShIFt from Take Off through Habits.",
       },
       {
-        h2: "Start with a Clarity Call",
-        body: "In 60 minutes with Amy, you'll read whether your current architecture can carry the shIFt, where misalignment would tax your momentum, and the first decisive move to make. A Clarity Call stands on its own and is also the first step toward an Organizational Appraisal.",
+        h2: "Start with a Decision Clarity Session",
+        body: "In 60 minutes with Amy, you'll read whether your current architecture can carry the shIFt, where misalignment would tax your momentum, and the first decisive move to make. A Decision Clarity Session stands on its own and is also the first step toward an Organizational Appraisal.",
       },
       {
         h2: "Other ways in",
@@ -119,7 +119,7 @@ export const routes = [
       { href: "/speaking/sierra", label: "Sierra Cantrell" },
       { href: "/phase-zero", label: "Phase Zero: our approach" },
       { href: "/about/impact", label: "Results & Impact" },
-      { href: "/#clarity-call", label: "Start with a Clarity Call" },
+      { href: "/#clarity-call", label: "Start with a Decision Clarity Session" },
     ],
   },
   {
@@ -127,14 +127,14 @@ export const routes = [
     path: "/about/impact",
     title: "Results & Impact | Painted Porch Strategies",
     description:
-      "What our clients say, the organizations we've worked alongside, and where 5% of every fee has gone: $31,474 given to client-chosen charities to date.",
+      "What our clients say, the organizations we've worked alongside, and where 5% of every fee has gone: $31,749 given to client-chosen charities to date.",
     h1: "Proof, Not Promises",
     intro:
       "We'd rather show you a running tally than tell you we care. Here's what clarity before commitment looks like in practice: in our clients' words, in the organizations we've worked alongside, and in where 5% of every fee has gone.",
     sections: [
       {
         h2: "The running tally",
-        body: "28 organizations and counting, $31,474 given to client-chosen charities, and 5% of every fee.",
+        body: "28 organizations and counting, $31,749 given to client-chosen charities, and 5% of every fee.",
       },
       {
         h2: "5% of every fee goes to a charity of your choosing, in your name",
@@ -192,7 +192,7 @@ export const routes = [
       "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Compass clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Investment: $24,000.",
     h1: "Envision ShIFt — The Organizational Appraisal",
     intro:
-      "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next. It begins with a Clarity Call.",
+      "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next. It begins with a Decision Clarity Session.",
     sections: [
       {
         h2: "What it is",
@@ -204,7 +204,7 @@ export const routes = [
       },
     ],
     links: [
-      { href: "/#clarity-call", label: "Start with a Clarity Call" },
+      { href: "/#clarity-call", label: "Start with a Decision Clarity Session" },
       { href: "/the-path", label: "The P.A.T.H." },
       { href: "/architect-shift", label: "Architect ShIFt" },
       { href: "/embody-shift", label: "Embody ShIFt" },
@@ -242,7 +242,7 @@ export const routes = [
       { href: "/architect-shift", label: "Architect ShIFt" },
       { href: "/embody-shift", label: "Embody ShIFt" },
       { href: "/phase-zero", label: "What's Phase Zero?" },
-      { href: "/#clarity-call", label: "Start with a Clarity Call" },
+      { href: "/#clarity-call", label: "Start with a Decision Clarity Session" },
     ],
   },
   {
@@ -292,14 +292,14 @@ export const routes = [
       },
       {
         h2: "One integrated engagement",
-        body: "Starting at $90,000, offered in a weekly and a biweekly version. Architect ShIFt follows the Organizational Appraisal, and the appraisal begins with a Clarity Call.",
+        body: "Starting at $90,000, offered in a weekly and a biweekly version. Architect ShIFt follows the Organizational Appraisal, and the appraisal begins with a Decision Clarity Session.",
       },
     ],
     links: [
       { href: "/the-path", label: "The P.A.T.H." },
       { href: "/envision-shift", label: "Envision ShIFt" },
       { href: "/embody-shift", label: "Embody ShIFt" },
-      { href: "/#clarity-call", label: "Start with a Clarity Call" },
+      { href: "/#clarity-call", label: "Start with a Decision Clarity Session" },
     ],
   },
   {
@@ -318,13 +318,13 @@ export const routes = [
       },
       {
         h2: "Investment",
-        body: "$9,000–$18,000 per month, depending on advisory depth and need. Every journey starts with a Clarity Call; if you're finishing Architect ShIFt, the invitation to Embody opens at your retrospective.",
+        body: "$9,000–$18,000 per month, depending on advisory depth and need. Every journey starts with a Decision Clarity Session; if you're finishing Architect ShIFt, the invitation to Embody opens at your retrospective.",
       },
     ],
     links: [
       { href: "/the-path", label: "The P.A.T.H." },
       { href: "/architect-shift", label: "Architect ShIFt" },
-      { href: "/#clarity-call", label: "Start with a Clarity Call" },
+      { href: "/#clarity-call", label: "Start with a Decision Clarity Session" },
     ],
   },
   {
@@ -364,10 +364,10 @@ export const routes = [
     path: "/resources/faq",
     title: "FAQ | Painted Porch Strategies",
     description:
-      "Frequently asked questions about Painted Porch Strategies: the Clarity Call, the three ShIFts, the Organizational Appraisal, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
+      "Frequently asked questions about Painted Porch Strategies: the Decision Clarity Session, the three ShIFts, the Organizational Appraisal, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
     h1: "Frequently Asked Questions",
     intro:
-      "Answers to the questions we hear most often: where to start, what happens in a Clarity Call, how Envision, Architect and Embody ShIFt work, the Organizational Appraisal and P.A.T.H. Compass, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
+      "Answers to the questions we hear most often: where to start, what happens in a Decision Clarity Session, how Envision, Architect and Embody ShIFt work, the Organizational Appraisal and P.A.T.H. Compass, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
     links: commonLinks,
   },
   {
@@ -529,7 +529,7 @@ export const routes = [
       "Get in touch with Painted Porch Strategies to discuss partnership, the Organizational Appraisal, speaking, or workshops.",
     h1: "Contact Painted Porch Strategies",
     intro:
-      "Ready to talk? Send us a message and we will respond within one business day. Choose a Clarity Call, an Organizational Appraisal, or another interest on the form.",
+      "Ready to talk? Send us a message and we will respond within one business day. Choose a Decision Clarity Session, an Organizational Appraisal, or another interest on the form.",
     links: [
       { href: "/envision-shift", label: "Envision ShIFt" },
       { href: "/the-path", label: "The P.A.T.H." },
@@ -568,7 +568,7 @@ export const routes = [
       { href: "/the-path", label: "The P.A.T.H." },
       { href: "/envision-shift", label: "Envision ShIFt" },
       { href: "/architect-shift", label: "Architect ShIFt" },
-      { href: "/#clarity-call", label: "Start with a Clarity Call" },
+      { href: "/#clarity-call", label: "Start with a Decision Clarity Session" },
     ],
   },
   {

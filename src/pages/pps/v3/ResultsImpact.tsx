@@ -18,7 +18,7 @@ import { CLIENT_TESTIMONIALS } from "./testimonials";
  * It became /about/impact at the relaunch (plan Phase 5); the Our Impact page
  * before it is archived at /about/impact-archive.
  *
- * Figures: 28 organizations (homepage and draft site), $31,474 given (the
+ * Figures: 28 organizations (homepage and draft site), $31,749 given (the
  * Our Impact counter), 5% of every fee. PPS Admin kept them as they are for
  * the relaunch (2026-11-05).
  * Images (PPS-DEC-0023): both come from the live Our Impact page and move
@@ -27,13 +27,13 @@ import { CLIENT_TESTIMONIALS } from "./testimonials";
 
 const TITLE = "Results & Impact | Painted Porch Strategies";
 const DESCRIPTION =
-  "What our clients say, the organizations we've worked alongside, and where 5% of every fee has gone: $31,474 given to client-chosen charities to date.";
+  "What our clients say, the organizations we've worked alongside, and where 5% of every fee has gone: $31,749 given to client-chosen charities to date.";
 
 const LINK = "font-semibold text-heading underline decoration-heading/40 underline-offset-4 hover:decoration-heading";
 
 const STATS = [
   { value: "28", label: "Organizations we've worked with" },
-  { value: "$31,474", label: "Given to client-chosen charities to date" },
+  { value: "$31,749", label: "Given to client-chosen charities to date" },
   { value: "5%", label: "Of every engagement donated, in the client's name" },
 ];
 
@@ -211,9 +211,9 @@ export default function ResultsImpact() {
 
       <CTABand
         title="Do Work That Goes Further"
-        body="Every journey starts with a Clarity Call, and 5% of the fee goes somewhere good while you're at it."
+        body="Every journey starts with a Decision Clarity Session, and 5% of the fee goes somewhere good while you're at it."
         to={clarityCallSectionHref()}
-        label="Start with a Clarity Call"
+        label="Start with a Decision Clarity Session"
         image={openDoors}
         photoProfile="cta-photo-charcoal"
         imageAlt="Open double doors onto a sunlit garden path"

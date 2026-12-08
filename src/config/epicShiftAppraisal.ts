@@ -2,7 +2,7 @@
 // where its calls to action go.
 //
 // Governing decisions (pps-ops-hub docs/decisions):
-// - PPS-DEC-0018: public name "Epic ShIFt Organizational Appraisal", $24,000, Clarity Call first.
+// - PPS-DEC-0018: public name "Epic ShIFt Organizational Appraisal", $24,000, Decision Clarity Session first.
 // - PPS-DEC-0017: the retired Blue Door's public sale is closed; every Blue Door
 //   link goes to this appraisal's page.
 // - PPS-DEC-0010: six interviews, three executives and three people from
@@ -27,10 +27,10 @@ export const EPIC_SHIFT_APPRAISAL = {
   summary:
     "An interview-led organizational 360: six interviews, from executives to the frontline, read out as your P.A.T.H. Compass.",
   /** The sequence rule from PPS-DEC-0018. */
-  beginsWith: "Begins with a Clarity Call",
+  beginsWith: "Begins with a Decision Clarity Session",
 } as const;
 
-/** What a Clarity Call request is about, by the page it started from. */
+/** What a Decision Clarity Session request is about, by the page it started from. */
 export const CLARITY_CALL_TOPICS = {
   appraisal: "the Organizational Appraisal",
   architect: "Architect ShIFt",
@@ -39,19 +39,19 @@ export const CLARITY_CALL_TOPICS = {
 } as const;
 export type ClarityCallTopic = keyof typeof CLARITY_CALL_TOPICS;
 
-/** The homepage's Clarity Call section (price, what happens in the call, Amy's photo). */
+/** The homepage's Decision Clarity Session section (price, what happens in the call, Amy's photo). */
 export const CLARITY_CALL_SECTION_ID = "clarity-call";
 
 /**
- * Where every "Start with a Clarity Call" outside the homepage goes: the homepage's
- * Clarity Call section, not straight to the form (PPS Admin, 2026-11-06). The topic
- * rides along, so the section's "Book a Clarity Call" button can prefill the form with it.
+ * Where every "Start with a Decision Clarity Session" outside the homepage goes: the homepage's
+ * Decision Clarity Session section, not straight to the form (PPS Admin, 2026-11-06). The topic
+ * rides along, so the section's "Book a Decision Clarity Session" button can prefill the form with it.
  */
 export function clarityCallSectionHref(topic?: ClarityCallTopic): string {
   return `/${topic ? `?clarity=${topic}` : ""}#${CLARITY_CALL_SECTION_ID}`;
 }
 
-/** Reads the topic a Clarity Call link carried, ignoring anything that isn't a known topic. */
+/** Reads the topic a Decision Clarity Session link carried, ignoring anything that isn't a known topic. */
 export function clarityCallTopicFrom(value: string | null): ClarityCallTopic | undefined {
   return value && Object.prototype.hasOwnProperty.call(CLARITY_CALL_TOPICS, value)
     ? (value as ClarityCallTopic)
@@ -62,19 +62,19 @@ export function clarityCallTopicFrom(value: string | null): ClarityCallTopic | u
 export const CONTACT_FORM_SECTION_ID = "contact-form";
 
 /**
- * The homepage section's "Book a Clarity Call" button, until the GHL booking calendar is
+ * The homepage section's "Book a Decision Clarity Session" button, until the GHL booking calendar is
  * connected (PPS-DEC-0019): the working contact form, prefilled, opened at the form. The
- * The Clarity Call is its own interest, separate from the appraisal's legacy `blue-door` value.
+ * The Decision Clarity Session is its own interest, separate from the appraisal's legacy `blue-door` value.
  */
 /**
- * The line the contact form opens with. A Clarity Call request never names the
+ * The line the contact form opens with. A Decision Clarity Session request never names the
  * Organizational Appraisal (PPS Admin, 2026-11-25): the call stands on its own, so the
  * appraisal topic prefills a plain request. Other topics still name what they're about.
  */
 export function clarityCallMessageFor(topic: string): string {
   return topic === CLARITY_CALL_TOPICS.appraisal
-    ? "I'd like to start with a Clarity Call."
-    : `I'd like to start with a Clarity Call about ${topic}.`;
+    ? "I'd like to start with a Decision Clarity Session."
+    : `I'd like to start with a Decision Clarity Session about ${topic}.`;
 }
 
 export function clarityCallHrefFor(topic: string): string {

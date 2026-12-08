@@ -299,8 +299,8 @@ describe("buttons and form fields have 4px corners", () => {
 
   it("the closing band's button", async () => {
     const { CTABand } = await import("@/components/v3/Bits");
-    renderAt(<CTABand title="Ready?" body="Let's talk." to="/contact" label="Start with a Clarity Call" />);
-    expect(cornerClasses(screen.getByRole("link", { name: /Start with a Clarity Call/ }))).toEqual(["rounded"]);
+    renderAt(<CTABand title="Ready?" body="Let's talk." to="/contact" label="Start with a Decision Clarity Session" />);
+    expect(cornerClasses(screen.getByRole("link", { name: /Start with a Decision Clarity Session/ }))).toEqual(["rounded"]);
   });
 });
 
@@ -321,8 +321,8 @@ describe("public-site buttons are set in spaced capitals", () => {
 
   it("the closing band's button", async () => {
     const { CTABand } = await import("@/components/v3/Bits");
-    renderAt(<CTABand title="Ready?" body="Let's talk." to="/contact" label="Start with a Clarity Call" />);
-    expect(screen.getByRole("link", { name: /Start with a Clarity Call/ })).toHaveClass("cta-label");
+    renderAt(<CTABand title="Ready?" body="Let's talk." to="/contact" label="Start with a Decision Clarity Session" />);
+    expect(screen.getByRole("link", { name: /Start with a Decision Clarity Session/ })).toHaveClass("cta-label");
   });
 
   it("every shared Button drawn as a button, inside the public site only", async () => {

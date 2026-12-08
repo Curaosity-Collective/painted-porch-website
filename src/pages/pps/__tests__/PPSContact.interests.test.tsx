@@ -11,7 +11,7 @@ vi.mock("@/components/v3/Bits", () => ({ PageHero: () => null }));
 
 import PPSContact from "../PPSContact";
 
-describe("Separate Clarity Call and Organizational Appraisal requests", () => {
+describe("Separate Decision Clarity Session and Organizational Appraisal requests", () => {
   beforeEach(() => {
     sessionStorage.clear();
     invoke.mockReset().mockResolvedValue({ error: null });
@@ -33,7 +33,7 @@ describe("Separate Clarity Call and Organizational Appraisal requests", () => {
     await waitFor(() => expect(invoke).toHaveBeenCalledOnce());
   }
 
-  it("a Clarity Call link submits only the Clarity Call interest", async () => {
+  it("a Decision Clarity Session link submits only the Decision Clarity Session interest", async () => {
     await submit(CLARITY_CALL_CONTACT_HREF);
     expect(invoke).toHaveBeenCalledWith("submit-ghl-lead", expect.objectContaining({
       body: expect.objectContaining({ interests: ["Clarity Call"] }),
@@ -47,16 +47,16 @@ describe("Separate Clarity Call and Organizational Appraisal requests", () => {
     }));
   });
 
-  // PPS Admin (2026-11-25): the prefilled Clarity Call line must not reference the appraisal.
-  it("prefills the Clarity Call message without naming the Organizational Appraisal", () => {
+  // PPS Admin (2026-11-25): the prefilled Decision Clarity Session line must not reference the appraisal.
+  it("prefills the Decision Clarity Session message without naming the Organizational Appraisal", () => {
     render(<MemoryRouter initialEntries={[CLARITY_CALL_CONTACT_HREF]}><PPSContact /></MemoryRouter>);
     const details = document.querySelector("textarea") as HTMLTextAreaElement;
-    expect(details.value).toContain("Clarity Call");
+    expect(details.value).toContain("Decision Clarity Session");
     expect(details.value.toLowerCase()).not.toContain("appraisal");
   });
 
   it.each(Object.entries(CLARITY_CALL_TOPICS))(
-    "the %s Clarity Call message never names the appraisal",
+    "the %s Decision Clarity Session message never names the appraisal",
     (_topic, label) => {
       const message = clarityCallMessageFor(label);
       expect(message.toLowerCase()).not.toContain("appraisal");
@@ -64,7 +64,7 @@ describe("Separate Clarity Call and Organizational Appraisal requests", () => {
     },
   );
 
-  it("keeps naming the offering for Clarity Calls that start from one", () => {
+  it("keeps naming the offering for Decision Clarity Sessions that start from one", () => {
     expect(clarityCallMessageFor(CLARITY_CALL_TOPICS.architect)).toContain("Architect ShIFt");
     expect(clarityCallMessageFor(CLARITY_CALL_TOPICS.embody)).toContain("Embody ShIFt");
     expect(clarityCallMessageFor(CLARITY_CALL_TOPICS.path)).toContain("P.A.T.H.");

@@ -47,13 +47,13 @@ function renderPage() {
 describe("Phase Zero: Our Approach", () => {
   beforeEach(() => openQuiz.mockClear());
 
-  it("opens with the approved hero and a Clarity Call button", () => {
+  it("opens with the approved hero and a Decision Clarity Session button", () => {
     const { container } = renderPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Phase Zero™");
     expect(screen.getByText("Our Approach")).toBeInTheDocument();
     expect(flat(container.textContent ?? "")).toContain(flat("Before the kickoff. Before the rollout. Before the next big shIFt."));
     expect(container.textContent).toContain("Sustainable change is designed, not declared.");
-    const ctas = screen.getAllByRole("link", { name: /Start with a Clarity Call/ });
+    const ctas = screen.getAllByRole("link", { name: /Start with a Decision Clarity Session/ });
     expect(ctas.length).toBe(2);
     for (const cta of ctas) expect(cta).toHaveAttribute("href", clarityCallSectionHref());
   });
@@ -117,7 +117,7 @@ describe("Phase Zero: Our Approach", () => {
     );
   });
 
-  it("closes section 8 with Our Commitment, then the Partnership Promise, then the Clarity Call", () => {
+  it("closes section 8 with Our Commitment, then the Partnership Promise, then the Decision Clarity Session", () => {
     renderPage();
     const commitment = screen.getByText("You won't need us forever.");
     const possible = screen.getByRole("heading", { level: 2, name: "The Conditions That Shape Every Outcome" }).closest("section")!;
@@ -125,7 +125,7 @@ describe("Phase Zero: Our Approach", () => {
     expect(within(possible).getByText("Our Commitment")).toBeInTheDocument();
     const promise = screen.getByTestId("partnership-promise");
     expect(promise).toHaveTextContent(PARTNERSHIP_PROMISE.body);
-    const closing = screen.getAllByRole("link", { name: /Start with a Clarity Call/ }).at(-1)!;
+    const closing = screen.getAllByRole("link", { name: /Start with a Decision Clarity Session/ }).at(-1)!;
     expect(commitment.compareDocumentPosition(promise) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(promise.compareDocumentPosition(closing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
