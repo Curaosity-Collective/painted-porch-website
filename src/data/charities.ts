@@ -6,6 +6,12 @@
 export interface Charity {
   name: string;
   href: string;
+  /** Own icon in public/, for sites with no favicon. */
+  icon?: string;
+}
+
+export function charityIcon(c: Charity, size = 64): string {
+  return c.icon ?? `https://www.google.com/s2/favicons?domain=${new URL(c.href).hostname}&sz=${size}`;
 }
 
 export const CHARITIES: Charity[] = [
@@ -39,6 +45,6 @@ export const CHARITIES: Charity[] = [
   { name: "Blood Cancer NZ", href: "https://www.bloodcancer.org.nz/" },
   { name: "Alzheimer's Association", href: "https://act.alz.org/" },
   { name: "One N Ten", href: "https://onenten.org/" },
-  { name: "Samaritan", href: "https://www.samaritannj.org/" },
+  { name: "Samaritan", href: "https://www.samaritannj.org/", icon: "/charity-icons/samaritan.png" },
   { name: "Colorectal Cancer Alliance", href: "http://www.colorectalcancer.org/" },
 ];
