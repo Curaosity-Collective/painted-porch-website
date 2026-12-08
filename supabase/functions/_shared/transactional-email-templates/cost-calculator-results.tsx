@@ -74,7 +74,7 @@ const Email = (p: CalcResultsProps) => {
           <Section style={heroBox}>
             <Text style={heroLabel}>What clarity could save</Text>
             <Text style={heroValue}>
-              Clarity from the Epic ShIFt Organizational Appraisal, which begins with a Decision Clarity Session, could reduce that exposure by{' '}
+              Clarity from the Organizational Appraisal, which begins with a Decision Clarity Session, could reduce that exposure by{' '}
               <strong>{fmt(p.exposureLow)}–{fmt(p.exposureHigh)}</strong>.
             </Text>
             <Button href="https://onthepaintedporch.com/envision-shift" style={ctaButton}>
