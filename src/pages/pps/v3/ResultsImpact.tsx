@@ -195,7 +195,7 @@ export default function ResultsImpact() {
             We ask you to build for the long term: to think about what your choices sustain. It would be strange to run our own practice any other way. Giving isn't a campaign here; it's part of our foundational architecture.
           </p>
           <p>
-            It also keeps us honest about who we want as clients. The leaders who light up at this page tend to be the
+            It also keeps us honest about who's a right fit for our style and values around work. The leaders who light up at this page tend to be the
             ones building organizations worth carrying change.
           </p>
           <p>
