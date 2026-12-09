@@ -293,7 +293,7 @@ export const routes = [
       },
       {
         h2: "One integrated engagement",
-        body: "Starting at $90,000, offered in a weekly and a biweekly version. Architect ShIFt follows the Organizational Appraisal, and the appraisal begins with a Decision Clarity Session.",
+        body: "Starting at $90,000, offered in a weekly and a biweekly version. Architect ShIFt follows the Organizational Appraisal.",
       },
     ],
     links: [
