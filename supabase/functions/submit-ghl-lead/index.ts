@@ -4,7 +4,13 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
 import { queueInquiryReceipt, inquiryReceiptData } from '../_shared/inquiry-email.ts';
-import { findSubmittedOpportunity, isCalendarDate, submissionMarker } from '../_shared/contact-submission.ts';
+import {
+  NEWSLETTER_NEW_CONTACT_DND,
+  existingContactAdditions,
+  findSubmittedOpportunity,
+  isCalendarDate,
+  submissionMarker,
+} from '../_shared/contact-submission.ts';
 
 const submissionSchema = z.object({
   firstName: z.string().trim().min(1).max(100), lastName: z.string().trim().max(100).default(''),
@@ -225,34 +231,42 @@ async function upsertContact(
   }
 
   if (existingContact) {
-    // Contact EXISTS — update with new info, preserve source and firstContactDate
+    // Contact EXISTS. The form doesn't prove who sent it, so add to the record and never overwrite
+    // or remove: tags merge, phone and company fill only empty fields, names and do-not-disturb
+    // stay as they are (PPS Admin, 2026-12-09: "Yes, fix the overwrite now."). The duplicate
+    // search returns a partial contact, so read the full record first.
     const contactId = existingContact.id as string;
+    const fullRes = await fetch(`${GHL_BASE}/contacts/${contactId}`, { method: "GET", headers: ghlHeaders(apiKey) });
+    if (!fullRes.ok) {
+      const errText = await fullRes.text();
+      console.error("GHL contact read error:", fullRes.status, errText);
+      throw new Error(`Failed to read contact: ${fullRes.status}`);
+    }
+    const full = ((await fullRes.json())?.contact ?? existingContact) as Record<string, unknown>;
+
+    const additions = existingContactAdditions(full, {
+      phone: payload.phone,
+      company: payload.company,
+      newsletter: payload.newsletter,
+      tags: sanitizeTags(payload.tags),
+      newsletterTag: NEWSLETTER_TAG,
+    });
+    if (additions.newsletterHeld) console.log("Newsletter request held for confirmation: email DND is on");
 
     const updateBody: Record<string, unknown> = {
-      firstName: payload.firstName.trim(),
-      lastName: payload.lastName.trim(),
-      email: payload.email.trim(),
-      tags: contactTags,
+      tags: additions.tags,
       customFields: buildContactCustomFields({
         setStatus: false,
         setFirstContactDate: false,
         // Write-once: only stamp first_touch_brand when it is still empty
-        setFirstTouchBrand: !hasPopulatedCustomField(existingContact, "first_touch_brand"),
+        setFirstTouchBrand: !hasPopulatedCustomField(full, "first_touch_brand"),
       }),
     };
-
-    if (payload.phone) updateBody.phone = payload.phone.trim();
-    if (payload.company) updateBody.companyName = payload.company.trim();
-
-    if (payload.newsletter) {
-      updateBody.dnd = false;
-      updateBody.dndSettings = {
-        Email: { status: "active" },
-      };
-    }
+    if (additions.phone) updateBody.phone = additions.phone;
+    if (additions.companyName) updateBody.companyName = additions.companyName;
 
     // Only set source if existing source is blank/empty
-    const existingSource = existingContact.source as string | undefined;
+    const existingSource = full.source as string | undefined;
     if (!existingSource || existingSource.trim() === "") {
       updateBody.source = "Website Contact";
     }
@@ -290,10 +304,11 @@ async function upsertContact(
     if (payload.company) createBody.companyName = payload.company.trim();
 
     if (payload.newsletter) {
+      // In GHL, an "active" DND status blocks the channel, so the old "active" here turned email
+      // OFF for everyone who ticked the box (seen in testing, PPS Admin, 2026-12-09).
+      // "inactive" allows email.
       createBody.dnd = false;
-      createBody.dndSettings = {
-        Email: { status: "active" },
-      };
+      createBody.dndSettings = NEWSLETTER_NEW_CONTACT_DND;
     }
 
     const createRes = await fetch(`${GHL_BASE}/contacts/`, {
