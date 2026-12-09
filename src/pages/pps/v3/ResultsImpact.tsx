@@ -1,6 +1,7 @@
 import paintSplash from "@/assets/images/our-impact-hero.jpg";
 import openDoors from "@/assets/images/impact-cta-begin.jpg";
 import { CTABand, Kicker, PageHero, Prose, V3_H2 } from "@/components/v3/Bits";
+import StatCounter from "@/components/v3/StatCounter";
 import { ShIFt } from "@/components/v3/ShIFt";
 import ClientLogoMarquee from "@/components/pps/ClientLogoMarquee";
 import { SmartLink } from "@/components/pps/SmartLink";
@@ -32,9 +33,9 @@ const DESCRIPTION =
 const LINK = "font-semibold text-heading underline decoration-heading/40 underline-offset-4 hover:decoration-heading";
 
 const STATS = [
-  { value: "28", label: "Organizations we've worked with" },
-  { value: "$31,749", label: "Given to client-chosen charities to date" },
-  { value: "5%", label: "Of every engagement donated, in the client's name" },
+  { end: 28, prefix: "", suffix: "", label: "Organizations we've worked with" },
+  { end: 31749, prefix: "$", suffix: "", label: "Given to client-chosen charities to date" },
+  { end: 5, prefix: "", suffix: "%", label: "Of every engagement donated, in the client's name" },
 ];
 
 const TESTIMONIALS = CLIENT_TESTIMONIALS;
@@ -66,10 +67,12 @@ export default function ResultsImpact() {
             The Running Tally
           </h2>
           <dl className="mt-10 grid gap-10 sm:grid-cols-3">
-            {STATS.map((s) => (
+            {STATS.map((s, i) => (
               <div key={s.label} className="flex flex-col-reverse gap-3 border-t-2 border-heading pt-6">
                 <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-foreground">{s.label}</dt>
-                <dd className="font-display text-5xl font-bold tabular-nums text-heading md:text-6xl">{s.value}</dd>
+                <dd className="font-display text-5xl font-bold tabular-nums text-heading md:text-6xl">
+                  <StatCounter end={s.end} prefix={s.prefix} suffix={s.suffix} delay={i * 200} />
+                </dd>
               </div>
             ))}
           </dl>
