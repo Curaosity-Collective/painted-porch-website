@@ -107,9 +107,9 @@
   },
   "/architect-shift": {
     "title": "Architect ShIFt | Painted Porch Strategies",
-    "description": "An executive strategy & authorship intensive, a 90-day sprint and a retrospective to decide your next step. Starting at $90,000.",
+    "description": "An executive strategy & authorship intensive, a 90-day sprint and a retrospective to decide your next step. Starting at $29,000/mo.",
     "ogTitle": "Architect ShIFt | Painted Porch Strategies",
-    "ogDescription": "An executive strategy & authorship intensive, a 90-day sprint and a retrospective to decide your next step. Starting at $90,000.",
+    "ogDescription": "An executive strategy & authorship intensive, a 90-day sprint and a retrospective to decide your next step. Starting at $29,000/mo.",
     "source": "src/pages/pps/v3/ArchitectShift.tsx",
     "pageOwnsSeo": true,
     "imageSource": "src/assets/v3/embody-hero-poster.jpg",
@@ -229,9 +229,9 @@
   },
   "/envision-shift": {
     "title": "The Organizational Appraisal",
-    "description": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Investment: $24,000.",
+    "description": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Starting at $5,900/mo.",
     "ogTitle": "The Organizational Appraisal",
-    "ogDescription": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Investment: $24,000.",
+    "ogDescription": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Starting at $5,900/mo.",
     "source": "src/pages/pps/v3/EnvisionShift.tsx",
     "pageOwnsSeo": true,
     "imageSource": "src/assets/v3/envision-hero-poster.jpg",

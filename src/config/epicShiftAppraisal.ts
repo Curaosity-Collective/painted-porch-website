@@ -24,8 +24,8 @@ export const EPIC_SHIFT_APPRAISAL = {
   path: "/envision-shift",
   /** Label for buttons that open the appraisal page. */
   ctaLabel: "Envision Epic ShIFt",
-  priceUsd: 24000,
-  priceDisplay: "$24,000",
+  priceUsd: 5900,
+  priceDisplay: "Starting at $5,900/mo",
   /** Short scope line used on cards and summaries. */
   scope: "Six interviews, executives to the frontline",
   /** One-sentence description used on cards, quiz results and emails. */

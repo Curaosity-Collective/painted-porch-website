@@ -88,3 +88,5 @@
 - [x] Logo-order IF blend on every non-problem IF (heroes, menu, closing sections) and the E P I C letters; problem IFs stay raspberry (PPS Admin, 2026-11-24)
 - [x] Audit which recent changes were overwritten by the backup merge
 - [x] Take the Organizational Appraisal out of the Clarity Call prefilled contact message (PPS Admin, 2026-11-25). Phone check: the form opens on "I'd like to start with a Clarity Call." from both the homepage button and the Envision ShIFt link; Clarity Calls that start from Architect, Embody or the P.A.T.H. still name those. 17 contact and homepage tests pass; not published.
+
+- [x] Update approved workshop, speaking, coaching and monthly offer prices; swap offer header label/stage order. All eight saved workshop prices and ten public pages verified in browser, matching search pricing updated without regeneration; website publishing pending.

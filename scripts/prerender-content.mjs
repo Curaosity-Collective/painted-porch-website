@@ -189,7 +189,7 @@ export const routes = [
     path: "/envision-shift",
     title: "The Organizational Appraisal | Painted Porch Strategies",
     description:
-      "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Investment: $24,000.",
+      "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Starting at $5,900/mo.",
     h1: "Envision ShIFt — The Organizational Appraisal",
     intro:
       "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next.",
@@ -200,7 +200,7 @@ export const routes = [
       },
       {
         h2: "What it produces",
-        body: "Your P.A.T.H. Roadmap: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Investment: $24,000.",
+        body: "Your P.A.T.H. Roadmap: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Starting at $5,900/mo.",
       },
     ],
     links: [
@@ -282,7 +282,7 @@ export const routes = [
     path: "/architect-shift",
     title: "Architect ShIFt | Painted Porch Strategies",
     description:
-      "An executive strategy & authorship intensive, a 90-day pillar-fortification sprint and a retrospective that decides your organization's next step. Starting at $90,000, in a weekly or a biweekly version.",
+      "An executive strategy & authorship intensive, a 90-day pillar-fortification sprint and a retrospective that decides your organization's next step. Starting at $29,000/mo, in a weekly or a biweekly version.",
     h1: "Architect ShIFt",
     intro:
       "Author the direction together. Fortify the pillars that need to hold first. Then decide whether your organization is ready to design and lead its next epic shIFt.",
@@ -293,7 +293,7 @@ export const routes = [
       },
       {
         h2: "One integrated engagement",
-        body: "Starting at $90,000, offered in a weekly and a biweekly version. Architect ShIFt follows the Organizational Appraisal.",
+        body: "Starting at $29,000/mo, offered in a weekly and a biweekly version. Architect ShIFt follows the Organizational Appraisal.",
       },
     ],
     links: [

@@ -692,7 +692,7 @@ export default function SpeakingWorkshopTopics() {
       <ParallaxCTA
         eyebrow="Bring a Topic to Your Team"
         headline="Pick a topic. We'll shape it to your moment."
-        description="Speaking engagements start at $5,000. Every topic above adapts to your audience, your industry, and your current shIFt. Tell us where you are and we'll recommend the right format: keynote, workshop, or a combination that creates lasting change."
+        description="Speaking from $5,900. Workshops from $6,400. Every topic above adapts to your audience, your industry, and your current shIFt. Tell us where you are and we'll recommend the right format: keynote, workshop, or a combination that creates lasting change."
         overlayTone="teal"
         backgroundImage={workshopTable}
         actions={[

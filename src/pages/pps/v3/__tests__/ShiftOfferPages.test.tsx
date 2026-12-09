@@ -57,7 +57,7 @@ describe("ArchitectShift (draft)", () => {
     const { container } = renderPage(ArchitectShift);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Architect ShIFt$/);
     const text = container.textContent ?? "";
-    expect(text).toContain("Starting at $90,000");
+    expect(text).toContain("Starting at $29,000/mo");
     expect(text).toMatch(/weekly and a biweekly version/);
     expect(text).not.toContain("136,000");
     expectNoDraftLeftovers(text);

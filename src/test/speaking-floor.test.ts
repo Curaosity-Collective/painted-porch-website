@@ -11,13 +11,13 @@ const SPEAKING_PAGES = [
 ];
 
 describe("speaking pricing transparency", () => {
-  it.each(SPEAKING_PAGES)("%s shows the approved $5,000 speaking floor", (path) => {
-    expect(read(path)).toContain("Speaking engagements start at $5,000.");
+  it.each(SPEAKING_PAGES)("%s shows the approved speaking and workshop floors", (path) => {
+    expect(read(path)).toContain("Speaking from $5,900. Workshops from $6,400.");
   });
 
-  it("the contact page names 1:1 coaching in the $5,000 floor", () => {
+  it("the contact page names 1:1 coaching at $5,900 without changing advisory", () => {
     expect(read("src/pages/pps/PPSContact.tsx")).toContain(
-      "Workshops start at $7,500; speaking, advisory, and 1:1 coaching start at $5,000.",
+      "Workshops start at $6,400; speaking and 1:1 coaching start at $5,900; advisory starts at $5,000.",
     );
   });
 });
