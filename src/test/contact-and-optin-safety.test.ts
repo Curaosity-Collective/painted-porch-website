@@ -51,7 +51,9 @@ describe("Contact form (/contact)", () => {
     expect(server).toContain('await queueInquiryReceipt');
     expect(server).toMatch(/templateName:\s*["']contact-notification["']/);
     expect(receipt).toMatch(/templateName:\s*["']contact-confirmation["']/);
-    expect(src).toContain('submissionId: crypto.randomUUID()');
+    // One ID per form, kept across retries (the handler uses it to avoid a second opportunity).
+    expect(src).toMatch(/useState\(\(\) => crypto\.randomUUID\(\)\)/);
+    expect(src).toMatch(/submissionId,\n/);
     expect(src).not.toContain('"send-transactional-email"');
   });
 
