@@ -53,7 +53,7 @@ export default function ResultsImpact() {
       <PageHero
         kicker="Results & Impact"
         title="Proof, Not Promises"
-        intro="We'd rather show you a running tally than tell you we care. Here's what clarity before commitment looks like in practice: in our clients' words, in the organizations we've worked alongside, and in where 5% of every fee has gone."
+        intro="Here's what clarity before commitment looks like in practice: in our clients' words, in the organizations we've worked alongside, and in where 5% of every fee has gone."
         video={{ slotKey: "impact-hero", poster: paintSplash, alt: "Teal, lime, gold, raspberry and purple paint bursting outward against a dark background" }}
         ghost="5%"
       />
