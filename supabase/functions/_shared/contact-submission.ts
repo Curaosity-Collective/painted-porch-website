@@ -93,3 +93,35 @@ export function existingContactAdditions(
 
 /** A newsletter tick on a new contact allows email: Email DND "inactive" ("active" blocks it). */
 export const NEWSLETTER_NEW_CONTACT_DND = { Email: { status: "inactive" } } as const;
+
+/** True when a contact's custom field (matched by GHL field ID) already holds a value. */
+export function hasCustomFieldValue(contact: { customFields?: unknown } | null | undefined, fieldId: string): boolean {
+  const fields = Array.isArray(contact?.customFields) ? (contact!.customFields as Array<Record<string, unknown>>) : [];
+  return fields.some((f) => {
+    if (f.id !== fieldId) return false;
+    const v = f.value ?? f.field_value;
+    return Array.isArray(v) ? v.length > 0 : String(v ?? "").trim() !== "";
+  });
+}
+
+/**
+ * The update a free-resource opt-in may send for a contact that already exists (PPS Admin,
+ * 2026-12-09: "Yes, fix all five now."). Every opt-in also subscribes to the newsletter, so:
+ * tags merge, the newsletter tag is held for confirmation when email DND is on, names and DND
+ * are never sent, and the source field is filled only when empty.
+ */
+export function optinExistingContactUpdate(
+  existing: ExistingContact & { customFields?: unknown },
+  input: { tags: string[]; newsletterTag: string; sourceFieldId: string; sourceLabel: string },
+): { body: { tags: string[]; customFields?: Array<{ id: string; field_value: string }> }; newsletterHeld: boolean } {
+  const a = existingContactAdditions(existing, {
+    tags: input.tags,
+    newsletter: true,
+    newsletterTag: input.newsletterTag,
+  });
+  const body: { tags: string[]; customFields?: Array<{ id: string; field_value: string }> } = { tags: a.tags };
+  if (!hasCustomFieldValue(existing, input.sourceFieldId)) {
+    body.customFields = [{ id: input.sourceFieldId, field_value: input.sourceLabel }];
+  }
+  return { body, newsletterHeld: a.newsletterHeld };
+}
