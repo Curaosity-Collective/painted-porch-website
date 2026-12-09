@@ -1,4 +1,5 @@
 import { Check, MessageSquare } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import envisionPoster from "@/assets/v3/envision-hero-poster.jpg";
 import paintedGazebo from "@/assets/v3/envision-painted-gazebo.jpg.asset.json";
@@ -9,9 +10,8 @@ import { GhostLayer, ParallaxImage, StickyMedia } from "@/components/v3/Motion";
 import { Reveal } from "@/components/v3/Reveal";
 import { ShIFt } from "@/components/v3/ShIFt";
 import { PartnershipPromiseNote } from "@/components/v3/PartnershipPromiseNote";
-import { usePathFinderQuiz } from "@/components/pps/quiz/PathFinderQuizProvider";
 import CostCalculatorDialog from "@/components/pps/blue-door/CostCalculatorDialog";
-import { EPIC_SHIFT_APPRAISAL, clarityCallSectionHref } from "@/config/epicShiftAppraisal";
+import { APPRAISAL_INQUIRY_HREF, EPIC_SHIFT_APPRAISAL, clarityCallSectionHref } from "@/config/epicShiftAppraisal";
 import { useDocumentSeo } from "@/hooks/useDocumentSeo";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -21,16 +21,16 @@ import { getSiteUrl } from "@/lib/site-url";
  * every retired Blue Door link now lands on (PPS-DEC-0017).
  *
  * Changes from the draft:
- * - The closing call to action starts a Decision Clarity Session through the working
- *   contact form until the GHL booking calendar is connected (PPS-DEC-0019),
- *   instead of the draft's unconnected /ready quiz.
- * - The "After your Compass" note linking to /architect-shift returns when that
+ * - The closing call to action follows PPS-DEC-0078 item 14: the main button opens the contact
+ *   form for an appraisal inquiry, and one text link offers the Decision Clarity Session to
+ *   visitors still choosing their direction. Nothing else.
+ * - The "After your Roadmap" note linking to /architect-shift returns when that
  *   page is brought over (plan Phase 2).
  */
 
 const TITLE = "The Organizational Appraisal";
 const DESCRIPTION =
-  "Six interviews, from executives to the frontline, inform your P.A.T.H. Compass and recommended next step. Investment: $24,000.";
+  "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Investment: $24,000.";
 
 const produces = [
   {
@@ -81,7 +81,7 @@ const steps = [
   },
   {
     n: "03",
-    title: "Receive Your P.A.T.H. Compass",
+    title: "Receive Your P.A.T.H. Roadmap",
     time: "Your best next step",
     body: "A strategic reading of your organization's architecture: where you can move now, what needs reinforcement, and your recommended next steps.",
   },
@@ -90,7 +90,7 @@ const steps = [
 const expect = [
   "Six interviews: three executives, and three people from mid-level through the frontline",
   "An organizational 360 and strategic appraisal",
-  "Your P.A.T.H. Compass and recommended next step",
+  "Your P.A.T.H. Roadmap and recommended next step",
 ];
 
 const included = [
@@ -102,7 +102,6 @@ const included = [
 ];
 
 export default function EnvisionShift() {
-  const quiz = usePathFinderQuiz();
   useDocumentSeo({
     title: TITLE,
     description: DESCRIPTION,
@@ -165,19 +164,19 @@ export default function EnvisionShift() {
                 source="PwC · Pulse Survey: Focused on reinvention"
               >
                 of executives say their organizations struggle to capture value from technology investments. The
-                earlier question is what the organization is prepared to carry—and what the investment is meant to
+                earlier question is what the organization can carry—and what the investment is meant to
                 make possible.
               </EvidenceNote>
               <p>
                 It shows what your organization can realistically pursue before your next initiative begins, so you commit to a direction you can actually carry, not one that only looks right on a slide.
               </p>
               <p>
-                Your P.A.T.H. Compass isn't designed to funnel every organization toward the same next step. It may point toward
+                Your P.A.T.H. Roadmap isn't designed to funnel every organization toward the same next step. It may point toward
                 moving now, reinforcing a foundation first, resequencing the initiative, or choosing not to proceed.
                 Clarity is valuable even when it changes the plan.
               </p>
               <p>
-                Every epic <ShIFt lowercase /> starts with seeing clearly, including whether your organization is ready to
+                Every epic <ShIFt lowercase /> starts with seeing clearly, including whether your organization can
                 carry the one you're imagining.
               </p>
               <p>
@@ -193,7 +192,7 @@ export default function EnvisionShift() {
         <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-24">
           <Kicker>What It Produces</Kicker>
           <h2 className={`mt-5 max-w-2xl ${V3_H2}`}>
-            Your P.A.T.H. Compass
+            Your P.A.T.H. Roadmap
           </h2>
           <div className="mt-10">
             <NumberedList items={produces} tone="prepare" />
@@ -264,7 +263,7 @@ export default function EnvisionShift() {
                   {EPIC_SHIFT_APPRAISAL.priceDisplay}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-foreground">
-                  Every appraisal begins with a Decision Clarity Session.
+                  It starts with an inquiry. We follow up with you personally to talk through the decision in front of you before anything is proposed.
                 </p>
               </div>
             </Reveal>
@@ -324,22 +323,21 @@ export default function EnvisionShift() {
         title="Ready to Begin?"
         body={
           <>
-            The Organizational Appraisal begins with a Decision Clarity Session. Start there, and the appraisal
-            becomes your natural next step.
+            Tell us about the decision or change in front of you. We'll follow up to talk through where things
+            stand and what comes next.
           </>
         }
-        to={clarityCallSectionHref("appraisal")}
-        label="Start with a Decision Clarity Session"
+        to={APPRAISAL_INQUIRY_HREF}
+        label="Ask About the Appraisal"
         secondary={
           <>
-            Not sure where to begin?{" "}
-            <button
-              type="button"
-              onClick={quiz.open}
+            Still choosing your direction?{" "}
+            <Link
+              to={clarityCallSectionHref("appraisal")}
               className="underline underline-offset-4 transition-colors hover:text-gold"
             >
-              Find Your Next <ShIFt onDark />
-            </button>
+              Start with a Decision Clarity Session
+            </Link>
             .
           </>
         }

@@ -110,8 +110,8 @@ const faqs: { q: ReactNode; a: ReactNode; key: string }[] = [
     ),
     a: (
       <>
-        It's the first step. Architect <ShIFt /> builds on the appraisal, which begins with a Decision Clarity Session. Your P.A.T.H.
-        Compass grounds the intensive in shared evidence about your organization's architecture and capability.
+        It's the first step. Architect <ShIFt /> builds on the appraisal. Your P.A.T.H.
+        Roadmap grounds the intensive in shared evidence about your organization's architecture and capability.
       </>
     ),
   },
@@ -388,8 +388,7 @@ export default function ArchitectShift() {
               The Organizational Appraisal reveals where you really stand on the path to your next
               stage of becoming — and what's blocking progress.
               This interview-led organizational 360 includes six interviews (three executives, and three people from
-              mid-level through the frontline) and your P.A.T.H. Compass. It's the first step into Architect <ShIFt />, and it
-              begins with a Decision Clarity Session.
+              mid-level through the frontline) and your P.A.T.H. Roadmap. It's the first step into Architect <ShIFt />.
             </p>
             <Link
               to="/envision-shift"
@@ -439,8 +438,7 @@ export default function ArchitectShift() {
         title="Every Journey Starts With a Decision Clarity Session"
         body={
           <>
-            Architect <ShIFt onDark /> follows the Organizational Appraisal, and the appraisal
-            begins with a Decision Clarity Session.
+            Architect <ShIFt onDark /> follows the Organizational Appraisal.
           </>
         }
         to={clarityCallSectionHref("architect")}

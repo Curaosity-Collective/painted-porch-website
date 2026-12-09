@@ -123,7 +123,7 @@ const OFFERS = [
         six interviews from executives to the frontline.
       </>
     ),
-    note: "Begins with a Decision Clarity Session",
+    note: "Interview-led organizational 360",
     cta: "Explore Envision",
   },
   {

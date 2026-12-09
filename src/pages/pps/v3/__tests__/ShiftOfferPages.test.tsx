@@ -202,3 +202,24 @@ describe("The six trigger moments (ICP Intelligence §3; PPS Admin, 2026-11-06)"
     }
   });
 });
+
+describe("Envision ShIFt calls to action (PPS-DEC-0078 item 14) and report name (PPS-DEC-0066)", () => {
+  it("leads with an appraisal inquiry and offers the Decision Clarity Session as the one text link", () => {
+    const { container } = renderPage(EnvisionShift);
+    expect(screen.getByRole("link", { name: /Ask About the Appraisal/i })).toHaveAttribute(
+      "href",
+      "/contact?scope=Company&interest=blue-door#contact-form",
+    );
+    const session = screen.getAllByRole("link", { name: /Start with a Decision Clarity Session/ });
+    expect(session).toHaveLength(1);
+    expect(session[0].getAttribute("href")).toMatch(/^\/\?clarity=appraisal#clarity-call$/);
+    // No third call to action: the guide is reached from the contact form (item 12), not this band.
+    expect(screen.queryByRole("button", { name: /Find Your Next/ })).toBeNull();
+    const text = container.textContent ?? "";
+    expect(text).not.toMatch(/begins with a Decision Clarity Session/i);
+    expect(text).not.toMatch(/P\.A\.T\.H\. Compass/);
+    expect(text).toMatch(/P\.A\.T\.H\. Roadmap/);
+    // PPS-DEC-0077 item 1: no readiness framing that assesses the buyer.
+    expect(text).not.toMatch(/ready to\s+carry|prepared to carry/);
+  });
+});

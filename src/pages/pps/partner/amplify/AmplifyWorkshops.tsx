@@ -305,7 +305,7 @@ export default function AmplifyWorkshops() {
                   <div className="flex items-center gap-4 text-sm">
                     <span className="font-semibold text-navy">{EPIC_SHIFT_APPRAISAL.priceDisplay}</span>
                     <span className="text-foreground/70">|</span>
-                    <span className="text-foreground/70">{EPIC_SHIFT_APPRAISAL.beginsWith}</span>
+                    <span className="text-foreground/70">{EPIC_SHIFT_APPRAISAL.scope}</span>
                   </div>
                 </div>
                 <Link to="/envision-shift">
