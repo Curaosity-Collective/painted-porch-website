@@ -15,6 +15,11 @@ export function useCountUp({ end, duration = 2000, startOnView = true, delay = 0
   // Intersection observer to trigger on scroll into view
   useEffect(() => {
     if (!startOnView || !ref.current) return;
+    // Without IntersectionObserver (older browsers, tests), count up straight away rather than crash.
+    if (typeof IntersectionObserver === "undefined") {
+      setStarted(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
