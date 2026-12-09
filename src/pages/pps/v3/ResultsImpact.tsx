@@ -196,10 +196,10 @@ export default function ResultsImpact() {
           </p>
           <p>
             It also keeps us honest about who's a right fit for our style and values around work. The leaders who light up at this page tend to be the
-            ones building organizations worth carrying change.
+            ones building organizations worth carrying the good change we seek.
           </p>
           <p>
-            Serious about the work, not about the way. If you're the kind of leader who reads an impact page before a
+            We're serious about the work, not about the way. If you're the kind of leader who reads an impact page before a
             services page, we'll probably get along.{" "}
             <SmartLink to="/about" className={LINK}>
               <span>Meet the practice →</span>
