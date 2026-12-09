@@ -189,7 +189,7 @@ export const routes = [
     path: "/envision-shift",
     title: "The Organizational Appraisal | Painted Porch Strategies",
     description:
-      "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Starting at $5,900/mo.",
+      "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Investment: $24,000.",
     h1: "Envision ShIFt — The Organizational Appraisal",
     intro:
       "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next.",
@@ -200,7 +200,7 @@ export const routes = [
       },
       {
         h2: "What it produces",
-        body: "Your P.A.T.H. Roadmap: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Starting at $5,900/mo.",
+        body: "Your P.A.T.H. Roadmap: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Investment: $24,000.",
       },
     ],
     links: [
@@ -308,7 +308,7 @@ export const routes = [
     path: "/embody-shift",
     title: "Embody ShIFt | Painted Porch Strategies",
     description:
-      "Ongoing advisory while your organization designs and leads the change it envisioned and authored, reinforcing it as a continuous practice. $9,000–$18,000 per month, depending on advisory depth and need.",
+      "Ongoing advisory while your organization designs and leads the change it envisioned and authored, reinforcing it as a continuous practice. Starting at $5,900/mo, depending on advisory depth and need.",
     h1: "Embody ShIFt",
     intro:
       "Your organization is ready to design and lead the change it envisioned and authored. Ongoing advisory reinforces the habits, judgment, decision authority, and structures that make epic shIFt a continuous practice.",
@@ -319,7 +319,7 @@ export const routes = [
       },
       {
         h2: "Investment",
-        body: "$9,000–$18,000 per month, depending on advisory depth and need. Every journey starts with a Decision Clarity Session; if you're finishing Architect ShIFt, the invitation to Embody opens at your retrospective.",
+        body: "Starting at $5,900/mo, depending on advisory depth and need. Every journey starts with a Decision Clarity Session; if you're finishing Architect ShIFt, the invitation to Embody opens at your retrospective.",
       },
     ],
     links: [

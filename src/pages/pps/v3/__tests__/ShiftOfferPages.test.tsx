@@ -82,12 +82,11 @@ describe("ArchitectShift (draft)", () => {
 describe("EmbodyShift (draft)", () => {
   beforeEach(() => openQuiz.mockClear());
 
-  it("names the offer without Epic and shows the approved monthly range", () => {
+  it("names the offer without Epic and shows the approved monthly starting price", () => {
     const { container } = renderPage(EmbodyShift);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Embody ShIFt$/);
     const text = container.textContent ?? "";
-    expect(text).toContain("$9,000–$18,000");
-    expect(text).toMatch(/per month/);
+    expect(text).toContain("Starting at $5,900/mo");
     expectNoDraftLeftovers(text);
   });
 

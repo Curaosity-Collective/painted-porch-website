@@ -118,9 +118,9 @@
   },
   "/embody-shift": {
     "title": "Embody ShIFt | Painted Porch Strategies",
-    "description": "Ongoing advisory while your organization designs and leads its change, reinforcing it as a continuous practice. $9,000–$18,000 per month.",
+    "description": "Ongoing advisory while your organization designs and leads its change, reinforcing it as a continuous practice. Starting at $5,900/mo.",
     "ogTitle": "Embody ShIFt | Painted Porch Strategies",
-    "ogDescription": "Ongoing advisory while your organization designs and leads its change, reinforcing it as a continuous practice. $9,000–$18,000 per month.",
+    "ogDescription": "Ongoing advisory while your organization designs and leads its change, reinforcing it as a continuous practice. Starting at $5,900/mo.",
     "source": "src/pages/pps/v3/EmbodyShift.tsx",
     "pageOwnsSeo": true,
     "imageSource": "src/assets/heroes/approach-hero.jpg",
@@ -229,9 +229,9 @@
   },
   "/envision-shift": {
     "title": "The Organizational Appraisal",
-    "description": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Starting at $5,900/mo.",
+    "description": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Investment: $24,000.",
     "ogTitle": "The Organizational Appraisal",
-    "ogDescription": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Starting at $5,900/mo.",
+    "ogDescription": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Investment: $24,000.",
     "source": "src/pages/pps/v3/EnvisionShift.tsx",
     "pageOwnsSeo": true,
     "imageSource": "src/assets/v3/envision-hero-poster.jpg",
