@@ -148,7 +148,8 @@ const SERVICE_LD = {
     areaServed: { "@type": "Country", name: "United States" },
     offers: {
       "@type": "Offer",
-      price: "24000",
+      price: "5900",
+      priceSpecification: { "@type": "UnitPriceSpecification", minPrice: 5900, priceCurrency: "USD", billingDuration: "P1M" },
       priceCurrency: "USD",
       url: `${SITE}/envision-shift`,
     },

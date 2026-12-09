@@ -67,7 +67,7 @@ export default function EmbodyShift() {
   return (
     <div className="pps-v3">
       <PageHero
-        kicker="TAKE OFF AND CREATE HABITS · BECOME IT"
+        kicker="Become It · Take Off & Create Habits"
         title={
           <>
             Embody <ShIFt onDark />
