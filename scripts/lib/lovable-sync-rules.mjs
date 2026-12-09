@@ -10,6 +10,11 @@
  *   - it changes CI, this automation or the rules files that steer Claude and Manus sessions;
  *   - it conflicts with main, or main has moved on so the checks didn't test the merged result.
  *
+ * It skips a branch that a newer Lovable sync branch already contains: that newer branch merges both.
+ * Merging the older one would give main a commit that Lovable's newest work doesn't contain, and
+ * Lovable then treats main as an outside push, resets to it and sets its own newest work aside
+ * (8 Dec 2026: two resets in a burst of edits, PRs #95 and #96). PPS Admin, 2026-12-09: "Ok".
+ *
  * Database and server-function changes are not held: Lovable applies them itself when they're
  * approved in the editor, so holding the GitHub copy wouldn't stop them; it would only bring
  * back the sync warning. Their checks (migration records, the Vitest suite) still gate the merge.
@@ -56,6 +61,21 @@ export function isHeld(file) {
 }
 
 /**
+ * The newer Lovable sync branch that already contains `sha`, if any.
+ * @param {string} sha                     the commit being judged
+ * @param {string} branch                  its own branch, which is never its own successor
+ * @param {{name: string, sha: string}[]} heads  every lovable-sync branch and the commit it points at
+ * @param {(ancestor: string, descendant: string) => boolean} isAncestor
+ * @returns {string|null}
+ */
+export function findSupersedingBranch(sha, branch, heads, isAncestor) {
+  const newer = heads.find(
+    (h) => SYNC_BRANCH.test(h.name) && h.name !== branch && h.sha !== sha && isAncestor(sha, h.sha),
+  );
+  return newer ? newer.name : null;
+}
+
+/**
  * @param {object} input
  * @param {string} input.branch
  * @param {string|number} input.pusherId      the GitHub id of whoever pushed the branch
@@ -64,11 +84,18 @@ export function isHeld(file) {
  * @param {string[]} input.changedFiles       files the branch changes against its merge base with main
  * @param {string|null} input.mergedTree      the tree main would have after the merge, or null on conflict
  * @param {string} input.branchTree           the tree of the branch's commit, the one the checks tested
+ * @param {string|null} [input.supersededBy]  a newer Lovable sync branch that contains this one
  * @returns {{action: "ignore"|"skip"|"hold"|"merge", reasons: string[]}}
  */
-export function decideSync({ branch, pusherId, alreadyMerged, commits, changedFiles, mergedTree, branchTree }) {
+export function decideSync({ branch, pusherId, alreadyMerged, commits, changedFiles, mergedTree, branchTree, supersededBy = null }) {
   if (!SYNC_BRANCH.test(branch)) return { action: "ignore", reasons: [`${branch} isn't a Lovable sync branch.`] };
   if (alreadyMerged) return { action: "skip", reasons: ["Main already contains this branch."] };
+  if (supersededBy) {
+    return {
+      action: "skip",
+      reasons: [`Lovable has already pushed ${supersededBy}, which contains this branch; it merges there.`],
+    };
+  }
 
   const reasons = [];
   if (String(pusherId) !== LOVABLE_APP_ID) {

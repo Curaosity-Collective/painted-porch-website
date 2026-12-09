@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import {
   decideSync,
   evaluateChecks,
+  findSupersedingBranch,
   isHeld,
   isLovableEmail,
   LOVABLE_APP_ID,
@@ -93,6 +94,51 @@ describe("which Lovable branches merge on their own", () => {
     const result = decideSync({ ...ok, mergedTree: "tree-with-newer-main" });
     expect(result.action).toBe("hold");
     expect(result.reasons.join(" ")).toMatch(/didn't test what main would become/);
+  });
+});
+
+// 8 Dec 2026: the workflow merged an older sync (PR #95) after Lovable had already pushed a newer one,
+// so main didn't contain Lovable's newest work; Lovable reset to main and set that work aside, twice.
+// PPS Admin, 2026-12-09: "Ok" — skip a sync that a newer Lovable sync branch already contains.
+describe("a newer Lovable sync already contains this one", () => {
+  // Lovable's history in the 8 Dec burst: 958557c, then 4729476 on top of it.
+  const history: Record<string, string[]> = { "4729476": ["958557c"], "958557c": [] };
+  const isAncestor = (a: string, d: string) => a === d || (history[d] ?? []).some((p) => isAncestor(a, p));
+  const heads = [
+    { name: "lovable-sync-1796768968", sha: "958557c" },
+    { name: "lovable-sync-1796769136", sha: "4729476" },
+    { name: "claude/some-work", sha: "4729476" },
+  ];
+
+  it("finds the newer sync branch that contains the commit", () => {
+    expect(findSupersedingBranch("958557c", "lovable-sync-1796768968", heads, isAncestor)).toBe("lovable-sync-1796769136");
+  });
+
+  it("finds none for Lovable's newest push, and never counts the branch itself", () => {
+    expect(findSupersedingBranch("4729476", "lovable-sync-1796769136", heads, isAncestor)).toBeNull();
+  });
+
+  it("ignores a branch at the same commit and branches that aren't Lovable sync branches", () => {
+    const same = [{ name: "lovable-sync-2", sha: "958557c" }, { name: "claude/x", sha: "4729476" }];
+    expect(findSupersedingBranch("958557c", "lovable-sync-1", same, isAncestor)).toBeNull();
+  });
+
+  it("skips the older branch instead of merging it, whatever else is true of it", () => {
+    const result = decideSync({ ...ok, pusherId: "252640262", supersededBy: "lovable-sync-1796769136" });
+    expect(result.action).toBe("skip");
+    expect(result.reasons.join(" ")).toMatch(/lovable-sync-1796769136/);
+  });
+
+  it("still merges as before when nothing newer exists", () => {
+    expect(decideSync({ ...ok, supersededBy: null })).toEqual({ action: "merge", reasons: [] });
+  });
+
+  it("decides again just before the merge, so a push during the checks is seen", () => {
+    const workflow = readFileSync(".github/workflows/lovable-sync.yml", "utf8");
+    const merge = workflow.slice(workflow.indexOf("- name: Merge\n"));
+    expect(merge.indexOf("lovable-sync.mjs decide")).toBeGreaterThan(-1);
+    expect(merge.indexOf("lovable-sync.mjs decide")).toBeLessThan(merge.indexOf("gh pr merge"));
+    expect(readFileSync("scripts/lovable-sync.mjs", "utf8")).toMatch(/findSupersedingBranch\(sha, branch, syncHeads\(\)/);
   });
 });
 
