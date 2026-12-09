@@ -15,7 +15,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { decideSync, evaluateChecks, REQUIRED_CHECKS } from "./lib/lovable-sync-rules.mjs";
+import { decideSync, evaluateChecks, findSupersedingBranch, REQUIRED_CHECKS } from "./lib/lovable-sync-rules.mjs";
 
 const env = (name) => {
   const value = process.env[name];
@@ -40,6 +40,18 @@ const output = (name, value) => {
 const summary = (markdown) => {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n`);
 };
+
+/** Every lovable-sync branch on GitHub and the commit it points at, freshly fetched. */
+function syncHeads() {
+  gitOk("fetch", "--no-tags", "--quiet", "origin", "+refs/heads/lovable-sync*:refs/remotes/origin/lovable-sync*");
+  return git("for-each-ref", "--format=%(refname:lstrip=3) %(objectname)", "refs/remotes/origin/lovable-sync*")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => {
+      const [name, commit] = line.split(" ");
+      return { name, sha: commit };
+    });
+}
 
 function decide() {
   const branch = env("BRANCH");
@@ -66,11 +78,16 @@ function decide() {
   }
   const branchTree = git("rev-parse", `${sha}^{tree}`);
 
+  // Lovable may have pushed newer work since this branch. Fetch every sync branch now, just before
+  // the merge, so main only ever moves to a commit that contains Lovable's newest pushed work.
+  const supersededBy = alreadyMerged ? null : findSupersedingBranch(sha, branch, syncHeads(), (a, d) => gitOk("merge-base", "--is-ancestor", a, d));
+
   const result = decideSync({
-    branch, pusherId: process.env.PUSHER_ID || "", alreadyMerged, commits, changedFiles, mergedTree, branchTree,
+    branch, pusherId: process.env.PUSHER_ID || "", alreadyMerged, commits, changedFiles, mergedTree, branchTree, supersededBy,
   });
 
   const latest = commits[0]?.subject || branch;
+  for (const reason of result.reasons) console.log(reason);
   output("action", result.action);
   output("title", `Lovable sync: ${latest}`.replace(/[\r\n]+/g, " ").slice(0, 200));
   const files = changedFiles.map((f) => `- \`${f}\``).join("\n");

@@ -87,7 +87,9 @@ jobs:
           node scripts/lovable-sync.mjs decide > "$RUNNER_TEMP/redecide.txt"
           action=$(sed -n 's/^action=//p' "$RUNNER_TEMP/redecide.txt" | tail -1)
           if [ "$action" = "skip" ]; then
-            echo "Main already contains this branch."
+            # Main already contains this branch, or Lovable has pushed a newer sync branch that does
+            # and merges there (the reason is in the decide output above).
+            cat "$RUNNER_TEMP/redecide.txt"
             exit 0
           fi
           # Otherwise the new decision's reasons are in hold.md, for the next step.
