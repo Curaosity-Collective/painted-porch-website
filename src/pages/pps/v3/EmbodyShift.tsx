@@ -17,13 +17,13 @@ import { getSiteUrl } from "@/lib/site-url";
  * through Habits. Ported from pps-simplified src/routes/embody-shift.tsx. Draft
  * at /embody-shift (PageGate in PPSLayout) until release.
  *
- * Price: $9,000–$18,000 per month (PPS-DEC-0020). Naming: PPS-DEC-0018.
+ * Price: Starting at $5,900/mo (PPS-DEC-0020). Naming: PPS-DEC-0018.
  * Styling and the IF in shIFt: PPS-DEC-0022.
  */
 
 const TITLE = "Embody ShIFt | Painted Porch Strategies";
 const DESCRIPTION =
-  "Ongoing advisory while your organization designs and leads its change, reinforcing it as a continuous practice. $9,000–$18,000 per month.";
+  "Ongoing advisory while your organization designs and leads its change, reinforcing it as a continuous practice. Starting at $5,900/mo.";
 
 const LINK = "font-semibold text-heading underline decoration-heading/40 underline-offset-4 hover:decoration-heading";
 
@@ -55,8 +55,7 @@ export default function EmbodyShift() {
         priceCurrency: "USD",
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          minPrice: 9000,
-          maxPrice: 18000,
+          minPrice: 5900,
           priceCurrency: "USD",
           unitText: "MONTH",
         },
@@ -146,7 +145,7 @@ export default function EmbodyShift() {
         <div className="mx-auto max-w-4xl px-6 py-16 md:py-20">
           <Kicker>The Investment</Kicker>
           <h2 className={`mt-5 ${V3_H2}`}>
-            $9,000–$18,000 <span className="block text-xl font-semibold text-foreground">per month</span>
+            Starting at $5,900/mo
           </h2>
           <p className="mt-5 text-base leading-relaxed text-foreground">Depending on advisory depth and need.</p>
           <p className="mt-8 border-l-4 border-habits pl-5 text-base leading-relaxed text-foreground">
