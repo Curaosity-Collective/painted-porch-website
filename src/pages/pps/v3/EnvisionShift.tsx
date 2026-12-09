@@ -30,7 +30,7 @@ import { getSiteUrl } from "@/lib/site-url";
 
 const TITLE = "The Organizational Appraisal";
 const DESCRIPTION =
-  "Six interviews, from executives to the frontline, inform your P.A.T.H. Compass and recommended next step. Investment: $24,000.";
+  "Six interviews, from executives to the frontline, inform your P.A.T.H. Compass and recommended next step. Starting at $5,900/mo.";
 
 const produces = [
   {
@@ -119,6 +119,7 @@ export default function EnvisionShift() {
         "@type": "Offer",
         price: EPIC_SHIFT_APPRAISAL.priceUsd,
         priceCurrency: "USD",
+        priceSpecification: { "@type": "UnitPriceSpecification", minPrice: EPIC_SHIFT_APPRAISAL.priceUsd, priceCurrency: "USD", billingDuration: "P1M" },
       },
     },
   });
@@ -126,7 +127,7 @@ export default function EnvisionShift() {
   return (
     <div className="pps-v3">
       <PageHero
-        kicker="Prepare · Name It"
+        kicker="Name & Map It · Prepare"
         title={
           <>
             Envision <ShIFt onDark />

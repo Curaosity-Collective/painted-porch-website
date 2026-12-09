@@ -19,14 +19,14 @@ import { getSiteUrl } from "@/lib/site-url";
  * Ported from pps-simplified src/routes/architect-shift.tsx. Draft at
  * /architect-shift (PageGate in PPSLayout) until release.
  *
- * Price: "Starting at $90,000", weekly and biweekly versions, not itemized
+ * Price: "Starting at $29,000/mo", weekly and biweekly versions, not itemized
  * (PPS-DEC-0020); the draft's $136,000 is superseded. Naming: PPS-DEC-0018.
  * Styling and the IF in shIFt: PPS-DEC-0022.
  */
 
 const TITLE = "Architect ShIFt | Painted Porch Strategies";
 const DESCRIPTION =
-  "An executive strategy & authorship intensive, a 90-day sprint and a retrospective to decide your next step. Starting at $90,000.";
+  "An executive strategy & authorship intensive, a 90-day sprint and a retrospective to decide your next step. Starting at $29,000/mo.";
 
 const LINK = "font-semibold text-heading underline decoration-heading/40 underline-offset-4 hover:decoration-heading";
 
@@ -122,7 +122,7 @@ const faqs: { q: ReactNode; a: ReactNode; key: string }[] = [
         What does Architect <ShIFt /> include?
       </>
     ),
-    a: "One engagement, starting at $90,000 and offered in a weekly and a biweekly version: a 3-day executive strategy & authorship intensive, a 90-day strategic sprint, and a 1.5-day sprint retrospective and next-steps decision. The intensive identifies which pillar or pillars need reinforcement first; the sprint fortifies them before you execute your change.",
+    a: "One engagement, starting at $29,000/mo and offered in a weekly and a biweekly version: a 3-day executive strategy & authorship intensive, a 90-day strategic sprint, and a 1.5-day sprint retrospective and next-steps decision. The intensive identifies which pillar or pillars need reinforcement first; the sprint fortifies them before you execute your change.",
   },
   {
     key: "implementation-plan",
@@ -166,7 +166,7 @@ export default function ArchitectShift() {
       offers: {
         "@type": "Offer",
         priceCurrency: "USD",
-        priceSpecification: { "@type": "PriceSpecification", minPrice: 90000, priceCurrency: "USD" },
+        priceSpecification: { "@type": "UnitPriceSpecification", minPrice: 29000, priceCurrency: "USD", billingDuration: "P1M" },
       },
     },
   });
@@ -174,7 +174,7 @@ export default function ArchitectShift() {
   return (
     <div className="pps-v3">
       <PageHero
-        kicker="Align · Shape It"
+        kicker="Shape It · Align"
         title={
           <>
             Architect <ShIFt onDark />
@@ -232,7 +232,7 @@ export default function ArchitectShift() {
                 </li>
               </ul>
               <p className="label-kicker mt-5 text-muted-foreground">Investment</p>
-              <p className="mt-2 font-display text-3xl font-bold text-heading">Starting at $90,000</p>
+              <p className="mt-2 font-display text-3xl font-bold text-heading">Starting at $29,000/mo</p>
               <p className="mt-2 text-sm leading-relaxed text-foreground">
                 Offered in a weekly and a biweekly version. The intensive, strategic sprint, and retrospective are one
                 engagement.
@@ -363,7 +363,7 @@ export default function ArchitectShift() {
           <div>
             <Kicker>The Investment</Kicker>
             <h2 className={`mt-5 ${V3_H2}`}>One Integrated Engagement</h2>
-            <p className="mt-3 font-display text-2xl font-bold text-foreground">Starting at $90,000</p>
+            <p className="mt-3 font-display text-2xl font-bold text-foreground">Starting at $29,000/mo</p>
             <p className="mt-1 text-base text-foreground">Offered in a weekly and a biweekly version.</p>
             <p className="mt-6 text-lg leading-relaxed text-foreground">
               From shared authorship to organizational readiness, Architect <ShIFt /> includes:
