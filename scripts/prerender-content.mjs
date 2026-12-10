@@ -81,7 +81,7 @@ export const routes = [
       },
       {
         h2: "Who is your organization becoming?",
-        body: "Every organization is becoming something. We walk that path with you in three ShIFts: name it, shape it, become it. Each one is its own decision. Envision and Architect together are Phase Zero™, spanning Prepare and Align: the work before the work. Envision ShIFt · Name It (Prepare): what are we actually built to carry? Architect ShIFt · Shape It (Align): does the team agree, on the same thing, and can we lead and design with confidence? Embody ShIFt · Become It (Take Off · Habits): how do we launch so the vision holds, and keep it from sliding back?",
+        body: "Every organization is becoming something. We walk that path with you in three ShIFts: name it, shape it, become it. Each one is its own decision. Envision and Architect together are Phase Zero™: the work before the work, while your next major decision is still taking shape. Envision ShIFt · Name It (Prepare): what are we actually built to carry? Architect ShIFt · Shape It (Align): does the team agree, on the same thing, and can we lead and design with confidence? Embody ShIFt · Become It (Take Off · Habits): how do we launch so the vision holds, and keep it from sliding back?",
       },
       {
         h2: "Start with a Decision Clarity Session",
@@ -192,11 +192,11 @@ export const routes = [
       "An interview-led organizational 360 built on six to twelve interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Introductory $11,000; Full $29,000.",
     h1: "Envision ShIFt — The Organizational Appraisal",
     intro:
-      "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next.",
+      "Every epic shIFt begins at a threshold: an earnest appraisal of what your organization can realistically carry, and which change and direction make sense to pursue next.",
     sections: [
       {
         h2: "What it is",
-        body: "Interviews across your organization appraise its current architecture (Introductory: six interviews on a defined question, three with executives and three with people from mid-level through the frontline; Full: 8–12 cross-functional interviews): the leadership and culture, the systems and workflows, and the human capacity underneath them.",
+        body: "The Organizational Appraisal is an interview-led organizational 360 that draws on interviews with people from executive level through the frontline (Introductory: six interviews on a defined question, three with executives and three with people from mid-level through the frontline; Full: 8–12 cross-functional interviews). Together they pressure-test your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.",
       },
       {
         h2: "What it produces",

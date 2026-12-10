@@ -87,7 +87,7 @@ const ContactConfirmationEmail = (props: ContactConfirmationProps) => {
 
           <Hr style={hr} />
           <Text style={text}>
-            In the meantime, feel free to explore our resources at <a href="https://onthepaintedporch.com" style={link}>onthepaintedporch.com</a>.
+            In the meantime, feel free to explore our <a href="https://onthepaintedporch.com/resources" style={link}>insights and resources</a>.
           </Text>
 
           <Text style={footer}>

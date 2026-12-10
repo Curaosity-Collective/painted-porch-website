@@ -138,7 +138,7 @@ export default function EnvisionShift() {
         }
         intro={
           <>
-            Every epic <ShIFt lowercase onDark /> begins at a threshold: an earnest appraisal of what your organization can realistically carry. and which change and direction make sense to pursue next.
+            Every epic <ShIFt lowercase onDark /> begins at a threshold: an earnest appraisal of what your organization can realistically carry, and which change and direction make sense to pursue next.
           </>
         }
         video={{ slotKey: "envision-hero", poster: envisionPoster, alt: "A brass spyglass lying on painted porch boards beside a compass and a colorful topographic map" }}
@@ -161,7 +161,7 @@ export default function EnvisionShift() {
             </h2>
             <Prose>
               <p>
-                The Organizational Appraisal is an interview-led organizational 360 that draws on interviews with people from executive level through the frontline. Together they pressure test your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.
+                The Organizational Appraisal is an interview-led organizational 360 that draws on interviews with people from executive level through the frontline. Together they pressure-test your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.
               </p>
               <EvidenceNote
                 emphasis="88%"
@@ -193,7 +193,7 @@ export default function EnvisionShift() {
               carry the one you're imagining.
             </p>
             <p className="text-body text-foreground">
-              Our P.A.T.H. Roadmap isn't designed to funnel every organization toward the same next step. It may point you toward moving now, reinforcing a foundation first, resequencing the initiative, or choosing not
+              The P.A.T.H. Roadmap isn't designed to funnel every organization toward the same next step. It may point you toward moving now, reinforcing a foundation first, resequencing the initiative, or choosing not
               to proceed. Clarity is valuable even when it changes the plan.
             </p>
           </div>
