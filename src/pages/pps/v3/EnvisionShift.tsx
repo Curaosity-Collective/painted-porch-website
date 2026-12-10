@@ -263,7 +263,7 @@ export default function EnvisionShift() {
                   {EPIC_SHIFT_APPRAISAL.priceDisplay}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-foreground">
-                  It starts with an inquiry. We follow up with you personally to talk through the decision in front of you before anything is proposed.
+                  It starts with an inquiry. We follow up with you personally to talk through the decision in front of you before you're sent the agreement.
                 </p>
               </div>
             </Reveal>
