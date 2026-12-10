@@ -464,8 +464,7 @@ export default function HomeNext() {
               will name it with them, test it honestly, and co-architect the organization capable of carrying it.
             </p>
             <p className="text-[17px] font-semibold leading-relaxed">
-              28 organizations and counting. And 5% of every fee goes to a charity of the client's choosing, in their
-              name.
+              5% of every fee goes to a charity of the client's choosing, in their name.
             </p>
             <SmartLink to="/about/impact" className={`self-start text-[15px] ${LINK}`}>
               See results and impact →
@@ -589,7 +588,7 @@ export default function HomeNext() {
         <div className={`${SECTION} grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-[72px]`}>
           <div className="flex min-w-0 flex-col gap-2">
             <h2 id="home-other" className="text-[13px] font-bold uppercase tracking-[0.14em] text-raspberry">
-              Other Ways In
+              Other Ways Onto the Porch
             </h2>
             <ul className="flex flex-col">
               {OTHER_WAYS.map((w, i) => (

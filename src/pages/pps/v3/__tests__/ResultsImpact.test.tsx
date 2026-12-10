@@ -48,9 +48,12 @@ describe("ResultsImpact (draft)", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Proof, Not Promises$/);
     const tally = screen.getByRole("region", { name: "The Running Tally" });
-    for (const figure of ["28", "$31,749", "5%"]) {
+    for (const figure of ["$31,749", "5%"]) {
       expect(within(tally).getByText(figure)).toBeInTheDocument();
     }
+    // The organization count is removed site-wide (PPS Admin, 2026-12-10).
+    expect(within(tally).queryByText("28")).toBeNull();
+    expect(within(tally).queryByText(/Organizations we've worked with/)).toBeNull();
   });
 
   it("has no case studies and no placeholder text", () => {

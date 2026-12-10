@@ -134,7 +134,7 @@ export const routes = [
     sections: [
       {
         h2: "The running tally",
-        body: "28 organizations and counting, $31,749 given to client-chosen charities, and 5% of every fee.",
+        body: "$31,749 given to client-chosen charities, and 5% of every fee.",
       },
       {
         h2: "5% of every fee goes to a charity of your choosing, in your name",
