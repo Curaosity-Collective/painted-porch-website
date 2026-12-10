@@ -40,7 +40,7 @@ const EasterEggNotificationEmail = (props: EasterEggNotificationProps) => (
         </Section>
 
         <Section style={detailsSection}>
-          <Text style={sectionLabel}>Charity to donate $50 to</Text>
+          <Text style={sectionLabel}>Charity to donate $25 to</Text>
           <Text style={detailRow}>{props.charity}</Text>
         </Section>
 

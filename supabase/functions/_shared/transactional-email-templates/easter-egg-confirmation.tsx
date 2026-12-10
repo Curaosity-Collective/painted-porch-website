@@ -16,7 +16,7 @@ interface EasterEggConfirmationProps {
 const EasterEggConfirmationEmail = (props: EasterEggConfirmationProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>You found something — and we're donating $50 because of it.</Preview>
+    <Preview>You found something — and we're donating $25 because of it.</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} width="180" height="auto" alt="Painted Porch Strategies" style={logo} />
@@ -37,7 +37,7 @@ const EasterEggConfirmationEmail = (props: EasterEggConfirmationProps) => (
         </Section>
 
         <Text style={text}>
-          Someone from the Porch will confirm the $50 donation within 3–5 business
+          Someone from the Porch will confirm the $25 donation within 3–5 business
           days and send you a note when it's done. If we need to redirect the donation
           for any reason, we'll reach out and ask you for an alternative.
         </Text>
