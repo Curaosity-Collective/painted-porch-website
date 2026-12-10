@@ -149,7 +149,7 @@ function TermsTabBody() {
               <li className="text-body">Interfere with the site's operation: no probing, no flooding, no funny business.</li>
               <li className="text-body">Use our AI-assisted tools (assessments, etc.) to generate content for resale or to train another model.</li>
             </ul>
-            <p className="text-body italic text-muted-foreground">Inconceivable that we'd have to say it, but here we are.</p>
+            <p className="text-body italic text-muted-foreground">Inconceivable! that we'd have to say it, but here we are.</p>
           </Block>
 
           <Block title="Accounts & Admin Access">
