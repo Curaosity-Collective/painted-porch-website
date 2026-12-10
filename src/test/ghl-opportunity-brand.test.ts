@@ -30,8 +30,9 @@ describe("GHL brand pre-selection", () => {
     expect(src).toMatch(/if \(payload\.setFirstTouchBrand\) \{\s*customFields\.push\(\{\s*key:\s*["']first_touch_brand["'],\s*field_value:\s*PPS_BRAND\s*\}\);/);
   });
 
+  // `full` is the complete record read before the update (no-overwrite fix, 2026-12-09).
   it("treats first_touch_brand as write-once for existing contacts", () => {
-    expect(src).toMatch(/setFirstTouchBrand:\s*!hasPopulatedCustomField\(existingContact,\s*["']first_touch_brand["']\)/);
+    expect(src).toMatch(/setFirstTouchBrand:\s*!hasPopulatedCustomField\((?:existingContact|full),\s*["']first_touch_brand["']\)/);
   });
 
   it("always stamps first_touch_brand on brand-new contacts", () => {

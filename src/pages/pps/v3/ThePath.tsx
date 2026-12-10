@@ -444,7 +444,7 @@ export default function ThePath() {
         </div>
       </section>
 
-      {/* The P.A.T.H. Roadmap */}
+      {/* The P.A.T.H. Roadmap (PPS-DEC-0066; the section id keeps its old name) */}
       <section aria-labelledby="path-compass" className="mx-auto max-w-7xl px-6 py-20 md:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">

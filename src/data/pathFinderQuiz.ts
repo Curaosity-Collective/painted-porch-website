@@ -126,12 +126,10 @@ export const OFFERINGS = {
   // Blue Door
   // Organizational Appraisal (PPS-DEC-0018). Internal key and tier keep the legacy
   // "blueDoor" / "Blue Door" names; only client-facing words changed.
-  blueDoor: { key: "blueDoor", name: "The Organizational Appraisal", tier: "Blue Door", url: "/envision-shift", blurb: "Begins with a Decision Clarity Session. Six interviews, from executives to the frontline, read out as your P.A.T.H. Roadmap: architecture, capacity signal, Move Now Map, Reinforce First priorities." },
-  // Architect ShIFt (PPS-DEC-0020), the engagement that follows the appraisal and,
-  // like every engagement, begins with a Decision Clarity Session. It replaces Architect Change,
-  // which is the workshop inside it (PPS Admin, 2026-11-05). Its page leads with
-  // the Decision Clarity Session.
-  architectShift: { key: "architectShift", name: "Architect ShIFt", tier: "Engagement", url: "/architect-shift", blurb: "Begins with a Decision Clarity Session. A 3-day executive strategy & authorship intensive, then a focused 90-day sprint that fortifies the pillars your appraisal shows need to hold first." },
+  blueDoor: { key: "blueDoor", name: "The Organizational Appraisal", tier: "Blue Door", url: "/envision-shift", blurb: "Six interviews, from executives to the frontline, read out as your P.A.T.H. Roadmap: architecture, capacity signal, Move Now Map, Reinforce First priorities." },
+  // Architect ShIFt (PPS-DEC-0020), the engagement that builds on the appraisal. It replaces
+  // Architect Change, which is the workshop inside it (PPS Admin, 2026-11-05).
+  architectShift: { key: "architectShift", name: "Architect ShIFt", tier: "Engagement", url: "/architect-shift", blurb: "Builds on the Organizational Appraisal. A 3-day executive strategy & authorship intensive, then a focused 90-day sprint that fortifies the pillars your appraisal shows need to hold first." },
 
   // ===== Speaking Topics =====
   // Amy
@@ -785,7 +783,7 @@ function b2bResult(rt: B2BResultType, answers: Answers, strongest: "workshop" | 
 
   if (rt === "RT-A") {
     headline = "Team & People";
-    narrative = "Your responses point clearly to the team. Not the strategy, not the systems — the people dynamics underneath the work. Whether it's conflict that keeps surfacing, collaboration that's harder than it should be, or team patterns that are costing more than you want to admit, this is addressable. A workshop is a strong starting point. When you're ready to go deeper, the Organizational Appraisal is the best next step: it begins with a Decision Clarity Session and gives you the architecture map before you commit to a multi-team engagement.";
+    narrative = "Your responses point clearly to the team. Not the strategy, not the systems — the people dynamics underneath the work. Whether it's conflict that keeps surfacing, collaboration that's harder than it should be, or team patterns that are costing more than you want to admit, this is addressable. A workshop is a strong starting point. When you're ready to go deeper, the Organizational Appraisal is the best next step: it gives you the architecture map before you commit to a multi-team engagement.";
     primaryHeading = "Team Dynamics — Conflict, Friction, and Collaboration";
     primaryKeys = ["masterYourMessageB2B", "radicalMindfulnessB2B", "stoicismB2B"];
     whyThisFits = "Your signal is people dynamics, not strategy or systems — so we picked workshops that work directly on the team-level behaviors driving the friction. Master Your Message addresses how people talk to each other (the most common source of repeat conflict). Radical Mindfulness installs the self-awareness teams need to stop reacting and start responding. Stoicism gives a shared operating system for handling disagreement well. The Organizational Appraisal is the best next step when you're ready to address what's underneath those dynamics structurally.";
@@ -806,7 +804,7 @@ function b2bResult(rt: B2BResultType, answers: Answers, strongest: "workshop" | 
     narrative = "What you're describing isn't a program gap or training need. It's an architectural question: whether your organization's current identity is built to carry what you're trying to create. The Organizational Appraisal is your best next step: it's where organizations at strategic inflection points begin, and it starts with a Decision Clarity Session.";
     primaryHeading = "What to Pair With the Appraisal";
     primaryKeys = ["architectShift", "architectureOfOrganizationalShift", "pathToLastingChange"];
-    whyThisFits = "Your signal is architectural — which is why the Organizational Appraisal is the real next step, not a workshop. Architect ShIFt is the engagement that follows it: your senior team authors the direction and fortifies the pillars that need to hold first, and like every engagement it begins with a Decision Clarity Session. The two workshops activate your team while the appraisal work is underway: Architecture of Organizational ShIFt gives leaders the structural lens, and the P.A.T.H.™ to Lasting Change gives the organization a shared method.";
+    whyThisFits = "Your signal is architectural — which is why the Organizational Appraisal is the real next step, not a workshop. Architect ShIFt is the engagement that follows it: your senior team authors the direction and fortifies the pillars that need to hold first. The two workshops activate your team while the appraisal work is underway: Architecture of Organizational ShIFt gives leaders the structural lens, and the P.A.T.H.™ to Lasting Change gives the organization a shared method.";
   } else {
     // RT-E
     headline = "Exploring Your Options";
@@ -896,8 +894,8 @@ function b2bResult(rt: B2BResultType, answers: Answers, strongest: "workshop" | 
     topicArea: meta?.topicArea,
     contactPrefill: meta ? { scope: meta.scope, interests: meta.interests } : undefined,
     whatComesNext: rt === "RT-D"
-      ? "The Organizational Appraisal begins with a Decision Clarity Session and produces your P.A.T.H. Roadmap: the organizational roadmap that informs everything that follows, including the engagement that fits."
-      : "A workshop is a powerful starting point. Organizations that go deeper often find the work surfaces something more structural that a single workshop addresses symptomatically but not architecturally. The Organizational Appraisal is there when you're ready for that conversation, and it begins with a Decision Clarity Session.",
+      ? "The Organizational Appraisal produces your P.A.T.H. Roadmap, which informs everything that follows, including the engagement that fits."
+      : "A workshop is a powerful starting point. Organizations that go deeper often find the work surfaces something more structural that a single workshop addresses symptomatically but not architecturally. The Organizational Appraisal is there when you're ready for that conversation.",
   };
 
   return applyScoutReroute(baseResult, rt, answers, filterable ?? null);

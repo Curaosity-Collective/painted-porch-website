@@ -3,7 +3,14 @@ import { NEWSLETTER_TAG } from "../_shared/newsletter.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
-import { queueInquiryReceipt, inquiryReceiptData } from '../_shared/inquiry-email.ts';
+import { queueInquiryReceipt, inquiryReceiptData, salesInboxFor } from '../_shared/inquiry-email.ts';
+import {
+  NEWSLETTER_NEW_CONTACT_DND,
+  existingContactAdditions,
+  findSubmittedOpportunity,
+  isCalendarDate,
+  submissionMarker,
+} from '../_shared/contact-submission.ts';
 
 const submissionSchema = z.object({
   firstName: z.string().trim().min(1).max(100), lastName: z.string().trim().max(100).default(''),
@@ -12,7 +19,12 @@ const submissionSchema = z.object({
   message: z.string().max(10000).optional(), budgetAuthority: z.string().max(100).optional(), budgetRange: z.string().max(100).optional(),
   timeline: z.string().max(100).optional(), specificDate: z.string().max(100).optional(), newsletter: z.boolean().optional(),
   tags: z.array(z.string().max(100)).max(30).optional(), skipOpportunity: z.boolean().optional(), submissionId: z.string().uuid().optional(),
+}).refine((b) => b.timeline !== "specific-date" || isCalendarDate(b.specificDate), {
+  // "I have a specific date" needs the date itself (PPS Admin, 2026-12-09).
+  path: ["specificDate"], message: "A specific date needs a date (YYYY-MM-DD).",
 });
+
+
 
 const GHL_BASE = "https://services.leadconnectorhq.com";
 const GHL_VERSION = "2021-07-28";
@@ -50,6 +62,9 @@ const ALLOWED_TAGS = new Set<string>([
   "found it charity",
   "stractical-waitlist",
   "course-launch-list",
+  // The visitor chose to include their Find Your Next ShIFt answers (PPS Admin, 2026-12-09:
+  // "Fix the four defects now? Yes"). Listed in the PPS GHL Conversion Register.
+  "pathfinder-quiz",
 ]);
 const COURSE_LAUNCH_TAG = /^course-launch-[a-z0-9-]{1,64}$/;
 
@@ -99,6 +114,8 @@ const TIMELINE_MAP: Record<string, string> = {
   "31-90": "31-90 Days",
   "3-6-months": "3-6 Months",
   "6-plus-months": "6+ Months",
+  // Older forms sent "6-plus"; still mapped so a page opened before the fix lands correctly.
+  "6-plus": "6+ Months",
   "unknown": "Unknown",
 };
 
@@ -214,34 +231,42 @@ async function upsertContact(
   }
 
   if (existingContact) {
-    // Contact EXISTS — update with new info, preserve source and firstContactDate
+    // Contact EXISTS. The form doesn't prove who sent it, so add to the record and never overwrite
+    // or remove: tags merge, phone and company fill only empty fields, names and do-not-disturb
+    // stay as they are (PPS Admin, 2026-12-09: "Yes, fix the overwrite now."). The duplicate
+    // search returns a partial contact, so read the full record first.
     const contactId = existingContact.id as string;
+    const fullRes = await fetch(`${GHL_BASE}/contacts/${contactId}`, { method: "GET", headers: ghlHeaders(apiKey) });
+    if (!fullRes.ok) {
+      const errText = await fullRes.text();
+      console.error("GHL contact read error:", fullRes.status, errText);
+      throw new Error(`Failed to read contact: ${fullRes.status}`);
+    }
+    const full = ((await fullRes.json())?.contact ?? existingContact) as Record<string, unknown>;
+
+    const additions = existingContactAdditions(full, {
+      phone: payload.phone,
+      company: payload.company,
+      newsletter: payload.newsletter,
+      tags: sanitizeTags(payload.tags),
+      newsletterTag: NEWSLETTER_TAG,
+    });
+    if (additions.newsletterHeld) console.log("Newsletter request held for confirmation: email DND is on");
 
     const updateBody: Record<string, unknown> = {
-      firstName: payload.firstName.trim(),
-      lastName: payload.lastName.trim(),
-      email: payload.email.trim(),
-      tags: contactTags,
+      tags: additions.tags,
       customFields: buildContactCustomFields({
         setStatus: false,
         setFirstContactDate: false,
         // Write-once: only stamp first_touch_brand when it is still empty
-        setFirstTouchBrand: !hasPopulatedCustomField(existingContact, "first_touch_brand"),
+        setFirstTouchBrand: !hasPopulatedCustomField(full, "first_touch_brand"),
       }),
     };
-
-    if (payload.phone) updateBody.phone = payload.phone.trim();
-    if (payload.company) updateBody.companyName = payload.company.trim();
-
-    if (payload.newsletter) {
-      updateBody.dnd = false;
-      updateBody.dndSettings = {
-        Email: { status: "active" },
-      };
-    }
+    if (additions.phone) updateBody.phone = additions.phone;
+    if (additions.companyName) updateBody.companyName = additions.companyName;
 
     // Only set source if existing source is blank/empty
-    const existingSource = existingContact.source as string | undefined;
+    const existingSource = full.source as string | undefined;
     if (!existingSource || existingSource.trim() === "") {
       updateBody.source = "Website Contact";
     }
@@ -279,10 +304,11 @@ async function upsertContact(
     if (payload.company) createBody.companyName = payload.company.trim();
 
     if (payload.newsletter) {
+      // In GHL, an "active" DND status blocks the channel, so the old "active" here turned email
+      // OFF for everyone who ticked the box (seen in testing, PPS Admin, 2026-12-09).
+      // "inactive" allows email.
       createBody.dnd = false;
-      createBody.dndSettings = {
-        Email: { status: "active" },
-      };
+      createBody.dndSettings = NEWSLETTER_NEW_CONTACT_DND;
     }
 
     const createRes = await fetch(`${GHL_BASE}/contacts/`, {
@@ -346,6 +372,27 @@ async function findPipelineAndStage(
 }
 
 // ── Step 3: Create Opportunity ──────────────────────────────────────────
+// ── Retry guard: one opportunity per submission ─────────────────────────
+async function findExistingOpportunityForSubmission(
+  apiKey: string,
+  locationId: string,
+  contactId: string,
+  pipelineId: string,
+  submissionId: string,
+): Promise<string | undefined> {
+  const res = await fetch(
+    `${GHL_BASE}/opportunities/search?location_id=${encodeURIComponent(locationId)}&contact_id=${encodeURIComponent(contactId)}&pipeline_id=${encodeURIComponent(pipelineId)}&limit=100`,
+    { method: "GET", headers: ghlHeaders(apiKey) },
+  );
+  if (!res.ok) {
+    // Fail open: a lost inquiry costs more than a possible duplicate.
+    console.error("GHL opportunity search error:", res.status);
+    return undefined;
+  }
+  const data = await res.json();
+  return findSubmittedOpportunity(data?.opportunities, submissionId);
+}
+
 async function createOpportunity(
   apiKey: string,
   locationId: string,
@@ -363,6 +410,7 @@ async function createOpportunity(
     timeline?: string;
     specificDate?: string;
     company?: string;
+    submissionId?: string;
   }
 ) {
   const namePart = payload.company
@@ -375,8 +423,13 @@ async function createOpportunity(
   // Brand is always Painted Porch Strategies for website-generated opportunities
   customFields.push({ key: "brands", field_value: PPS_BRAND });
 
-  if (payload.message) {
-    customFields.push({ key: "contact_form_details", field_value: payload.message });
+  // The submission ID rides at the end of the details, as on the Press Kit form, so a retried
+  // submission finds the opportunity it already made instead of opening a second one.
+  const details = [payload.message, payload.submissionId ? submissionMarker(payload.submissionId) : undefined]
+    .filter(Boolean)
+    .join("\n\n");
+  if (details) {
+    customFields.push({ key: "contact_form_details", field_value: details });
   }
   if (payload.interests?.length) {
     customFields.push({ key: "opportunity_type", field_value: mapValues(payload.interests, INTEREST_MAP) });
@@ -513,6 +566,7 @@ Deno.serve(async (req) => {
       newsletter,
       tags,
       skipOpportunity,
+      submissionId,
     } = body;
 
     if (!firstName || !email) {
@@ -552,7 +606,12 @@ Deno.serve(async (req) => {
 
       console.log("Pipeline found:", pipelineId, "Stage:", stageId);
 
-      const opportunity = await createOpportunity(
+      const existingOpportunityId = submissionId
+        ? await findExistingOpportunityForSubmission(apiKey, locationId, contactId, pipelineId, submissionId)
+        : undefined;
+      if (existingOpportunityId) console.log("Retried submission; opportunity already exists:", existingOpportunityId);
+
+      const opportunity = existingOpportunityId ? { opportunity: { id: existingOpportunityId } } : await createOpportunity(
         apiKey,
         locationId,
         contactId,
@@ -569,13 +628,14 @@ Deno.serve(async (req) => {
           timeline,
           specificDate,
           company,
+          submissionId,
         }
       );
 
       const opportunityId = opportunity?.opportunity?.id;
-      console.log("Opportunity created:", opportunityId ?? "unknown");
+      console.log(existingOpportunityId ? "Opportunity reused:" : "Opportunity created:", opportunityId ?? "unknown");
 
-      if (company && opportunityId) {
+      if (company && opportunityId && !existingOpportunityId) {
         const companyId = await findCompanyByName(apiKey, locationId, company);
         if (companyId) {
           const assocResult = await associateOpportunityWithCompany(
@@ -606,10 +666,11 @@ Deno.serve(async (req) => {
           budgetRange: budgetRange ? mapValue(budgetRange, BUDGET_MAP) : undefined,
           budgetAuthority: budgetAuthority ? mapValue(budgetAuthority, BUDGET_AUTH_MAP) : undefined,
           timeline: timeline ? mapValue(timeline, TIMELINE_MAP) : undefined };
-        confirmationStatus = await queueInquiryReceipt(client, serviceKey, receiptInput, eventId);
+        const salesInbox = salesInboxFor(interests);
+        confirmationStatus = await queueInquiryReceipt(client, serviceKey, receiptInput, eventId, salesInbox);
         const { data, error } = await client.functions.invoke('send-transactional-email', {
           headers: { Authorization: `Bearer ${serviceKey}` }, body: { templateName: 'contact-notification',
-            recipientEmail: 'team@onthepaintedporch.com', idempotencyKey: `contact-notify-${eventId}`, templateData: inquiryReceiptData(receiptInput) },
+            recipientEmail: salesInbox, idempotencyKey: `contact-notify-${eventId}`, templateData: inquiryReceiptData(receiptInput) },
         });
         if (error || data?.queued !== true) console.error('Contact notification not queued');
       } else { confirmationStatus = 'failed'; console.error('Inquiry email configuration unavailable'); }

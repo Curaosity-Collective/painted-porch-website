@@ -2,7 +2,12 @@
 // where its calls to action go.
 //
 // Governing decisions (pps-ops-hub docs/decisions):
-// - PPS-DEC-0018: public name "Epic ShIFt Organizational Appraisal", $24,000, Decision Clarity Session first.
+// - PPS-DEC-0018: public name "Epic ShIFt Organizational Appraisal", $24,000.
+// - PPS-DEC-0078: an appraisal inquiry goes to the Sales Lead's qualifying follow-up; the
+//   Decision Clarity Session is no longer the required first step. Item 14 sets the
+//   /envision-shift buttons: the main one opens the contact form for an appraisal inquiry, and
+//   one text link offers the session to visitors still choosing their direction.
+// - PPS-DEC-0066: the report is the P.A.T.H. Roadmap (formerly the P.A.T.H. Compass).
 // - PPS-DEC-0017: the retired Blue Door's public sale is closed; every Blue Door
 //   link goes to this appraisal's page.
 // - PPS-DEC-0010: six interviews, three executives and three people from
@@ -26,8 +31,6 @@ export const EPIC_SHIFT_APPRAISAL = {
   /** One-sentence description used on cards, quiz results and emails. */
   summary:
     "An interview-led organizational 360: six interviews, from executives to the frontline, read out as your P.A.T.H. Roadmap.",
-  /** The sequence rule from PPS-DEC-0018. */
-  beginsWith: "Begins with a Decision Clarity Session",
 } as const;
 
 /** What a Decision Clarity Session request is about, by the page it started from. */
@@ -86,3 +89,10 @@ export function clarityCallHrefFor(topic: string): string {
 }
 
 export const CLARITY_CALL_CONTACT_HREF = clarityCallHrefFor(CLARITY_CALL_TOPICS.appraisal);
+
+/**
+ * The /envision-shift main button (PPS-DEC-0078 item 14): the contact form with the
+ * Organizational Appraisal interest already chosen. Until the branching form (PPS-DEC-0079) is
+ * built, this is the existing form's `blue-door` interest, opened at the form.
+ */
+export const APPRAISAL_INQUIRY_HREF = `/contact?scope=Company&interest=blue-door#${CONTACT_FORM_SECTION_ID}`;

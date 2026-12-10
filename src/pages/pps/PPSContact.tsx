@@ -89,6 +89,9 @@ export default function PPSContact() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const [quizPrefill, setQuizPrefill] = useState<QuizContactPrefill | null>(null);
   const [includeQuiz, setIncludeQuiz] = useState(false);
+  // One ID per submission, kept across retries so a second click after an error can't open a
+  // second opportunity (submit-ghl-lead checks it; PPS Admin, 2026-12-09).
+  const [submissionId] = useState(() => crypto.randomUUID());
 
   // Pre-populate from URL query params (e.g. ?scope=Yourself&interest=leadership-lab&message=...)
   // Quiz context (scope/interests) is also pulled from sessionStorage when the
@@ -201,6 +204,8 @@ export default function PPSContact() {
     if (showBudgetAuthority && !budgetAuthority) errors.budgetAuthority = true;
     if (showBudgetRange && !budgetRange) errors.budgetRange = true;
     if (showBudgetRange && !timeline) errors.timeline = true;
+    // "I have a specific date" needs the date (PPS Admin, 2026-12-09).
+    if (showBudgetRange && timeline === "specific-date" && !specificDate) errors.specificDate = true;
 
     setFieldErrors(errors);
 
@@ -231,7 +236,7 @@ export default function PPSContact() {
           newsletter,
           tags: includeQuiz && quizPrefill ? ["contact-form", "pathfinder-quiz"] : ["contact-form"],
           source: "Painted Porch Website - Contact Form",
-          submissionId: crypto.randomUUID(),
+          submissionId,
         },
       });
 
@@ -485,7 +490,7 @@ export default function PPSContact() {
                           onChange={(e) => {
                             setTimeline(e.target.value);
                             setFieldErrors(prev => ({ ...prev, timeline: false }));
-                            if (e.target.value !== "specific-date") setSpecificDate(undefined);
+                            if (e.target.value !== "specific-date") { setSpecificDate(undefined); setFieldErrors(prev => ({ ...prev, specificDate: false })); }
                           }}
                         >
                           <option value="" disabled>Select a timeframe</option>
@@ -493,7 +498,7 @@ export default function PPSContact() {
                           <option value="within-30">Within 30 Days</option>
                           <option value="31-90">Next 31–90 Days</option>
                           <option value="3-6-months">In 3–6 Months</option>
-                          <option value="6-plus">Greater than 6 Months</option>
+                          <option value="6-plus-months">Greater than 6 Months</option>
                           <option value="unknown">I don't know yet</option>
                         </select>
 
@@ -503,8 +508,11 @@ export default function PPSContact() {
                               <PopoverTrigger asChild>
                                 <button
                                   type="button"
+                                  aria-invalid={fieldErrors.specificDate || undefined}
+                                  aria-describedby={fieldErrors.specificDate ? "specific-date-error" : undefined}
                                   className={cn(
-                                    "w-full flex items-center gap-2 px-4 py-3 rounded border border-border bg-background text-left focus:outline-none focus:ring-2 focus:ring-primary",
+                                    "w-full flex items-center gap-2 px-4 py-3 rounded border bg-background text-left focus:outline-none focus:ring-2 focus:ring-primary",
+                                    fieldErrors.specificDate ? "border-destructive" : "border-border",
                                     !specificDate && "text-muted-foreground"
                                   )}
                                 >
@@ -516,13 +524,14 @@ export default function PPSContact() {
                                 <Calendar
                                   mode="single"
                                   selected={specificDate}
-                                  onSelect={setSpecificDate}
+                                  onSelect={(date) => { setSpecificDate(date); setFieldErrors(prev => ({ ...prev, specificDate: false })); }}
                                   disabled={(date) => date < new Date()}
                                   initialFocus
                                   className={cn("p-3 pointer-events-auto")}
                                 />
                               </PopoverContent>
                             </Popover>
+                            {fieldErrors.specificDate && <p id="specific-date-error" className="text-body text-destructive mt-1">Please pick your date</p>}
                           </div>
                         )}
                       </div>

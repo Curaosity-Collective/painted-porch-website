@@ -92,7 +92,8 @@ export const template = {
   subject: (data: Record<string, any>) =>
     `New Website Inquiry: ${data.firstName || ''} ${data.lastName || ''}`.trim(),
   displayName: 'Contact form notification (internal)',
-  to: 'team@onthepaintedporch.com',
+  // Default for the general first touch (PPS-DEC-0006); submit-ghl-lead sends speaking-only inquiries to speaking@.
+  to: 'shift@onthepaintedporch.com',
   previewData: {
     firstName: 'Jane',
     lastName: 'Smith',

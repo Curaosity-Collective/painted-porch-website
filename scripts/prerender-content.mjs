@@ -192,7 +192,7 @@ export const routes = [
       "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Investment: $24,000.",
     h1: "Envision ShIFt — The Organizational Appraisal",
     intro:
-      "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next. It begins with a Decision Clarity Session.",
+      "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next.",
     sections: [
       {
         h2: "What it is",
@@ -204,7 +204,8 @@ export const routes = [
       },
     ],
     links: [
-      { href: "/#clarity-call", label: "Start with a Decision Clarity Session" },
+      { href: "/contact?scope=Company&interest=blue-door#contact-form", label: "Ask About the Appraisal" },
+      { href: "/#clarity-call", label: "Still choosing your direction? Start with a Decision Clarity Session" },
       { href: "/the-path", label: "The P.A.T.H." },
       { href: "/architect-shift", label: "Architect ShIFt" },
       { href: "/embody-shift", label: "Embody ShIFt" },
@@ -292,7 +293,7 @@ export const routes = [
       },
       {
         h2: "One integrated engagement",
-        body: "Starting at $29,000/mo, offered in a weekly and a biweekly version. Architect ShIFt follows the Organizational Appraisal, and the appraisal begins with a Decision Clarity Session.",
+        body: "Starting at $29,000/mo, offered in a weekly and a biweekly version. Architect ShIFt follows the Organizational Appraisal.",
       },
     ],
     links: [

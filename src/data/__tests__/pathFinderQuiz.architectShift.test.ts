@@ -24,7 +24,8 @@ describe("Architect ShIFt replaces Architect Change in the quiz", () => {
       const arch = r.primaryGroup?.offerings.find((o) => o.key === "architectShift");
       expect(arch, JSON.stringify(answers)).toBeDefined();
       expect(arch!.url).toBe("/architect-shift");
-      expect(arch!.blurb).toMatch(/^Begins with a Decision Clarity Session\./);
+      // PPS-DEC-0078: the session is no longer the required first step; Architect ShIFt builds on the appraisal.
+      expect(arch!.blurb).toMatch(/^Builds on the Organizational Appraisal\./);
       expect(arch!.tier).toBe("Engagement");
     }
   });

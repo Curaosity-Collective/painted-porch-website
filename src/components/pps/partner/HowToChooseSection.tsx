@@ -125,7 +125,7 @@ export function BlueDoorCalloutSection() {
             <div className="flex items-center gap-4 text-sm">
               <span className="font-bold text-bluedoor">{EPIC_SHIFT_APPRAISAL.priceDisplay}</span>
               <span className="text-foreground/60">|</span>
-              <span className="text-foreground/70">{EPIC_SHIFT_APPRAISAL.beginsWith}</span>
+              <span className="text-foreground/70">{EPIC_SHIFT_APPRAISAL.scope}</span>
             </div>
             <Link to="/envision-shift">
               <Button className="bg-transparent border-2 border-bluedoor text-bluedoor hover:bg-bluedoor hover:text-white transition-colors">

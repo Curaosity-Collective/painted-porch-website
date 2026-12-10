@@ -2,6 +2,8 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { queueResourceEmail } from "../_shared/resource-email.ts";
 import { NEWSLETTER_TAG } from "../_shared/newsletter.ts";
+import { NEWSLETTER_NEW_CONTACT_DND } from "../_shared/contact-submission.ts";
+import { updateExistingOptinContact } from "../_shared/optin-contact.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -109,26 +111,13 @@ Deno.serve(async (req) => {
       const searchData = await searchRes.json();
       if (searchData?.contact?.id) {
         contactId = searchData.contact.id;
-        const updateBody = {
-          firstName,
-          lastName,
-          tags,
-          dnd: false,
-          dndSettings: { Email: { status: "active" } },
-          customFields: [
-            { id: GHL_FIELD_IDS.contact_source, field_value: "Burnout Opt-In" },
-          ],
-        };
-        const updateRes = await fetch(`${GHL_BASE}/contacts/${contactId}`, {
-          method: "PUT",
-          headers: ghlHeaders(apiKey),
-          body: JSON.stringify(updateBody),
+        // Existing contact: add, never overwrite; never change do-not-disturb (PPS Admin, 2026-12-09).
+        await updateExistingOptinContact(ghlHeaders(apiKey), contactId, {
+          tags: tags,
+          newsletterTag: NEWSLETTER_TAG,
+          sourceFieldId: GHL_FIELD_IDS.contact_source,
+          sourceLabel: "Burnout Opt-In",
         });
-        if (!updateRes.ok) {
-          const errText = await updateRes.text();
-          console.error("GHL contact update error:", updateRes.status, errText);
-          throw new Error(`Failed to update contact: ${updateRes.status}`);
-        }
         console.log("Contact updated:", contactId);
       } else {
         const createData = await createGHLContact(apiKey, locationId, firstName, lastName, email, tags);
@@ -201,7 +190,8 @@ async function createGHLContact(
     tags,
     source: "Burnout Opt-In",
     dnd: false,
-    dndSettings: { Email: { status: "active" } },
+    // GHL blocks a channel whose status is "active"; "inactive" lets the opt-in receive email.
+    dndSettings: NEWSLETTER_NEW_CONTACT_DND,
     customFields: [
       { id: GHL_FIELD_IDS.status, field_value: "New" },
       { id: GHL_FIELD_IDS.contact_source, field_value: "Burnout Opt-In" },

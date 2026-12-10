@@ -3,6 +3,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 import { queueResourceEmail } from "../_shared/resource-email.ts";
 import { NEWSLETTER_TAG } from "../_shared/newsletter.ts";
+import { NEWSLETTER_NEW_CONTACT_DND } from "../_shared/contact-submission.ts";
+import { updateExistingOptinContact } from "../_shared/optin-contact.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -97,25 +99,13 @@ Deno.serve(async (req) => {
       const searchData = await searchRes.json();
       if (searchData?.contact?.id) {
         contactId = searchData.contact.id;
-        const updateRes = await fetch(`${GHL_BASE}/contacts/${contactId}`, {
-          method: "PUT",
-          headers: ghlHeaders(apiKey),
-          body: JSON.stringify({
-            firstName,
-            lastName,
-            tags: TAGS,
-            dnd: false,
-            dndSettings: { Email: { status: "active" } },
-            customFields: [
-              { id: GHL_FIELD_IDS.contact_source, field_value: SOURCE_LABEL },
-            ],
-          }),
+        // Existing contact: add, never overwrite; never change do-not-disturb (PPS Admin, 2026-12-09).
+        await updateExistingOptinContact(ghlHeaders(apiKey), contactId, {
+          tags: TAGS,
+          newsletterTag: NEWSLETTER_TAG,
+          sourceFieldId: GHL_FIELD_IDS.contact_source,
+          sourceLabel: SOURCE_LABEL,
         });
-        if (!updateRes.ok) {
-          const errText = await updateRes.text();
-          console.error("GHL contact update error:", updateRes.status, errText);
-          throw new Error(`Failed to update contact: ${updateRes.status}`);
-        }
       } else {
         contactId = (await createContact(apiKey, locationId, firstName, lastName, cleanEmail)).contact.id;
       }
@@ -160,7 +150,8 @@ async function createContact(
       tags: TAGS,
       source: SOURCE_LABEL,
       dnd: false,
-      dndSettings: { Email: { status: "active" } },
+      // GHL blocks a channel whose status is "active"; "inactive" lets the opt-in receive email.
+    dndSettings: NEWSLETTER_NEW_CONTACT_DND,
       customFields: [
         { id: GHL_FIELD_IDS.status, field_value: "New" },
         { id: GHL_FIELD_IDS.contact_source, field_value: SOURCE_LABEL },
