@@ -115,12 +115,12 @@ const sitewideFaqCategories: FAQCategory[] = [
         ),
       },
       {
-        question: "What's the Organizational Appraisal, and what's the P.A.T.H. Compass?",
+        question: "What's the Organizational Appraisal, and what's the P.A.T.H. Roadmap?",
         answer: (
           <>
             The appraisal is an interview-led organizational 360: six interviews, three with executives and three with people
             from mid-level through the frontline, read across the three Painted Porch Pillars™. It produces your P.A.T.H.
-            Compass, which shows where you can move now, what needs reinforcement first, and your recommended next step. It
+            Roadmap, which shows where you can move now, what needs reinforcement first, and your recommended next step. It
             begins with a Decision Clarity Session. <FaqLink to="/envision-shift">How the appraisal works</FaqLink>
           </>
         ),
@@ -131,7 +131,7 @@ const sitewideFaqCategories: FAQCategory[] = [
       },
       {
         question: "What if the appraisal shows we're not ready?",
-        answer: "That's one of the most valuable things the appraisal can surface. Your P.A.T.H. Compass shows what to reinforce first, and we'll be straightforward about it. The right next step might be strengthening a foundation, resequencing the initiative, a team workshop or self-led work. We'd rather point you to the right starting line than sell you an engagement your organization can't yet carry.",
+        answer: "That's one of the most valuable things the appraisal can surface. Your P.A.T.H. Roadmap shows what to reinforce first, and we'll be straightforward about it. The right next step might be strengthening a foundation, resequencing the initiative, a team workshop or self-led work. We'd rather point you to the right starting line than sell you an engagement your organization can't yet carry.",
       },
       {
         question: "How is this different from change management?",

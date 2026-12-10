@@ -189,7 +189,7 @@ export const routes = [
     path: "/envision-shift",
     title: "The Organizational Appraisal | Painted Porch Strategies",
     description:
-      "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Compass clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Investment: $24,000.",
+      "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Investment: $24,000.",
     h1: "Envision ShIFt — The Organizational Appraisal",
     intro:
       "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next. It begins with a Decision Clarity Session.",
@@ -200,7 +200,7 @@ export const routes = [
       },
       {
         h2: "What it produces",
-        body: "Your P.A.T.H. Compass: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Investment: $24,000.",
+        body: "Your P.A.T.H. Roadmap: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Investment: $24,000.",
       },
     ],
     links: [
@@ -234,7 +234,7 @@ export const routes = [
       },
       {
         h2: "Your P.A.T.H., in one page",
-        body: "The Organizational Appraisal produces your P.A.T.H. Compass: which stage your organization is actually on, what's blocking the next one, and the sequence that makes each hold. Every stage reads your organization through the three Painted Porch Pillars™: Cultural Cornerstone, Operational Frame, and Living Ecosystem.",
+        body: "The Organizational Appraisal produces your P.A.T.H. Roadmap: which stage your organization is actually on, what's blocking the next one, and the sequence that makes each hold. Every stage reads your organization through the three Painted Porch Pillars™: Cultural Cornerstone, Operational Frame, and Living Ecosystem.",
       },
     ],
     links: [
@@ -367,7 +367,7 @@ export const routes = [
       "Frequently asked questions about Painted Porch Strategies: the Decision Clarity Session, the three ShIFts, the Organizational Appraisal, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
     h1: "Frequently Asked Questions",
     intro:
-      "Answers to the questions we hear most often: where to start, what happens in a Decision Clarity Session, how Envision, Architect and Embody ShIFt work, the Organizational Appraisal and P.A.T.H. Compass, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
+      "Answers to the questions we hear most often: where to start, what happens in a Decision Clarity Session, how Envision, Architect and Embody ShIFt work, the Organizational Appraisal and P.A.T.H. Roadmap, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
     links: commonLinks,
   },
   {

@@ -170,7 +170,7 @@ const JOURNEY = [
     outcome: "Clarity on which change and direction your organization is realistically able to pursue, and what makes sense next.",
     deliverable: (
       <>
-        Organizational appraisal findings and your P.A.T.H. Compass, informing your best next step toward Epic{" "}
+        Organizational appraisal findings and your P.A.T.H. Roadmap, informing your best next step toward Epic{" "}
         <ShIFt onDark />.
       </>
     ),
@@ -444,11 +444,11 @@ export default function ThePath() {
         </div>
       </section>
 
-      {/* The P.A.T.H. Compass */}
+      {/* The P.A.T.H. Roadmap */}
       <section aria-labelledby="path-compass" className="mx-auto max-w-7xl px-6 py-20 md:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Kicker>The P.A.T.H. Compass</Kicker>
+            <Kicker>The P.A.T.H. Roadmap</Kicker>
             <h2 id="path-compass" className={`mt-5 ${V3_H2}`}>
               Your P.A.T.H., in One Page
             </h2>

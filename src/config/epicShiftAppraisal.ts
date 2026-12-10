@@ -25,7 +25,7 @@ export const EPIC_SHIFT_APPRAISAL = {
   scope: "Six interviews, executives to the frontline",
   /** One-sentence description used on cards, quiz results and emails. */
   summary:
-    "An interview-led organizational 360: six interviews, from executives to the frontline, read out as your P.A.T.H. Compass.",
+    "An interview-led organizational 360: six interviews, from executives to the frontline, read out as your P.A.T.H. Roadmap.",
   /** The sequence rule from PPS-DEC-0018. */
   beginsWith: "Begins with a Decision Clarity Session",
 } as const;
