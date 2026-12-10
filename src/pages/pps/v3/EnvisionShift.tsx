@@ -161,7 +161,7 @@ export default function EnvisionShift() {
             </h2>
             <Prose>
               <p>
-                The Organizational Appraisal is an interview-led organizational 360. The Introductory Appraisal draws on six interviews on a defined question: three with executives and three with people from mid-level through the frontline. The Full Appraisal draws on 8–12 cross-functional interviews for a fuller read. Together they show your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.
+                The Organizational Appraisal is an interview-led organizational 360 that draws on interviews with people from executive level through the frontline. Together they pressure test your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.
               </p>
               <EvidenceNote
                 emphasis="88%"
@@ -173,7 +173,7 @@ export default function EnvisionShift() {
                 make possible.
               </EvidenceNote>
               <p>
-                It shows what your organization can realistically pursue before your next initiative begins, so you commit to a direction you can actually carry, not one that only looks right on a slide.
+                It reveals what your organization can realistically pursue before your next initiative begins, so you commit to a direction you can actually carry, not one that only looks right on a slide.
               </p>
             </Prose>
           </div>
