@@ -229,9 +229,9 @@
   },
   "/envision-shift": {
     "title": "The Organizational Appraisal",
-    "description": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Investment: $24,000.",
+    "description": "Six to twelve interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Introductory $11,000; Full $29,000.",
     "ogTitle": "The Organizational Appraisal",
-    "ogDescription": "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Investment: $24,000.",
+    "ogDescription": "Six to twelve interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Introductory $11,000; Full $29,000.",
     "source": "src/pages/pps/v3/EnvisionShift.tsx",
     "pageOwnsSeo": true,
     "imageSource": "src/assets/v3/envision-hero-poster.jpg",

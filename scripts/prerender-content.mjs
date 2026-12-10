@@ -189,18 +189,18 @@ export const routes = [
     path: "/envision-shift",
     title: "The Organizational Appraisal | Painted Porch Strategies",
     description:
-      "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Investment: $24,000.",
+      "An interview-led organizational 360 built on six to twelve interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Introductory $11,000; Full $29,000.",
     h1: "Envision ShIFt — The Organizational Appraisal",
     intro:
       "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next.",
     sections: [
       {
         h2: "What it is",
-        body: "Six interviews across your organization, three with executives and three with people from mid-level through the frontline, appraise its current architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.",
+        body: "Interviews across your organization appraise its current architecture (Introductory: six interviews on a defined question, three with executives and three with people from mid-level through the frontline; Full: 8–12 cross-functional interviews): the leadership and culture, the systems and workflows, and the human capacity underneath them.",
       },
       {
         h2: "What it produces",
-        body: "Your P.A.T.H. Roadmap: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Investment: $24,000.",
+        body: "Your P.A.T.H. Roadmap: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Investment: Introductory $11,000; Full $29,000.",
       },
     ],
     links: [
@@ -320,7 +320,7 @@ export const routes = [
       },
       {
         h2: "Investment",
-        body: "Starting at $5,900/mo, depending on advisory depth and need. Every journey starts with a Decision Clarity Session; if you're finishing Architect ShIFt, the invitation to Embody opens at your retrospective.",
+        body: "Starting at $5,900/mo, depending on advisory depth and need. New to working with us? Start with a Decision Clarity Session. If you're finishing Architect ShIFt, the invitation to Embody opens at your retrospective.",
       },
     ],
     links: [

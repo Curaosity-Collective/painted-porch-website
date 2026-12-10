@@ -213,7 +213,7 @@ export default function ResultsImpact() {
 
       <CTABand
         title="Do Work That Goes Further"
-        body="Every journey starts with a Decision Clarity Session, and 5% of the fee goes somewhere good while you're at it."
+        body="Start with a Decision Clarity Session, and 5% of the fee goes somewhere good while you're at it."
         to={clarityCallSectionHref()}
         label="Start with a Decision Clarity Session"
         image={openDoors}

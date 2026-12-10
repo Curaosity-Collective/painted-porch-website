@@ -126,7 +126,7 @@ export const OFFERINGS = {
   // Blue Door
   // Organizational Appraisal (PPS-DEC-0018). Internal key and tier keep the legacy
   // "blueDoor" / "Blue Door" names; only client-facing words changed.
-  blueDoor: { key: "blueDoor", name: "The Organizational Appraisal", tier: "Blue Door", url: "/envision-shift", blurb: "Six interviews, from executives to the frontline, read out as your P.A.T.H. Roadmap: architecture, capacity signal, Move Now Map, Reinforce First priorities." },
+  blueDoor: { key: "blueDoor", name: "The Organizational Appraisal", tier: "Blue Door", url: "/envision-shift", blurb: "Interviews from executives to the frontline, read out as your P.A.T.H. Roadmap: architecture, capacity signal, Move Now Map, Reinforce First priorities." },
   // Architect ShIFt (PPS-DEC-0020), the engagement that builds on the appraisal. It replaces
   // Architect Change, which is the workshop inside it (PPS Admin, 2026-11-05).
   architectShift: { key: "architectShift", name: "Architect ShIFt", tier: "Engagement", url: "/architect-shift", blurb: "Builds on the Organizational Appraisal. A 3-day executive strategy & authorship intensive, then a focused 90-day sprint that fortifies the pillars your appraisal shows need to hold first." },
@@ -238,7 +238,7 @@ export const B2C_QUESTIONS: Question[] = [
   },
   {
     id: "Q6",
-    prompt: "Where are you right now in terms of readiness to invest in your development?",
+    prompt: "Where are you right now with investing in your development?",
     options: [
       { id: "A", label: "Still exploring. I want to understand what's here before I commit." },
       { id: "B", label: "Ready to start something self-paced. A mini course or masterclass I can work through on my own terms." },
@@ -282,7 +282,7 @@ const ORG_PQ3: Question = {
   prompt: "What level of engagement feels right right now?",
   options: [
     { id: "A", label: "We want to start with something defined — a workshop, keynote, or team session." },
-    { id: "B", label: "We want a deeper look first — understanding our organizational readiness before committing." },
+    { id: "B", label: "We want a deeper look first — understanding what our organization can carry before committing." },
     { id: "C", label: "We're not sure yet — we want to see what's available before deciding." },
   ],
 };
@@ -801,7 +801,7 @@ function b2bResult(rt: B2BResultType, answers: Answers, strongest: "workshop" | 
     whyThisFits = "Your signal is leadership capability — how your leaders actually show up. So we picked workshops that target the three biggest gaps we see: a clear operating model for leadership (Leadership OM), the strategy-to-tactics translation most leaders struggle with (Stractical Leader), and the structural lens that separates leaders who build durability from leaders who only manage activity (Architecture of Organizational ShIFt). The Organizational Appraisal shows which of those gaps your architecture is quietly creating.";
   } else if (rt === "RT-D") {
     headline = "Strategic / Architectural";
-    narrative = "What you're describing isn't a program gap or training need. It's an architectural question: whether your organization's current identity is built to carry what you're trying to create. The Organizational Appraisal is your best next step: it's where organizations at strategic inflection points begin, and it starts with a Decision Clarity Session.";
+    narrative = "What you're describing isn't a program gap or training need. It's an architectural question: whether your organization's current identity is built to carry what you're trying to create. The Organizational Appraisal is your best next step: it's where organizations at strategic inflection points begin.";
     primaryHeading = "What to Pair With the Appraisal";
     primaryKeys = ["architectShift", "architectureOfOrganizationalShift", "pathToLastingChange"];
     whyThisFits = "Your signal is architectural — which is why the Organizational Appraisal is the real next step, not a workshop. Architect ShIFt is the engagement that follows it: your senior team authors the direction and fortifies the pillars that need to hold first. The two workshops activate your team while the appraisal work is underway: Architecture of Organizational ShIFt gives leaders the structural lens, and the P.A.T.H.™ to Lasting Change gives the organization a shared method.";

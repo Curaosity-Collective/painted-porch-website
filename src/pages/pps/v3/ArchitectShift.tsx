@@ -385,8 +385,8 @@ export default function ArchitectShift() {
             <p className="mt-3 text-sm leading-relaxed text-foreground">
               The Organizational Appraisal reveals where you really stand on the path to your next
               stage of becoming — and what's blocking progress.
-              This interview-led organizational 360 includes six interviews (three executives, and three people from
-              mid-level through the frontline) and your P.A.T.H. Roadmap. It's the first step into Architect <ShIFt />.
+              This interview-led organizational 360, from executives to the frontline, includes your P.A.T.H.
+              Roadmap. It's the first step into Architect <ShIFt />.
             </p>
             <Link
               to="/envision-shift"

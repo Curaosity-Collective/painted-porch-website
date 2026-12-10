@@ -120,7 +120,7 @@ const OFFERS = [
     body: (
       <>
         An 360-degree read of what your organization can carry before you commit. Our&nbsp;Organizational Appraisal:
-        six interviews from executives to the frontline.
+        interviews from executives to the frontline.
       </>
     ),
     note: "Interview-led organizational 360",

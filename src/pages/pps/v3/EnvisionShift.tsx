@@ -32,7 +32,7 @@ import { getSiteUrl } from "@/lib/site-url";
 
 const TITLE = "The Organizational Appraisal";
 const DESCRIPTION =
-  "Six interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Investment: $24,000.";
+  "Six to twelve interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Introductory $11,000; Full $29,000.";
 
 const produces = [
   {
@@ -72,7 +72,7 @@ const steps = [
   {
     n: "01",
     title: "Organizational Interviews",
-    time: "Six interviews, executive to frontline",
+    time: "Six to twelve interviews, executive to frontline",
     body: "The interviews bring out your organization's strengths, limits, and capability: the change you envision, the direction it takes, and what to weigh before you move forward.",
   },
   {
@@ -90,7 +90,8 @@ const steps = [
 ];
 
 const expect = [
-  "Six interviews: three executives, and three people from mid-level through the frontline",
+  "Introductory: six interviews on a defined question (three executives, and three people from mid-level through the frontline)",
+  "Full: 8–12 cross-functional interviews for a fuller read of conditions, competing perspectives and interdependencies",
   "An organizational 360 and strategic appraisal",
   "Your P.A.T.H. Roadmap and recommended next step",
 ];
@@ -117,8 +118,10 @@ export default function EnvisionShift() {
       url: `${getSiteUrl()}${EPIC_SHIFT_APPRAISAL.path}`,
       provider: { "@type": "Organization", name: "Painted Porch Strategies" },
       offers: {
-        "@type": "Offer",
-        price: EPIC_SHIFT_APPRAISAL.priceUsd,
+        "@type": "AggregateOffer",
+        lowPrice: EPIC_SHIFT_APPRAISAL.lowPriceUsd,
+        highPrice: EPIC_SHIFT_APPRAISAL.highPriceUsd,
+        offerCount: 2,
         priceCurrency: "USD",
       },
     },
@@ -158,7 +161,7 @@ export default function EnvisionShift() {
             </h2>
             <Prose>
               <p>
-                The Organizational Appraisal is an interview-led organizational 360. We conduct six interviews across your organization: three with executives and three with people from mid-level through the frontline. Together they show your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.
+                The Organizational Appraisal is an interview-led organizational 360. The Introductory Appraisal draws on six interviews on a defined question: three with executives and three with people from mid-level through the frontline. The Full Appraisal draws on 8–12 cross-functional interviews for a fuller read. Together they show your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.
               </p>
               <EvidenceNote
                 emphasis="88%"
@@ -262,7 +265,7 @@ export default function EnvisionShift() {
               <div className="h-full border-l-4 border-prepare p-6 md:p-8">
                 <h3 className="font-display text-xl font-semibold text-foreground">Investment</h3>
                 <p className="mt-4 font-display text-3xl font-semibold text-foreground">
-                  {EPIC_SHIFT_APPRAISAL.priceDisplay}
+                  {EPIC_SHIFT_APPRAISAL.tierPriceDisplay}
                 </p>
               </div>
             </Reveal>
