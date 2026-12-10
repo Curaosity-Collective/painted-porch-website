@@ -301,10 +301,10 @@ function TermsTabBody() {
             <p className="text-body text-foreground italic"><PolicyLink /></p>
           </div>
 
-          <div className="pt-6 border-t border-border">
+          <div className="pt-6 border-t border-border" data-nosnippet>
             <p className="text-body text-muted-foreground -sm leading-relaxed italic">
               You made it to the end. That puts you in rare company. There are five things hidden across these three policies for the truly curious: references, callbacks, a Stoic phrase or two, and at least one moment where the legal language gets a little… galactic. If you found one and know what it means, there's a form waiting at{" "}
-              <Link to="/found-it" className="text-primary font-semibold underline underline-offset-2 hover:text-primary/80 transition-colors">
+              <Link to="/found-it" state={{ discoveredFromTerms: true }} rel="nofollow" className="text-primary font-semibold underline underline-offset-2 hover:text-primary/80 transition-colors">
                 onthepaintedporch.com/found-it
               </Link>
               . Find one, tell us what it is, and we'll donate $25 to a charity of your choice. So long, and thanks for all the fish.

@@ -90,3 +90,5 @@
 - [x] Take the Organizational Appraisal out of the Clarity Call prefilled contact message (PPS Admin, 2026-11-25). Phone check: the form opens on "I'd like to start with a Clarity Call." from both the homepage button and the Envision ShIFt link; Clarity Calls that start from Architect, Embody or the P.A.T.H. still name those. 17 contact and homepage tests pass; not published.
 
 - [x] Update approved workshop, speaking, coaching and monthly offer prices; swap offer header label/stage order. All eight saved workshop prices and ten public pages verified in browser, matching search pricing updated without regeneration; website publishing pending.
+
+- [x] Hide Easter egg form from public/XML listings, add crawler exclusions and Terms snippet protection, and require following the Terms link. Direct visits and copied URLs return to Terms; link access/reload verified in browser, 92 regression checks passed. These are deterrents, not bot-proof protection; needs publishing.
