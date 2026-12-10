@@ -25,6 +25,7 @@ interface ContactConfirmationProps {
   inquiryType?: string
   consent?: string
   newsletter?: boolean
+  nextStep?: string
 }
 
 const ContactConfirmationEmail = (props: ContactConfirmationProps) => {
@@ -43,6 +44,12 @@ const ContactConfirmationEmail = (props: ContactConfirmationProps) => {
           <Text style={text}>
             We appreciate you reaching out to {SITE_NAME}. Your message has been received and our team will review it promptly. We'll respond within <strong>{INQUIRY_RESPONSE_HOURS.min}-{INQUIRY_RESPONSE_HOURS.max} business hours (Monday through Friday)</strong>.
           </Text>
+
+          {props.nextStep && (
+            <Text style={text}>
+              <strong>What happens next:</strong> {props.nextStep}
+            </Text>
+          )}
 
           <Hr style={hr} />
           <Heading as="h2" style={h2}>Your Submission Details</Heading>

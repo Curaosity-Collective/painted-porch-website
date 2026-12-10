@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import contactHero from "@/assets/heroes/contact-hero.jpg";
 import { loadQuizContactPrefill, clearQuizContactPrefill, formatQuizBlock, type QuizContactPrefill } from "@/components/pps/quiz/quizContactPrefill";
 import { X } from "lucide-react";
-import { CONTACT_FORM_SECTION_ID } from "@/config/epicShiftAppraisal";
+import { CONTACT_FORM_SECTION_ID, EPIC_SHIFT_APPRAISAL } from "@/config/epicShiftAppraisal";
 
 const allInterestOptions = [
   { value: "assessments", label: "Assessments" },
@@ -38,6 +38,18 @@ const hiddenForYourself = new Set([
   "strategic-partnership",
   "organizational-advisory",
 ]);
+
+// Choices with their own intake fields (PPS-DEC-0079 items 4–5).
+const INTAKE_INTERESTS = new Set(["Clarity Call", "blue-door"]);
+
+const DECISION_STAGES = [
+  { value: "weighing", label: "Still weighing it" },
+  { value: "decided-not-started", label: "Decided, not started" },
+  { value: "under-way", label: "Already under way" },
+];
+const REVENUE_BANDS = ["Under $40M", "$40M–$150M", "Over $150M"];
+const STAFF_BANDS = ["Under 75", "75–500", "Over 500"];
+const stageLabel = (v: string) => DECISION_STAGES.find((s) => s.value === v)?.label ?? v;
 
 // Interests that trigger the budget range question
 const budgetTriggerInterests = new Set([
@@ -86,6 +98,18 @@ export default function PPSContact() {
   const [timeline, setTimeline] = useState("");
   const [specificDate, setSpecificDate] = useState<Date>();
   const [newsletter, setNewsletter] = useState(false);
+  // Interim intake fields (PPS-DEC-0079 items 4–5; PPS Admin, 2026-12-10: "Yes") until the branching
+  // form is built. Answers travel in the message, so GHL, the team notice and the receipt carry them.
+  const [sessionBigQuestion, setSessionBigQuestion] = useState("");
+  const [sessionDriver, setSessionDriver] = useState("");
+  const [sessionDecision, setSessionDecision] = useState("");
+  const [sessionStage, setSessionStage] = useState("");
+  const [sessionWho, setSessionWho] = useState("");
+  const [sessionWorthwhile, setSessionWorthwhile] = useState("");
+  const [revenueBand, setRevenueBand] = useState("");
+  const [staffBand, setStaffBand] = useState("");
+  const [appraisalDecision, setAppraisalDecision] = useState("");
+  const [appraisalStage, setAppraisalStage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const [quizPrefill, setQuizPrefill] = useState<QuizContactPrefill | null>(null);
   const [includeQuiz, setIncludeQuiz] = useState(false);
@@ -158,7 +182,12 @@ export default function PPSContact() {
 
   // Progressive: budget fields only after interests selected
   const isStrategicPartnershipOnly = interests.length === 1 && interests[0] === "strategic-partnership";
-  const showBudgetAuthority = hasInterests && !isIndividualOnly && !isStrategicPartnershipOnly;
+  // Intake-style choices (PPS-DEC-0079): no authority question for the session or the Appraisal
+  // (PPS-DEC-0071, -0079, amended 2026-12-10); it stays for other organization inquiries.
+  const showSessionIntake = interests.includes("Clarity Call");
+  const showAppraisalIntake = interests.includes("blue-door");
+  const hasNonIntakeInterest = interests.some((i) => !INTAKE_INTERESTS.has(i));
+  const showBudgetAuthority = hasInterests && !isIndividualOnly && !isStrategicPartnershipOnly && hasNonIntakeInterest;
   const showBudgetRange = hasInterests && !isStrategicPartnershipOnly && interests.some((i) => budgetTriggerInterests.has(i));
 
   // Progressive: message/submit only after interests selected
@@ -197,7 +226,18 @@ export default function PPSContact() {
     if (!email.trim()) errors.email = true;
     if (!inquiryFor.length) errors.inquiryFor = true;
     if (!interests.length) errors.interests = true;
-    if (!message.trim()) errors.message = true;
+    // The intake fields carry the substance for the session and the Appraisal, so the message is optional there.
+    if (!message.trim() && !showSessionIntake && !showAppraisalIntake) errors.message = true;
+    if (showSessionIntake) {
+      if (!sessionDecision.trim()) errors.sessionDecision = true;
+      if (!sessionStage) errors.sessionStage = true;
+      if (!revenueBand) errors.revenueBand = true;
+      if (!staffBand) errors.staffBand = true;
+    }
+    if (showAppraisalIntake) {
+      if (!appraisalDecision.trim()) errors.appraisalDecision = true;
+      if (!appraisalStage) errors.appraisalStage = true;
+    }
 
     // Conditionally-required fields, only validate if displayed
     if (showOrganization && !company.trim()) errors.company = true;
@@ -215,9 +255,30 @@ export default function PPSContact() {
     }
 
     setSubmitting(true);
-    const finalMessage = includeQuiz && quizBlockText
-      ? `${message.trim()}\n\n${quizBlockText}`
-      : message.trim();
+    const intakeLines: string[] = [];
+    if (showSessionIntake) {
+      intakeLines.push(
+        "Decision Clarity Session intake:",
+        `- Your one big question: ${sessionBigQuestion.trim() || "(not answered)"}`,
+        `- What's driving it: ${sessionDriver.trim() || "(not answered)"}`,
+        `- The decision you're weighing or have just made: ${sessionDecision.trim()}`,
+        `- Where it stands: ${stageLabel(sessionStage)}`,
+        `- Who should be in the conversation: ${sessionWho.trim() || "(not answered)"}`,
+        `- What would make the 60 minutes worthwhile: ${sessionWorthwhile.trim() || "(not answered)"}`,
+        `- Annual revenue: ${revenueBand}`,
+        `- Staff: ${staffBand}`,
+      );
+    }
+    if (showAppraisalIntake) {
+      if (intakeLines.length) intakeLines.push("");
+      intakeLines.push(
+        "Organizational Appraisal intake:",
+        `- The decision or change in front of you: ${appraisalDecision.trim()}`,
+        `- Where it stands: ${stageLabel(appraisalStage)}`,
+      );
+    }
+    const parts = [intakeLines.join("\n"), message.trim(), includeQuiz && quizBlockText ? quizBlockText : ""].filter(Boolean);
+    const finalMessage = parts.join("\n\n");
     try {
       const { error } = await supabase.functions.invoke("submit-ghl-lead", {
         body: {
@@ -287,7 +348,11 @@ export default function PPSContact() {
               <div className="bg-lime/10 border border-lime/30 rounded-xl p-12 text-center">
                 <h3 className="text-xl md:text-2xl font-bold text-navy mb-3">Thank You!</h3>
                 <p className="text-body text-foreground mb-2">
-                  Your message has been received. We'll review it and get back to you soon.
+                  {showAppraisalIntake
+                    ? "We'll review your inquiry and email you within 24–48 business hours to set a 15-minute call to confirm scope and next steps."
+                    : showSessionIntake
+                      ? "We'll email you within 24–48 business hours with next steps for your Decision Clarity Session."
+                      : "Your message has been received. We'll review it and get back to you soon."}
                 </p>
                 <p className="text-body -sm text-muted-foreground">
                   {/* /partner only forwards here; the link names where it goes (PPS Admin, 2026-11-09). */}
@@ -437,6 +502,152 @@ export default function PPSContact() {
                   </div>
                   )}
 
+                  {/* Decision Clarity Session intake (intake form A; PPS-DEC-0071, -0079 item 4) */}
+                  {showSessionIntake && (
+                    <fieldset className="space-y-5 rounded-lg border border-border p-5">
+                      <legend className="px-1 text-base font-semibold text-navy">Your Decision Clarity Session</legend>
+                      <p className="text-sm text-foreground/80">$1,100 · a paid 60-minute working session with Amy, including your Decision Clarity Brief.</p>
+                      <div>
+                        <label htmlFor="sessionBigQuestion" className="block text-sm font-medium text-navy mb-2">
+                          What's your one big question, the one that keeps you up at 3 AM?
+                        </label>
+                        <textarea
+                          id="sessionBigQuestion"
+                          rows={2}
+                          className={cn("w-full px-4 py-3 rounded border focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.sessionBigQuestion ? "border-destructive" : "border-border")}
+                          value={sessionBigQuestion}
+                          onChange={(e) => { setSessionBigQuestion(e.target.value); setFieldErrors(prev => ({ ...prev, sessionBigQuestion: false })); }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="sessionDriver" className="block text-sm font-medium text-navy mb-2">
+                          What's driving it to be the biggest?
+                        </label>
+                        <textarea
+                          id="sessionDriver"
+                          rows={2}
+                          className={cn("w-full px-4 py-3 rounded border focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.sessionDriver ? "border-destructive" : "border-border")}
+                          value={sessionDriver}
+                          onChange={(e) => { setSessionDriver(e.target.value); setFieldErrors(prev => ({ ...prev, sessionDriver: false })); }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="sessionDecision" className="block text-sm font-medium text-navy mb-2">
+                          What decision are you weighing, or have you just made? <span className="text-destructive">*</span>
+                        </label>
+                        <textarea
+                          id="sessionDecision"
+                          rows={2}
+                          className={cn("w-full px-4 py-3 rounded border focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.sessionDecision ? "border-destructive" : "border-border")}
+                          value={sessionDecision}
+                          onChange={(e) => { setSessionDecision(e.target.value); setFieldErrors(prev => ({ ...prev, sessionDecision: false })); }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="sessionStage" className="block text-sm font-medium text-navy mb-2">
+                          Where does it stand? <span className="text-destructive">*</span>
+                        </label>
+                        <select
+                          id="sessionStage"
+                          className={cn("w-full px-4 py-3 rounded border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.sessionStage ? "border-destructive" : "border-border")}
+                          value={sessionStage}
+                          onChange={(e) => { setSessionStage(e.target.value); setFieldErrors(prev => ({ ...prev, sessionStage: false })); }}
+                        >
+                          <option value="" disabled>Select one</option>
+                          {DECISION_STAGES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="sessionWho" className="block text-sm font-medium text-navy mb-2">
+                          Who should be in the conversation?
+                        </label>
+                        <textarea
+                          id="sessionWho"
+                          rows={1}
+                          className={cn("w-full px-4 py-3 rounded border focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.sessionWho ? "border-destructive" : "border-border")}
+                          value={sessionWho}
+                          onChange={(e) => { setSessionWho(e.target.value); setFieldErrors(prev => ({ ...prev, sessionWho: false })); }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="sessionWorthwhile" className="block text-sm font-medium text-navy mb-2">
+                          What would make the 60 minutes worthwhile for you?
+                        </label>
+                        <textarea
+                          id="sessionWorthwhile"
+                          rows={2}
+                          className={cn("w-full px-4 py-3 rounded border focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.sessionWorthwhile ? "border-destructive" : "border-border")}
+                          value={sessionWorthwhile}
+                          onChange={(e) => { setSessionWorthwhile(e.target.value); setFieldErrors(prev => ({ ...prev, sessionWorthwhile: false })); }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="revenueBand" className="block text-sm font-medium text-navy mb-2">
+                          Your organization's annual revenue <span className="text-destructive">*</span>
+                        </label>
+                        <select
+                          id="revenueBand"
+                          className={cn("w-full px-4 py-3 rounded border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.revenueBand ? "border-destructive" : "border-border")}
+                          value={revenueBand}
+                          onChange={(e) => { setRevenueBand(e.target.value); setFieldErrors(prev => ({ ...prev, revenueBand: false })); }}
+                        >
+                          <option value="" disabled>Select one</option>
+                          {REVENUE_BANDS.map((b) => <option key={b} value={b}>{b}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="staffBand" className="block text-sm font-medium text-navy mb-2">
+                          Your organization's number of staff <span className="text-destructive">*</span>
+                        </label>
+                        <select
+                          id="staffBand"
+                          className={cn("w-full px-4 py-3 rounded border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.staffBand ? "border-destructive" : "border-border")}
+                          value={staffBand}
+                          onChange={(e) => { setStaffBand(e.target.value); setFieldErrors(prev => ({ ...prev, staffBand: false })); }}
+                        >
+                          <option value="" disabled>Select one</option>
+                          {STAFF_BANDS.map((b) => <option key={b} value={b}>{b}</option>)}
+                        </select>
+                      </div>
+                    </fieldset>
+                  )}
+
+                  {/* Organizational Appraisal intake (PPS-DEC-0079 item 5, amended 2026-12-10): no authority or budget question */}
+                  {showAppraisalIntake && (
+                    <fieldset className="space-y-5 rounded-lg border border-border p-5">
+                      <legend className="px-1 text-base font-semibold text-navy">Your Organizational Appraisal</legend>
+                      <p className="text-sm text-foreground/80">
+                        Introductory {EPIC_SHIFT_APPRAISAL.tiers.introductory.priceDisplay}: six interviews on a defined question. Full {EPIC_SHIFT_APPRAISAL.tiers.full.priceDisplay}: 8–12 cross-functional interviews.
+                      </p>
+                      <div>
+                        <label htmlFor="appraisalDecision" className="block text-sm font-medium text-navy mb-2">
+                          What decision or change is in front of you? <span className="text-destructive">*</span>
+                        </label>
+                        <textarea
+                          id="appraisalDecision"
+                          rows={2}
+                          className={cn("w-full px-4 py-3 rounded border focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.appraisalDecision ? "border-destructive" : "border-border")}
+                          value={appraisalDecision}
+                          onChange={(e) => { setAppraisalDecision(e.target.value); setFieldErrors(prev => ({ ...prev, appraisalDecision: false })); }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="appraisalStage" className="block text-sm font-medium text-navy mb-2">
+                          Where does it stand? <span className="text-destructive">*</span>
+                        </label>
+                        <select
+                          id="appraisalStage"
+                          className={cn("w-full px-4 py-3 rounded border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.appraisalStage ? "border-destructive" : "border-border")}
+                          value={appraisalStage}
+                          onChange={(e) => { setAppraisalStage(e.target.value); setFieldErrors(prev => ({ ...prev, appraisalStage: false })); }}
+                        >
+                          <option value="" disabled>Select one</option>
+                          {DECISION_STAGES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                        </select>
+                      </div>
+                    </fieldset>
+                  )}
+
                   {/* Budgetary authority */}
                   {showBudgetAuthority && (
                     <div>
@@ -543,7 +754,8 @@ export default function PPSContact() {
                     <>
                       <div>
                         <label className="block text-sm font-medium text-navy mb-2">
-                          Give us the details <span className="text-destructive">*</span>
+                          {showSessionIntake || showAppraisalIntake ? "Anything else you'd like us to know?" : "Give us the details"}{" "}
+                          {!(showSessionIntake || showAppraisalIntake) && <span className="text-destructive">*</span>}
                         </label>
                         <textarea
                           rows={5}

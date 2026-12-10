@@ -16,6 +16,19 @@ interface EmailClient {
   functions: { invoke: (name: string, options: { body: Record<string, unknown>; headers: Record<string, string> }) => Promise<{ data: any; error: any }> };
 }
 
+// The next step a visitor is told, by what they chose (interim: PPS-DEC-0071 and -0078 interim
+// amendments, 2026-12-10). Raw interest values from the contact form.
+export const NEXT_STEP = {
+  appraisal: "We'll review your inquiry and email you within 24–48 business hours to set a 15-minute call to confirm scope and next steps.",
+  session: "We'll email you within 24–48 business hours with next steps for your Decision Clarity Session.",
+} as const;
+export function nextStepFor(interests: readonly string[] | undefined): string | undefined {
+  const chosen = interests ?? [];
+  if (chosen.includes('blue-door')) return NEXT_STEP.appraisal;
+  if (chosen.includes('Clarity Call')) return NEXT_STEP.session;
+  return undefined;
+}
+
 export function inquiryReceiptData(input: Record<string, any>) {
   return {
     firstName: input.firstName, lastName: input.lastName, email: input.email,
@@ -24,6 +37,7 @@ export function inquiryReceiptData(input: Record<string, any>) {
     message: input.message, budgetAuthority: input.budgetAuthority, budgetRange: input.budgetRange,
     timeline: input.timeline, specificDate: input.specificDate, newsletter: input.newsletter,
     consent: input.consent === true ? 'I agree to be contacted about this inquiry.' : undefined,
+    nextStep: input.nextStep,
   };
 }
 
