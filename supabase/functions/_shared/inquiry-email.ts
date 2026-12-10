@@ -1,5 +1,17 @@
 export const INQUIRY_RESPONSE_HOURS = { min: 24, max: 48 };
 
+// PPS-DEC-0006 (amended 2026-12-09): inquiries go to the matching sales address, never team@
+// (team@ is for active clients). speaking@ takes speaking inquiries (the contact form's speaking
+// choice covers events, keynotes and podcasts) and press; shift@ is the first touch for everything
+// else. A submission that ticks speaking and anything else goes to shift@, which can forward it
+// (PPS Admin, 2026-12-10).
+export const SALES_INBOX = { shift: 'shift@onthepaintedporch.com', speaking: 'speaking@onthepaintedporch.com' } as const;
+export const SALES_REPLY_TO = new Set<string>(Object.values(SALES_INBOX));
+export function salesInboxFor(interests: readonly string[] | undefined): string {
+  const chosen = (interests ?? []).filter(Boolean);
+  return chosen.length > 0 && chosen.every((i) => i === 'speaking') ? SALES_INBOX.speaking : SALES_INBOX.shift;
+}
+
 interface EmailClient {
   functions: { invoke: (name: string, options: { body: Record<string, unknown>; headers: Record<string, string> }) => Promise<{ data: any; error: any }> };
 }
@@ -16,12 +28,13 @@ export function inquiryReceiptData(input: Record<string, any>) {
 }
 
 // A saved inquiry stays saved even when delivery is suppressed or unavailable.
-export async function queueInquiryReceipt(client: EmailClient, serviceKey: string, input: Record<string, any>, eventId: string) {
+// replyTo: the sales address a reply to the receipt should reach (PPS-DEC-0006), not support@.
+export async function queueInquiryReceipt(client: EmailClient, serviceKey: string, input: Record<string, any>, eventId: string, replyTo: string = SALES_INBOX.shift) {
   try {
     const { data, error } = await client.functions.invoke('send-transactional-email', {
       headers: { Authorization: `Bearer ${serviceKey}` },
       body: { templateName: 'contact-confirmation', recipientEmail: input.email,
-        idempotencyKey: `inquiry-receipt-${eventId}`, templateData: inquiryReceiptData(input) },
+        idempotencyKey: `inquiry-receipt-${eventId}`, templateData: inquiryReceiptData(input), replyTo },
     });
     if (data?.reason === 'email_suppressed') return 'suppressed';
     if (!error && data?.success === true && data?.queued === true) return 'queued';

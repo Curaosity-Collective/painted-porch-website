@@ -3,7 +3,7 @@ import { NEWSLETTER_TAG } from "../_shared/newsletter.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
-import { queueInquiryReceipt, inquiryReceiptData } from '../_shared/inquiry-email.ts';
+import { queueInquiryReceipt, inquiryReceiptData, salesInboxFor } from '../_shared/inquiry-email.ts';
 import {
   NEWSLETTER_NEW_CONTACT_DND,
   existingContactAdditions,
@@ -666,10 +666,11 @@ Deno.serve(async (req) => {
           budgetRange: budgetRange ? mapValue(budgetRange, BUDGET_MAP) : undefined,
           budgetAuthority: budgetAuthority ? mapValue(budgetAuthority, BUDGET_AUTH_MAP) : undefined,
           timeline: timeline ? mapValue(timeline, TIMELINE_MAP) : undefined };
-        confirmationStatus = await queueInquiryReceipt(client, serviceKey, receiptInput, eventId);
+        const salesInbox = salesInboxFor(interests);
+        confirmationStatus = await queueInquiryReceipt(client, serviceKey, receiptInput, eventId, salesInbox);
         const { data, error } = await client.functions.invoke('send-transactional-email', {
           headers: { Authorization: `Bearer ${serviceKey}` }, body: { templateName: 'contact-notification',
-            recipientEmail: 'team@onthepaintedporch.com', idempotencyKey: `contact-notify-${eventId}`, templateData: inquiryReceiptData(receiptInput) },
+            recipientEmail: salesInbox, idempotencyKey: `contact-notify-${eventId}`, templateData: inquiryReceiptData(receiptInput) },
         });
         if (error || data?.queued !== true) console.error('Contact notification not queued');
       } else { confirmationStatus = 'failed'; console.error('Inquiry email configuration unavailable'); }

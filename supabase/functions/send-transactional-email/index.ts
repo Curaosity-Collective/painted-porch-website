@@ -2,6 +2,7 @@ import * as React from 'npm:react@18.3.1'
 import { renderAsync } from 'npm:@react-email/components@0.0.22'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { TEMPLATES } from '../_shared/transactional-email-templates/registry.ts'
+import { SALES_REPLY_TO as ALLOWED_REPLY_TO } from '../_shared/inquiry-email.ts'
 
 // Configuration baked in at scaffold time — do NOT change these manually.
 // To update, re-run the email domain setup flow.
@@ -133,6 +134,7 @@ Deno.serve(async (req) => {
   let idempotencyKey: string
   let messageId: string
   let templateData: Record<string, any> = {}
+  let requestedReplyTo: string | undefined
   try {
     const body = await req.json()
     templateName = body.templateName || body.template_name
@@ -142,6 +144,7 @@ Deno.serve(async (req) => {
     if (body.templateData && typeof body.templateData === 'object') {
       templateData = body.templateData
     }
+    if (typeof body.replyTo === 'string') requestedReplyTo = body.replyTo.trim().toLowerCase()
   } catch {
     return new Response(
       JSON.stringify({ error: 'Invalid JSON in request body' }),
@@ -189,6 +192,9 @@ Deno.serve(async (req) => {
     supabaseServiceKey,
     anonKey
   )
+  // A per-send reply address is honoured only for privileged (server-side) callers and only for
+  // the PPS sales inboxes (PPS-DEC-0006), so a browser caller can't point replies elsewhere.
+  const replyTo = privileged && requestedReplyTo && ALLOWED_REPLY_TO.has(requestedReplyTo) ? requestedReplyTo : undefined
   if (!privileged) {
     if (!PUBLIC_TEMPLATES.has(templateName)) {
       return new Response(
@@ -221,7 +227,12 @@ Deno.serve(async (req) => {
   // Resolve effective recipient: template-level `to` takes precedence over
   // the caller-provided recipientEmail. This allows notification templates
   // to always send to a fixed address (e.g., site owner from env var).
-  const effectiveRecipient = template.to || recipientEmail
+  // A server caller may route a fixed-recipient template to another PPS sales inbox (shift@ or
+  // speaking@, PPS-DEC-0006); browser callers always get the template's fixed address.
+  const requestedSalesInbox = typeof recipientEmail === 'string' ? recipientEmail.trim().toLowerCase() : ''
+  const effectiveRecipient = template.to && privileged && ALLOWED_REPLY_TO.has(requestedSalesInbox)
+    ? requestedSalesInbox
+    : template.to || recipientEmail
 
   if (!effectiveRecipient) {
     return new Response(
@@ -427,7 +438,7 @@ Deno.serve(async (req) => {
       message_id: messageId,
       to: effectiveRecipient,
       from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
-      reply_to: template.replyTo ?? 'support@onthepaintedporch.com',
+      reply_to: replyTo ?? template.replyTo ?? 'support@onthepaintedporch.com',
       sender_domain: SENDER_DOMAIN,
       subject: resolvedSubject,
       html,

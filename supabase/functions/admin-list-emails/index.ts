@@ -84,7 +84,7 @@ const AUTH_TEMPLATES: Record<
 
 const TX_TRIGGERS: Record<string, string> = {
   'contact-confirmation': 'Sent to the visitor after they submit the /contact form',
-  'contact-notification': 'Sent to the PPS team when a new /contact form is submitted',
+  'contact-notification': 'Sent to shift@ (speaking@ for speaking-only inquiries) when a new /contact form is submitted',
   'easter-egg-notification': 'Sent to the team when someone finds and submits the Terms easter egg',
   'easter-egg-confirmation': 'Sent to the visitor who completed the Terms easter egg',
   'burnout-access': 'Sent when a visitor requests access to the burnout resources',
