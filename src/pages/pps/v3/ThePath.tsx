@@ -49,7 +49,7 @@ const STAGES = [
     body: "Before a single initiative is announced, get an honest read of the organization's current architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them. Preparation is where momentum is either created or mortgaged.",
     example: (
       <>
-        A healthcare staffing firm about to double its headcount begins with the Epic <ShIFt /> Organizational
+        A healthcare staffing firm about to double its headcount begins with the Envision <ShIFt /> Organizational
         Appraisal. The appraisal shows that the onboarding system, not the recruiting pipeline, is the real constraint.
         The growth plan is re-sequenced before a single hire is made.
       </>
@@ -170,7 +170,7 @@ const JOURNEY = [
     outcome: "Clarity on which change and direction your organization is realistically able to pursue, and what makes sense next.",
     deliverable: (
       <>
-        Organizational appraisal findings and your P.A.T.H. Roadmap, informing your best next step toward Epic{" "}
+        Organizational Appraisal findings (via Envision <ShIFt onDark />) and your P.A.T.H. Roadmap, informing your best next step toward Epic{" "}
         <ShIFt onDark />.
       </>
     ),
@@ -453,7 +453,7 @@ export default function ThePath() {
               Your P.A.T.H., in One Page
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground">
-              The Organizational Appraisal produces it: which stage your organization's actually
+              The Envision <ShIFt /> Organizational Appraisal produces it: which stage your organization's actually
               on, what's blocking the next one, and the sequence that makes each hold. It's the map the
               rest of the journey is drawn from.
             </p>

@@ -74,8 +74,8 @@ const sitewideFaqCategories: FAQCategory[] = [
           <>
             It's 60 minutes with Amy Yackowski. Bring the vision you haven't had the words for, or the roadblock everyone
             else has accepted as normal. Together you'll read whether your current architecture can carry the shIFt, where
-            misalignment would tax your momentum, and the first decisive move to make. Every engagement, including the Epic
-            ShIFt Organizational Appraisal, begins here. <FaqLink to="/#clarity-call">Book a Decision Clarity Session</FaqLink>.
+            misalignment would tax your momentum, and the first decisive move to make.
+            <FaqLink to="/#clarity-call">Book a Decision Clarity Session</FaqLink>.
           </>
         ),
       },
@@ -107,7 +107,7 @@ const sitewideFaqCategories: FAQCategory[] = [
         answer: (
           <>
             They partner with you across the P.A.T.H. <FaqLink to="/envision-shift">Envision ShIFt</FaqLink> (Prepare) is
-            the Organizational Appraisal: an honest read of what your organization can carry.{" "}
+            the Organizational Appraisal (via Envision ShIFt): an honest read of what your organization can carry.{" "}
             <FaqLink to="/architect-shift">Architect ShIFt</FaqLink> (Align) authors the direction with your leaders and
             fortifies the pillars that need to hold first. <FaqLink to="/embody-shift">Embody ShIFt</FaqLink> (Take Off and
             Create Habits) is ongoing advisory while your organization designs and leads the change.
@@ -115,7 +115,7 @@ const sitewideFaqCategories: FAQCategory[] = [
         ),
       },
       {
-        question: "What's the Organizational Appraisal, and what's the P.A.T.H. Roadmap?",
+        question: "What's the Envision ShIFt Organizational Appraisal, and what's the P.A.T.H. Roadmap?",
         answer: (
           <>
             The appraisal is an interview-led organizational 360, with interviews from executives to the frontline (six
@@ -126,7 +126,7 @@ const sitewideFaqCategories: FAQCategory[] = [
         ),
       },
       {
-        question: "Why does Architect ShIFt start with the appraisal?",
+        question: "Why does Architect ShIFt start with the Envision ShIFt Organizational Appraisal?",
         answer: "The appraisal is how we see your three Painted Porch Pillars™ clearly: Cultural Cornerstone, Operational Frame and Living Ecosystem. It shows what your organization is built to carry right now and what needs reinforcing. Without that reading, any engagement is a guess. With it, Architect ShIFt's executive intensive starts from shared evidence about your actual architecture, not a template.",
       },
       {
@@ -159,7 +159,7 @@ const sitewideFaqCategories: FAQCategory[] = [
     name: "Team Workshops & Leadership Labs",
     faqs: [
       {
-        question: "Do we need the Organizational Appraisal before a workshop?",
+        question: "Do we need the Envision ShIFt Organizational Appraisal before a workshop?",
         answer: (
           <>
             Not for most. <FaqLink to="/workshops">Leadership and team development workshops</FaqLink> stand on their own, though some teams find
@@ -169,7 +169,7 @@ const sitewideFaqCategories: FAQCategory[] = [
       },
       {
         question: "Can we start with a workshop and go deeper later?",
-        answer: "Absolutely. Many teams start with a workshop to see how we work together, then go deeper with the Organizational Appraisal and Architect ShIFt when the work surfaces something more structural.",
+        answer: "Absolutely. Many teams start with a workshop to see how we work together, then go deeper with the Envision ShIFt Organizational Appraisal and Architect ShIFt when the work surfaces something more structural.",
       },
       {
         question: "What if our team is spread out geographically?",

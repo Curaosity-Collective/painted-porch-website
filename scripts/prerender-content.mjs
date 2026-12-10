@@ -160,7 +160,7 @@ export const routes = [
     links: [
       { href: "/about", label: "About Painted Porch Strategies" },
       { href: "/rob", label: "Meet Rob Hunter" },
-      { href: "/envision-shift", label: "The Organizational Appraisal" },
+      { href: "/envision-shift", label: "The Envision ShIFt Organizational Appraisal" },
       { href: "/contact", label: "Contact Amy" },
     ],
   },
@@ -187,7 +187,7 @@ export const routes = [
   {
     // Organizational Appraisal (PPS-DEC-0018). Retired /blue-door redirects here (PPS-DEC-0017).
     path: "/envision-shift",
-    title: "The Organizational Appraisal | Painted Porch Strategies",
+    title: "Envision ShIFt Organizational Appraisal | Painted Porch Strategies",
     description:
       "An interview-led organizational 360 built on six to twelve interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Introductory $11,000; Full $29,000.",
     h1: "Envision ShIFt — The Organizational Appraisal",
@@ -196,7 +196,7 @@ export const routes = [
     sections: [
       {
         h2: "What it is",
-        body: "The Organizational Appraisal is an interview-led organizational 360 that draws on interviews with people from executive level through the frontline (Introductory: six interviews on a defined question, three with executives and three with people from mid-level through the frontline; Full: 8–12 cross-functional interviews). Together they pressure-test your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.",
+        body: "The Envision ShIFt Organizational Appraisal is an interview-led organizational 360 that draws on interviews with people from executive level through the frontline (Introductory: six interviews on a defined question, three with executives and three with people from mid-level through the frontline; Full: 8–12 cross-functional interviews). Together they pressure-test your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.",
       },
       {
         h2: "What it produces",
@@ -235,7 +235,7 @@ export const routes = [
       },
       {
         h2: "Your P.A.T.H., in one page",
-        body: "The Organizational Appraisal produces your P.A.T.H. Roadmap: which stage your organization is actually on, what's blocking the next one, and the sequence that makes each hold. Every stage reads your organization through the three Painted Porch Pillars™: Cultural Cornerstone, Operational Frame, and Living Ecosystem.",
+        body: "The Envision ShIFt Organizational Appraisal produces your P.A.T.H. Roadmap: which stage your organization is actually on, what's blocking the next one, and the sequence that makes each hold. Every stage reads your organization through the three Painted Porch Pillars™: Cultural Cornerstone, Operational Frame, and Living Ecosystem.",
       },
     ],
     links: [
@@ -266,7 +266,7 @@ export const routes = [
       },
       {
         h2: "From Spark to Momentum",
-        body: "When you're ready, bring it to your team through Team Workshops, or lead change across your organization starting with the Organizational Appraisal.",
+        body: "When you're ready, bring it to your team through Team Workshops, or lead change across your organization starting with the Envision ShIFt Organizational Appraisal.",
       },
     ],
     links: [
@@ -289,11 +289,11 @@ export const routes = [
     sections: [
       {
         h2: "Author. Fortify. Decide.",
-        body: "Starting from your Organizational Appraisal, your senior team spends three days authoring a shared direction and choosing which pillar or pillars to reinforce first. A focused 90-day sprint with your leadership team then strengthens the priority pillars and capabilities before your organization designs and leads its change. A retrospective decides the next step.",
+        body: "Starting from your Organizational Appraisal (via Envision ShIFt), your senior team spends three days authoring a shared direction and choosing which pillar or pillars to reinforce first. A focused 90-day sprint with your leadership team then strengthens the priority pillars and capabilities before your organization designs and leads its change. A retrospective decides the next step.",
       },
       {
         h2: "One integrated engagement",
-        body: "Starting at $29,000/mo, offered in a weekly and a biweekly version. Architect ShIFt follows the Organizational Appraisal.",
+        body: "Starting at $29,000/mo, offered in a weekly and a biweekly version. Architect ShIFt follows the Envision ShIFt Organizational Appraisal.",
       },
     ],
     links: [
@@ -343,7 +343,7 @@ export const routes = [
       { href: "/resources/faq", label: "Frequently asked questions" },
       { href: "/resources/youtube", label: "YouTube channel" },
       { href: "/resources/stractical-mini", label: "Stractical Leader mini guide" },
-      { href: "/envision-shift", label: "The Organizational Appraisal" },
+      { href: "/envision-shift", label: "The Envision ShIFt Organizational Appraisal" },
       { href: "/contact", label: "Contact us" },
     ],
   },
@@ -358,7 +358,7 @@ export const routes = [
     links: [
       { href: "/resources/stractical-mini", label: "Stractical Leader mini guide" },
       { href: "/resources/insights", label: "Insights and thought leadership" },
-      { href: "/envision-shift", label: "The Organizational Appraisal" },
+      { href: "/envision-shift", label: "The Envision ShIFt Organizational Appraisal" },
       { href: "/contact", label: "Contact us" },
     ],
   },
@@ -366,10 +366,10 @@ export const routes = [
     path: "/resources/faq",
     title: "FAQ | Painted Porch Strategies",
     description:
-      "Frequently asked questions about Painted Porch Strategies: the Decision Clarity Session, the three ShIFts, the Organizational Appraisal, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
+      "Frequently asked questions about Painted Porch Strategies: the Decision Clarity Session, the three ShIFts, the Envision ShIFt Organizational Appraisal, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
     h1: "Frequently Asked Questions",
     intro:
-      "Answers to the questions we hear most often: where to start, what happens in a Decision Clarity Session, how Envision, Architect and Embody ShIFt work, the Organizational Appraisal and P.A.T.H. Roadmap, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
+      "Answers to the questions we hear most often: where to start, what happens in a Decision Clarity Session, how Envision, Architect and Embody ShIFt work, the Envision ShIFt Organizational Appraisal and P.A.T.H. Roadmap, team workshops and Leadership Labs, and self-led assessments and masterclasses.",
     links: commonLinks,
   },
   {
@@ -395,7 +395,7 @@ export const routes = [
       { href: "/architect-shift", label: "Architect ShIFt" },
       { href: "/leadership-labs", label: "Leadership Labs" },
       { href: "/leadership-labs/stractical-leader", label: "Stractical Leader Intensive" },
-      { href: "/envision-shift", label: "The Organizational Appraisal" },
+      { href: "/envision-shift", label: "The Envision ShIFt Organizational Appraisal" },
       { href: "/contact", label: "Contact us" },
     ],
   },
@@ -425,7 +425,7 @@ export const routes = [
     links: [
       { href: "/resources/stractical-mini", label: "Stractical mini guide (free)" },
       { href: "/the-path", label: "The P.A.T.H." },
-      { href: "/envision-shift", label: "The Organizational Appraisal" },
+      { href: "/envision-shift", label: "The Envision ShIFt Organizational Appraisal" },
       { href: "/contact", label: "Contact us" },
     ],
   },
@@ -528,10 +528,10 @@ export const routes = [
     path: "/contact",
     title: "Contact Painted Porch Strategies",
     description:
-      "Get in touch with Painted Porch Strategies to discuss partnership, the Organizational Appraisal, speaking, or workshops.",
+      "Get in touch with Painted Porch Strategies to discuss partnership, the Envision ShIFt Organizational Appraisal, speaking, or workshops.",
     h1: "Contact Painted Porch Strategies",
     intro:
-      "Ready to talk? Send us a message and we will respond within one business day. Choose a Decision Clarity Session, an Organizational Appraisal, or another interest on the form.",
+      "Ready to talk? Send us a message and we will respond within one business day. Choose a Decision Clarity Session, an Envision ShIFt Organizational Appraisal, or another interest on the form.",
     links: [
       { href: "/envision-shift", label: "Envision ShIFt" },
       { href: "/the-path", label: "The P.A.T.H." },

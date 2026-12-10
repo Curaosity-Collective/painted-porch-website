@@ -30,7 +30,7 @@ import { getSiteUrl } from "@/lib/site-url";
  *   page is brought over (plan Phase 2).
  */
 
-const TITLE = "The Organizational Appraisal";
+const TITLE = "Envision ShIFt Organizational Appraisal";
 const DESCRIPTION =
   "Six to twelve interviews, from executives to the frontline, inform your P.A.T.H. Roadmap and recommended next step. Introductory $11,000; Full $29,000.";
 
@@ -161,7 +161,7 @@ export default function EnvisionShift() {
             </h2>
             <Prose>
               <p>
-                The Organizational Appraisal is an interview-led organizational 360 that draws on interviews with people from executive level through the frontline. Together they pressure-test your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.
+                The Envision <ShIFt /> Organizational Appraisal is an interview-led organizational 360 that draws on interviews with people from executive level through the frontline. Together they pressure-test your current organizational architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.
               </p>
               <EvidenceNote
                 emphasis="88%"

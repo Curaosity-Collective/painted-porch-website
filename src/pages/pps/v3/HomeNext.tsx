@@ -114,7 +114,7 @@ const OFFERS = [
     to: "/envision-shift",
     body: (
       <>
-        A 360-degree read of what your organization can carry before you commit. Our&nbsp;Organizational Appraisal:
+        A 360-degree read of what your organization can carry before you commit. Our&nbsp;Organizational Appraisal (via Envision <ShIFt />):
         interviews from executives to the frontline.
       </>
     ),
