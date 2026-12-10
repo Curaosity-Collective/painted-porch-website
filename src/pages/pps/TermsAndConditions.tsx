@@ -105,10 +105,10 @@ function TermsTabBody() {
           <div className="bg-muted/30 rounded p-8 border-l-4 border-gold space-y-4">
             <h2 className="text-3xl md:text-4xl font-poppins font-bold text-navy">A Note on Communications</h2>
             <p className="text-body text-foreground leading-relaxed">
-              When you purchase any product from us, free or paid, we'll add you to our communications database as part of the relationship we're forming. That means you'll hear from us when there's information directly related to your purchase, and when we have a company-wide note we think you'd want to know about (including updates to this very document, see <Link to="/terms?tab=privacy" className="text-primary font-semibold underline">Privacy</Link>).
+              When you engage in any offer or partnership with us, free or paid, we'll add you to our communications database as part of the relationship we're forming. That means you'll hear from us when there's information directly related to your purchase, and when we have a company-wide note we think you'd want to know about (including updates to this very document, see <Link to="/terms?tab=privacy" className="text-primary font-semibold underline">Privacy</Link>).
             </p>
             <p className="text-body text-foreground leading-relaxed">
-              We keep our emails worth opening: insights from our newsletter, the email series you sign up for, and news about what you've purchased, never a flood of sales pitches. You can unsubscribe at any time, though please know that unsubscribing means you'll also stop receiving updates directly related to products you've purchased.
+              We aim to keep our emails worth opening: insights from our newsletter, the email series you sign up for, and news about what you've intentionally chosen to engage with on the porch, never a flood of sales pitches. You can unsubscribe at any time, though please know that unsubscribing means you'll also stop receiving updates directly related to products you've purchased.
             </p>
           </div>
         </div>
