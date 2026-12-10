@@ -7,6 +7,8 @@ import { useDocumentSeo } from "@/hooks/useDocumentSeo";
 
 const VALID_TABS = new Set(["terms", "privacy", "cookies"]);
 const POLICY_EMAIL = "policies@onthepaintedporch.com";
+// Refunds go to support@ (PPS Admin, 2026-12-10: "Agree refunds are support@"; PPS-DEC-0006).
+const REFUND_EMAIL = "support@onthepaintedporch.com";
 
 const TermsAndConditions = () => {
   const [params, setParams] = useSearchParams();
@@ -220,7 +222,7 @@ function TermsTabBody() {
               <li className="text-body"><strong>Leadership Labs:</strong> refund requests within 7 days of the first live session</li>
               <li className="text-body"><strong>Bundled programs:</strong> refund requests within 21 days of purchase</li>
             </ul>
-            <p className="text-body">Refund requests may be submitted to <PolicyLink />.</p>
+            <p className="text-body">Refund requests may be submitted to <PolicyLink email={REFUND_EMAIL} />.</p>
             <p className="text-body">Refunds for One-on-One Coaching programs will only be issued if CLIENT has completed one session or fewer.</p>
           </Block>
 
@@ -517,13 +519,13 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-function PolicyLink() {
+function PolicyLink({ email = POLICY_EMAIL }: { email?: string } = {}) {
   return (
     <a
-      href={`mailto:${POLICY_EMAIL}`}
+      href={`mailto:${email}`}
       className="text-primary font-semibold underline underline-offset-2 hover:text-primary/80 transition-colors"
     >
-      {POLICY_EMAIL}
+      {email}
     </a>
   );
 }

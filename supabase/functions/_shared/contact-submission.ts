@@ -125,3 +125,19 @@ export function optinExistingContactUpdate(
   }
   return { body, newsletterHeld: a.newsletterHeld };
 }
+
+/**
+ * GHL refuses a contact create or update whose phone already belongs to another contact
+ * ("This location does not allow duplicated contacts", matchingField "phone"). The form drops
+ * the phone and keeps the inquiry instead (PPS Admin, 2026-12-10: "It should never wholly
+ * reject a submittal"). The phone still reaches the team in the opportunity details.
+ */
+export function isDuplicatePhoneError(status: number, body: string): boolean {
+  if (status !== 400) return false;
+  return /duplicated contacts/i.test(body) && /"matchingField"\s*:\s*"phone"/.test(body);
+}
+
+/** The line added to the opportunity details when GHL would not take the phone. */
+export function phoneHeldNote(phone: string): string {
+  return `Phone given: ${phone} (GHL already has this number on another contact, so it was not saved to this contact).`;
+}

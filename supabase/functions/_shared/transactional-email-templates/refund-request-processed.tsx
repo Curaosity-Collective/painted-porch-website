@@ -89,6 +89,7 @@ const RefundRequestProcessedEmail = ({ firstName, program, status, adminNotes, r
 }
 
 export const template = {
+  replyTo: 'support@onthepaintedporch.com',
   component: RefundRequestProcessedEmail,
   subject: (data: Record<string, any>) =>
     data?.status === 'rejected'

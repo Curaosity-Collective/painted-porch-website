@@ -55,7 +55,8 @@ describe('inquiry routing to the sales inboxes', () => {
   it('honours a per-send reply address only for server callers and only for the sales inboxes', () => {
     const src = readFileSync('supabase/functions/send-transactional-email/index.ts', 'utf8');
     expect(src).toContain('privileged && requestedReplyTo && ALLOWED_REPLY_TO.has(requestedReplyTo)');
-    expect(src).toContain("reply_to: replyTo ?? template.replyTo ?? 'support@onthepaintedporch.com'");
+    // Default reply-to became shift@ (PPS Admin, 2026-12-10: "switch the others to shift@").
+    expect(src).toContain("reply_to: replyTo ?? template.replyTo ?? 'shift@onthepaintedporch.com'");
   });
 });
 

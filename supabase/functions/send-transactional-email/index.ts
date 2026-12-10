@@ -438,7 +438,9 @@ Deno.serve(async (req) => {
       message_id: messageId,
       to: effectiveRecipient,
       from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
-      reply_to: replyTo ?? template.replyTo ?? 'support@onthepaintedporch.com',
+      // Default reply-to is shift@, the first touch for B2B and B2C (PPS-DEC-0006); refund and policy emails
+      // set support@ themselves (PPS Admin, 2026-12-10: "Agree refunds are support@" / "switch the others to shift@").
+      reply_to: replyTo ?? template.replyTo ?? 'shift@onthepaintedporch.com',
       sender_domain: SENDER_DOMAIN,
       subject: resolvedSubject,
       html,

@@ -69,6 +69,7 @@ const RefundRequestConfirmationEmail = ({ firstName, program, purchaseDate, requ
 }
 
 export const template = {
+  replyTo: 'support@onthepaintedporch.com',
   component: RefundRequestConfirmationEmail,
   subject: "We received your refund request",
   displayName: 'Refund request confirmation (to customer)',
