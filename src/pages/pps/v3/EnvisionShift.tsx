@@ -138,7 +138,7 @@ export default function EnvisionShift() {
         }
         intro={
           <>
-            Every epic <ShIFt lowercase onDark /> begins at a threshold: an honest appraisal of what your organization can realistically carry. An interview-led organizational 360 determines which change and direction make sense to pursue next.
+            Every epic <ShIFt lowercase onDark /> begins at a threshold: an earnest appraisal of what your organization can realistically carry. and which change and direction make sense to pursue next.
           </>
         }
         video={{ slotKey: "envision-hero", poster: envisionPoster, alt: "A brass spyglass lying on painted porch boards beside a compass and a colorful topographic map" }}
