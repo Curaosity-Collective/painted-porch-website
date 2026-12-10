@@ -93,7 +93,7 @@ function TermsTabBody() {
               Most of us open Terms &amp; Conditions, see how long they are, and back away from the rabbit hole. We get it. We've made this one worth the trip down.
             </p>
             <p className="text-body text-foreground leading-relaxed">
-              The name "Painted Porch" didn't come from marketing. It came from a place, a colonnade in ancient Athens where serious thinkers gathered to reason carefully about how to live and work. That discipline applies here too. This document is the actual agreement between us: what we owe each other, stated plainly.
+              The name "Painted Porch" didn't come from marketing. It came from a place, a colonnade in ancient Athens where serious thinkers gathered to reason carefully about how to live and work. That discipline applies here, too. This document is the actual agreement between us: what we owe each other, stated plainly.
             </p>
             <p className="text-body text-foreground font-semibold">Read it like you mean it.</p>
           </div>
