@@ -42,7 +42,7 @@ const BurnoutAccessEmail = ({ firstName, accessUrl }: BurnoutAccessProps) => {
 
           <Hr style={hr} />
           <Text style={text}>
-            Bookmark this email so you can return to your resources anytime. If you have questions or need technical support, reach out to us at{' '}<a href="mailto:support@onthepaintedporch.com" style={link}>support@onthepaintedporch.com</a>.
+            Bookmark this email so you can return to your resources anytime. If you have questions, reply to this email or reach out to us at{' '}<a href="mailto:shift@onthepaintedporch.com" style={link}>shift@onthepaintedporch.com</a>.
           </Text>
 
           <Text style={footer}>

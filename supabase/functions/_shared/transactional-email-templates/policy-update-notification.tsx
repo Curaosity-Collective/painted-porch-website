@@ -88,6 +88,7 @@ const PolicyUpdateEmail = ({ sections = [], summary = '', updatedAt = '' }: Poli
 }
 
 export const template = {
+  replyTo: 'support@onthepaintedporch.com',
   component: PolicyUpdateEmail,
   subject: (data: Record<string, any>) => {
     const sections = Array.isArray(data?.sections) && data.sections.length

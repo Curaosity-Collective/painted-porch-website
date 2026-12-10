@@ -11,6 +11,8 @@ import {
   findSubmittedOpportunity,
   isCalendarDate,
   submissionMarker,
+  isDuplicatePhoneError,
+  phoneHeldNote,
 } from '../_shared/contact-submission.ts';
 
 const submissionSchema = z.object({
@@ -259,11 +261,27 @@ async function upsertContact(
       updateBody.source = "Website Contact";
     }
 
-    const updateRes = await fetch(`${GHL_BASE}/contacts/${contactId}`, {
+    let updateRes = await fetch(`${GHL_BASE}/contacts/${contactId}`, {
       method: "PUT",
       headers: ghlHeaders(apiKey),
       body: JSON.stringify(updateBody),
     });
+    let phoneHeld: string | undefined;
+    if (!updateRes.ok && updateBody.phone) {
+      const firstErr = await updateRes.text();
+      if (isDuplicatePhoneError(updateRes.status, firstErr)) {
+        phoneHeld = updateBody.phone as string;
+        delete updateBody.phone;
+        console.log("Phone already on another GHL contact; updating without it");
+        updateRes = await fetch(`${GHL_BASE}/contacts/${contactId}`, {
+          method: "PUT",
+          headers: ghlHeaders(apiKey),
+          body: JSON.stringify(updateBody),
+        });
+      } else {
+        updateRes = new Response(firstErr, { status: updateRes.status });
+      }
+    }
 
     if (!updateRes.ok) {
       const errText = await updateRes.text();
@@ -271,7 +289,7 @@ async function upsertContact(
       throw new Error(`Failed to update contact: ${updateRes.status} ${errText}`);
     }
 
-    return { contactId, isNew: false };
+    return { contactId, isNew: false, phoneHeld };
   } else {
     // Contact does NOT exist — create new
     const createBody: Record<string, unknown> = {
@@ -299,11 +317,27 @@ async function upsertContact(
       createBody.dndSettings = NEWSLETTER_NEW_CONTACT_DND;
     }
 
-    const createRes = await fetch(`${GHL_BASE}/contacts/`, {
+    let createRes = await fetch(`${GHL_BASE}/contacts/`, {
       method: "POST",
       headers: ghlHeaders(apiKey),
       body: JSON.stringify(createBody),
     });
+    let phoneHeld: string | undefined;
+    if (!createRes.ok && createBody.phone) {
+      const firstErr = await createRes.text();
+      if (isDuplicatePhoneError(createRes.status, firstErr)) {
+        phoneHeld = createBody.phone as string;
+        delete createBody.phone;
+        console.log("Phone already on another GHL contact; creating without it");
+        createRes = await fetch(`${GHL_BASE}/contacts/`, {
+          method: "POST",
+          headers: ghlHeaders(apiKey),
+          body: JSON.stringify(createBody),
+        });
+      } else {
+        createRes = new Response(firstErr, { status: createRes.status });
+      }
+    }
 
     if (!createRes.ok) {
       const errText = await createRes.text();
@@ -317,7 +351,7 @@ async function upsertContact(
       throw new Error("No contact ID returned from GHL create");
     }
 
-    return { contactId, isNew: true };
+    return { contactId, isNew: true, phoneHeld };
   }
 }
 
@@ -399,6 +433,7 @@ async function createOpportunity(
     specificDate?: string;
     company?: string;
     submissionId?: string;
+    phoneHeld?: string;
   }
 ) {
   const namePart = payload.company
@@ -413,7 +448,7 @@ async function createOpportunity(
 
   // The submission ID rides at the end of the details, as on the Press Kit form, so a retried
   // submission finds the opportunity it already made instead of opening a second one.
-  const details = [payload.message, payload.submissionId ? submissionMarker(payload.submissionId) : undefined]
+  const details = [payload.message, payload.phoneHeld ? phoneHeldNote(payload.phoneHeld) : undefined, payload.submissionId ? submissionMarker(payload.submissionId) : undefined]
     .filter(Boolean)
     .join("\n\n");
   if (details) {
@@ -564,82 +599,96 @@ Deno.serve(async (req) => {
       });
     }
 
-    const apiKey = Deno.env.get("GHL_API_KEY");
-    if (!apiKey) {
-      throw new Error("GHL_API_KEY not configured");
-    }
-
-    const locationId = Deno.env.get("GHL_LOCATION_ID");
-    if (!locationId) {
-      throw new Error("GHL_LOCATION_ID not configured");
-    }
-
-    // ── 1. Upsert Contact ──
-    const { contactId } = await upsertContact(apiKey, locationId, {
-      firstName,
-      lastName,
-      email,
-      phone,
-      company,
-      newsletter,
-      tags: sanitizeTags(tags),
-    });
-
-    console.log("Contact upserted:", contactId);
-
-    // ── 2-4. Create Opportunity (skip if flagged, e.g. waitlist-only) ──
-    if (!skipOpportunity) {
-      const pipelineId = 'wN61Lguggu7DpJjtDXzM';
-      const stageId = '246523a0-051a-4ae5-869d-3bb6fd6ce679';
-
-      console.log("Pipeline found:", pipelineId, "Stage:", stageId);
-
-      const existingOpportunityId = submissionId
-        ? await findExistingOpportunityForSubmission(apiKey, locationId, contactId, pipelineId, submissionId)
-        : undefined;
-      if (existingOpportunityId) console.log("Retried submission; opportunity already exists:", existingOpportunityId);
-
-      const opportunity = existingOpportunityId ? { opportunity: { id: existingOpportunityId } } : await createOpportunity(
-        apiKey,
-        locationId,
-        contactId,
-        pipelineId,
-        stageId,
-        {
-          firstName,
-          lastName,
-          message,
-          interests,
-          inquiryFor,
-          budgetAuthority,
-          budgetRange,
-          timeline,
-          specificDate,
-          company,
-          submissionId,
-        }
-      );
-
-      const opportunityId = opportunity?.opportunity?.id;
-      console.log(existingOpportunityId ? "Opportunity reused:" : "Opportunity created:", opportunityId ?? "unknown");
-
-      if (company && opportunityId && !existingOpportunityId) {
-        const companyId = await findCompanyByName(apiKey, locationId, company);
-        if (companyId) {
-          const assocResult = await associateOpportunityWithCompany(
-            apiKey,
-            locationId,
-            GHL_ASSOCIATION_ID,
-            opportunityId,
-            companyId
-          );
-          console.log("Opportunity-Company association:", assocResult ? "created" : "failed");
-        } else {
-          console.log("Company not found in GHL for association:", company);
-        }
+    // The inquiry is never wholly rejected (PPS Admin, 2026-12-10: "It should never wholly reject a
+    // submittal"). If GHL fails, the sales inbox still gets the notice, marked so the team adds the
+    // lead to GHL by hand, and the visitor still gets the receipt.
+    let contactId: string | undefined;
+    let ghlFailed = false;
+    try {
+      const apiKey = Deno.env.get("GHL_API_KEY");
+      if (!apiKey) {
+        throw new Error("GHL_API_KEY not configured");
       }
-    } else {
-      console.log("Skipping opportunity creation (skipOpportunity=true)");
+
+      const locationId = Deno.env.get("GHL_LOCATION_ID");
+      if (!locationId) {
+        throw new Error("GHL_LOCATION_ID not configured");
+      }
+
+      // ── 1. Upsert Contact ──
+      const upserted = await upsertContact(apiKey, locationId, {
+        firstName,
+        lastName,
+        email,
+        phone,
+        company,
+        newsletter,
+        tags: sanitizeTags(tags),
+      });
+
+      contactId = upserted.contactId;
+      const phoneHeld = upserted.phoneHeld;
+      console.log("Contact upserted:", contactId);
+
+      // ── 2-4. Create Opportunity (skip if flagged, e.g. waitlist-only) ──
+      if (!skipOpportunity) {
+        const pipelineId = 'wN61Lguggu7DpJjtDXzM';
+        const stageId = '246523a0-051a-4ae5-869d-3bb6fd6ce679';
+
+        console.log("Pipeline found:", pipelineId, "Stage:", stageId);
+
+        const existingOpportunityId = submissionId
+          ? await findExistingOpportunityForSubmission(apiKey, locationId, contactId, pipelineId, submissionId)
+          : undefined;
+        if (existingOpportunityId) console.log("Retried submission; opportunity already exists:", existingOpportunityId);
+
+        const opportunity = existingOpportunityId ? { opportunity: { id: existingOpportunityId } } : await createOpportunity(
+          apiKey,
+          locationId,
+          contactId,
+          pipelineId,
+          stageId,
+          {
+            firstName,
+            lastName,
+            message,
+            interests,
+            inquiryFor,
+            budgetAuthority,
+            budgetRange,
+            timeline,
+            specificDate,
+            company,
+            submissionId,
+            phoneHeld,
+          }
+        );
+
+        const opportunityId = opportunity?.opportunity?.id;
+        console.log(existingOpportunityId ? "Opportunity reused:" : "Opportunity created:", opportunityId ?? "unknown");
+
+        if (company && opportunityId && !existingOpportunityId) {
+          const companyId = await findCompanyByName(apiKey, locationId, company);
+          if (companyId) {
+            const assocResult = await associateOpportunityWithCompany(
+              apiKey,
+              locationId,
+              GHL_ASSOCIATION_ID,
+              opportunityId,
+              companyId
+            );
+            console.log("Opportunity-Company association:", assocResult ? "created" : "failed");
+          } else {
+            console.log("Company not found in GHL for association:", company);
+          }
+        }
+      } else {
+        console.log("Skipping opportunity creation (skipOpportunity=true)");
+      }
+
+    } catch (ghlErr) {
+      ghlFailed = true;
+      console.error("GHL write failed; inquiry kept and sent to the sales inbox:", ghlErr);
     }
 
     let confirmationStatus: string | undefined;
@@ -658,12 +707,21 @@ Deno.serve(async (req) => {
         confirmationStatus = await queueInquiryReceipt(client, serviceKey, receiptInput, eventId, salesInbox);
         const { data, error } = await client.functions.invoke('send-transactional-email', {
           headers: { Authorization: `Bearer ${serviceKey}` }, body: { templateName: 'contact-notification',
-            recipientEmail: salesInbox, idempotencyKey: `contact-notify-${eventId}`, templateData: inquiryReceiptData(receiptInput) },
+            recipientEmail: salesInbox, idempotencyKey: `contact-notify-${eventId}`, templateData: inquiryReceiptData({ ...receiptInput, message: ghlFailed
+              ? `NOT SAVED IN GHL: add this lead to GHL by hand.\n\n${receiptInput.message ?? ''}`
+              : receiptInput.message }) },
         });
         if (error || data?.queued !== true) console.error('Contact notification not queued');
       } else { confirmationStatus = 'failed'; console.error('Inquiry email configuration unavailable'); }
     }
-    return new Response(JSON.stringify({ success: true, contactId, confirmationStatus }), {
+    // Only the contact form has the email fallback above; other callers still report a GHL failure.
+    if (ghlFailed && !(!skipOpportunity && sanitizeTags(tags).includes('contact-form'))) {
+      return new Response(JSON.stringify({ error: "Internal server error" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    return new Response(JSON.stringify({ success: true, contactId, confirmationStatus, ...(ghlFailed ? { ghlSaved: false } : {}) }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
