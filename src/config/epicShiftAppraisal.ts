@@ -16,7 +16,7 @@
 //   mid-level through the frontline.
 //
 // Internal identifiers deliberately keep their legacy names (quiz key
-// `blueDoor`, contact interest value `blue-door`, GHL "Blue Door" option):
+// `blueDoor`, contact interest value `blue-door`; GHL files it as "Organizational Appraisal"):
 // only client-facing words change.
 
 export const EPIC_SHIFT_APPRAISAL = {

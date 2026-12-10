@@ -30,7 +30,7 @@ export function nextStepFor(interests: readonly string[] | undefined): string | 
 }
 
 // What a person reads in the receipt and the sales notice: the contact form's own labels, never the GHL
-// option values (GHL still files the Appraisal as "Blue Door" and the session as "Clarity Call"; PPS Admin,
+// option values (ghl-opportunity-type.ts; before 2026-12-10 those read "Blue Door" and "Clarity Call"; PPS Admin,
 // 2026-12-10: "The email details still say Blue Door and Clarity Call"). Raw contact-form values.
 export const INTEREST_LABELS: Record<string, string> = {
   "assessments": "Assessments",
