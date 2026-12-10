@@ -464,7 +464,7 @@ export default function HomeNext() {
               will name it with them, test it honestly, and co-architect the organization capable of carrying it.
             </p>
             <p className="text-[17px] font-semibold leading-relaxed">
-              5% of every fee goes to a charity of the client's choosing, in their name.
+              Plus, 5% of every fee goes to a charity of our client's choosing, in their name.
             </p>
             <SmartLink to="/about/impact" className={`self-start text-[15px] ${LINK}`}>
               See results and impact →
