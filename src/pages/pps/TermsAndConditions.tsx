@@ -118,7 +118,7 @@ function TermsTabBody() {
         <div className="container max-w-4xl mx-auto px-0 space-y-10">
 
           <Block title="Partners to This Agreement">
-            <p className="text-body">This writing, formally called a contract, outlines the intended legal relationship between Painted Porch Strategies, LLC (the "COMPANY") and you (the "CLIENT"). Together, we're the intended parties (the "PARTIES") to this AGREEMENT, which governs your purchase of any free or paid content or product (the "PROGRAM") from the COMPANY.</p>
+            <p className="text-body">This writing, formally called a contract, outlines the intended legal relationship between Painted Porch Strategies, LLC (the "COMPANY") and you (the "CLIENT"). Together, we're the intended parties (the "PARTIES") to this AGREEMENT, which governs your purchase of any free or paid content or offer (the "PROGRAM") from the COMPANY.</p>
           </Block>
 
           <Block title="On Becoming Official">
@@ -130,7 +130,7 @@ function TermsTabBody() {
               <li className="text-body">Sign this agreement on this page or the reverse</li>
               <li className="text-body">Enroll electronically, verbally, or otherwise in the PROGRAM</li>
             </ul>
-            <p className="text-body">This acceptance binds any individual, associate, and/or assign to the terms of this AGREEMENT. A facsimile, electronic, or emailed copy is legally binding with either a written or electronic signature and carries the same effect as an original signed document.</p>
+            <p className="text-body">This acceptance binds any individual, associate, and/or other person or entity assigned to the terms of this AGREEMENT. A facsimile, electronic, or emailed copy is legally binding with either a written or electronic signature and carries the same effect as an original signed document.</p>
           </Block>
 
           <Block title="Reasonable Expectations: Our Services">
