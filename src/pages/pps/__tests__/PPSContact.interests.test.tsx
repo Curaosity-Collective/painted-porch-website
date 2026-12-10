@@ -36,6 +36,8 @@ describe("Separate Decision Clarity Session and Organizational Appraisal request
     fill("staffBand", "75–500");
     fill("appraisalDecision", "A merger of two divisions");
     fill("appraisalStage", "decided-not-started");
+    fill("appraisalDriver", "A change or transformation");
+    fill("appraisalWho", "The leadership team");
     const form = container.querySelector("form");
     if (!form) throw new Error("Contact form missing");
     fireEvent.submit(form);

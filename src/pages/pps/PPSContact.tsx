@@ -47,6 +47,19 @@ const DECISION_STAGES = [
   { value: "decided-not-started", label: "Decided, not started" },
   { value: "under-way", label: "Already under way" },
 ];
+// The Find Your Next ShIFt guide's options (ORG_PQ2, Q4_DECISION_MAKER), shortened.
+const SHIFT_DRIVERS = [
+  "Team dynamics",
+  "A change or transformation",
+  "Leadership capability",
+  "A strategic inflection point",
+];
+const SHIFT_DRIVERS_WHO = [
+  "Just me, exploring",
+  "Me and one or two others",
+  "The leadership team",
+  "An executive or board mandate",
+];
 const REVENUE_BANDS = ["Under $40M", "$40M–$150M", "Over $150M"];
 const STAFF_BANDS = ["Under 75", "75–500", "Over 500"];
 const stageLabel = (v: string) => DECISION_STAGES.find((s) => s.value === v)?.label ?? v;
@@ -110,6 +123,8 @@ export default function PPSContact() {
   const [staffBand, setStaffBand] = useState("");
   const [appraisalDecision, setAppraisalDecision] = useState("");
   const [appraisalStage, setAppraisalStage] = useState("");
+  const [appraisalDriver, setAppraisalDriver] = useState("");
+  const [appraisalWho, setAppraisalWho] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const [quizPrefill, setQuizPrefill] = useState<QuizContactPrefill | null>(null);
   const [includeQuiz, setIncludeQuiz] = useState(false);
@@ -237,6 +252,8 @@ export default function PPSContact() {
     if (showAppraisalIntake) {
       if (!appraisalDecision.trim()) errors.appraisalDecision = true;
       if (!appraisalStage) errors.appraisalStage = true;
+      if (!appraisalDriver) errors.appraisalDriver = true;
+      if (!appraisalWho) errors.appraisalWho = true;
     }
 
     // Conditionally-required fields, only validate if displayed
@@ -260,9 +277,9 @@ export default function PPSContact() {
       intakeLines.push(
         "Decision Clarity Session intake:",
         `- Your one big question: ${sessionBigQuestion.trim() || "(not answered)"}`,
-        `- What's driving it: ${sessionDriver.trim() || "(not answered)"}`,
+        `- What makes that question the biggest one: ${sessionDriver.trim() || "(not answered)"}`,
         `- The decision you're weighing or have just made: ${sessionDecision.trim()}`,
-        `- Where it stands: ${stageLabel(sessionStage)}`,
+        `- Where this decision stands: ${stageLabel(sessionStage)}`,
         `- Who should be in the conversation: ${sessionWho.trim() || "(not answered)"}`,
         `- What would make the 60 minutes worthwhile: ${sessionWorthwhile.trim() || "(not answered)"}`,
         `- Annual revenue: ${revenueBand}`,
@@ -274,7 +291,9 @@ export default function PPSContact() {
       intakeLines.push(
         "Organizational Appraisal intake:",
         `- The decision or change in front of you: ${appraisalDecision.trim()}`,
-        `- Where it stands: ${stageLabel(appraisalStage)}`,
+        `- Where this shIFt stands: ${stageLabel(appraisalStage)}`,
+        `- What's driving your current or next shIFt: ${appraisalDriver}`,
+        `- Who's driving this shIFt: ${appraisalWho}`,
       );
     }
     const parts = [intakeLines.join("\n"), message.trim(), includeQuiz && quizBlockText ? quizBlockText : ""].filter(Boolean);
@@ -521,7 +540,7 @@ export default function PPSContact() {
                       </div>
                       <div>
                         <label htmlFor="sessionDriver" className="block text-sm font-medium text-navy mb-2">
-                          What's driving it to be the biggest?
+                          What makes that question the biggest one for you?
                         </label>
                         <textarea
                           id="sessionDriver"
@@ -545,7 +564,7 @@ export default function PPSContact() {
                       </div>
                       <div>
                         <label htmlFor="sessionStage" className="block text-sm font-medium text-navy mb-2">
-                          Where does it stand? <span className="text-destructive">*</span>
+                          Where does this decision stand? <span className="text-destructive">*</span>
                         </label>
                         <select
                           id="sessionStage"
@@ -633,7 +652,7 @@ export default function PPSContact() {
                       </div>
                       <div>
                         <label htmlFor="appraisalStage" className="block text-sm font-medium text-navy mb-2">
-                          Where does it stand? <span className="text-destructive">*</span>
+                          Where does this <ShIFt lowercase /> stand? <span className="text-destructive">*</span>
                         </label>
                         <select
                           id="appraisalStage"
@@ -643,6 +662,34 @@ export default function PPSContact() {
                         >
                           <option value="" disabled>Select one</option>
                           {DECISION_STAGES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="appraisalDriver" className="block text-sm font-medium text-navy mb-2">
+                          What's driving your current or next <ShIFt lowercase />? <span className="text-destructive">*</span>
+                        </label>
+                        <select
+                          id="appraisalDriver"
+                          className={cn("w-full px-4 py-3 rounded border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.appraisalDriver ? "border-destructive" : "border-border")}
+                          value={appraisalDriver}
+                          onChange={(e) => { setAppraisalDriver(e.target.value); setFieldErrors(prev => ({ ...prev, appraisalDriver: false })); }}
+                        >
+                          <option value="" disabled>Select one</option>
+                          {SHIFT_DRIVERS.map((d) => <option key={d} value={d}>{d}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="appraisalWho" className="block text-sm font-medium text-navy mb-2">
+                          Who's driving this <ShIFt lowercase />? <span className="text-destructive">*</span>
+                        </label>
+                        <select
+                          id="appraisalWho"
+                          className={cn("w-full px-4 py-3 rounded border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary", fieldErrors.appraisalWho ? "border-destructive" : "border-border")}
+                          value={appraisalWho}
+                          onChange={(e) => { setAppraisalWho(e.target.value); setFieldErrors(prev => ({ ...prev, appraisalWho: false })); }}
+                        >
+                          <option value="" disabled>Select one</option>
+                          {SHIFT_DRIVERS_WHO.map((d) => <option key={d} value={d}>{d}</option>)}
                         </select>
                       </div>
                     </fieldset>
