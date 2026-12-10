@@ -58,3 +58,30 @@ describe('inquiry routing to the sales inboxes', () => {
     expect(src).toContain("reply_to: replyTo ?? template.replyTo ?? 'support@onthepaintedporch.com'");
   });
 });
+
+// Interim next steps (PPS-DEC-0071 and -0078 interim amendments; PPS Admin, 2026-12-10).
+import { nextStepFor, NEXT_STEP } from '../../supabase/functions/_shared/inquiry-email';
+describe('what the visitor is told happens next', () => {
+  it('names the 15-minute call for an Appraisal inquiry', () => {
+    expect(nextStepFor(['blue-door'])).toBe(NEXT_STEP.appraisal);
+    expect(nextStepFor(['Clarity Call', 'blue-door'])).toBe(NEXT_STEP.appraisal);
+  });
+  it('promises next steps, not a booking, for a session request', () => {
+    expect(nextStepFor(['Clarity Call'])).toBe(NEXT_STEP.session);
+    expect(NEXT_STEP.session).not.toMatch(/book|payment/i);
+  });
+  it('says nothing extra for other inquiries', () => {
+    expect(nextStepFor(['speaking'])).toBeUndefined();
+  });
+  it('shows the same words on screen as in the email', () => {
+    const page = readFileSync('src/pages/pps/PPSContact.tsx', 'utf8');
+    expect(page).toContain(NEXT_STEP.appraisal);
+    expect(page).toContain(NEXT_STEP.session);
+  });
+  it('asks no authority question for the session or the Appraisal, and collects their intake fields', () => {
+    const page = readFileSync('src/pages/pps/PPSContact.tsx', 'utf8');
+    expect(page).toContain('const showBudgetAuthority = hasInterests && !isIndividualOnly && !isStrategicPartnershipOnly && hasNonIntakeInterest;');
+    expect(page).toContain('What decision are you weighing, or have you just made?');
+    expect(page).toContain('What decision or change is in front of you?');
+  });
+});

@@ -17,18 +17,29 @@ describe("Separate Decision Clarity Session and Organizational Appraisal request
     invoke.mockReset().mockResolvedValue({ error: null });
   });
 
+  // Session and Appraisal requests have their own intake fields and no authority question
+  // (PPS-DEC-0071, -0079, amended 2026-12-10).
   async function submit(url: string) {
     const { container } = render(<MemoryRouter initialEntries={[url]}><PPSContact /></MemoryRouter>);
     fireEvent.change(screen.getByPlaceholderText("Marcus"), { target: { value: "Test" } });
     fireEvent.change(screen.getByPlaceholderText("Aurelius"), { target: { value: "Request" } });
     fireEvent.change(screen.getByPlaceholderText("marcus@romanempire.gov"), { target: { value: "request@example.com" } });
     fireEvent.change(screen.getByPlaceholderText("Initech"), { target: { value: "Test Organization" } });
-    const authority = container.querySelector('select[name="budget-authority"]');
-    const details = container.querySelector("textarea");
+    expect(container.querySelector('select[name="budget-authority"]')).toBeNull();
+    const fill = (id: string, value: string) => {
+      const el = container.querySelector(`#${id}`);
+      if (el) fireEvent.change(el, { target: { value } });
+    };
+    fill("sessionDecision", "Whether to restructure the sales team");
+    fill("sessionStage", "weighing");
+    fill("revenueBand", "$40M–$150M");
+    fill("staffBand", "75–500");
+    fill("appraisalDecision", "A merger of two divisions");
+    fill("appraisalStage", "decided-not-started");
+    fill("appraisalDriver", "A change or transformation");
+    fill("appraisalWho", "The leadership team");
     const form = container.querySelector("form");
-    if (!authority || !details || !form) throw new Error("Contact request fields missing");
-    fireEvent.change(authority, { target: { value: "yes" } });
-    fireEvent.change(details, { target: { value: "Please discuss this request." } });
+    if (!form) throw new Error("Contact form missing");
     fireEvent.submit(form);
     await waitFor(() => expect(invoke).toHaveBeenCalledOnce());
   }
@@ -50,7 +61,7 @@ describe("Separate Decision Clarity Session and Organizational Appraisal request
   // PPS Admin (2026-11-25): the prefilled Decision Clarity Session line must not reference the appraisal.
   it("prefills the Decision Clarity Session message without naming the Organizational Appraisal", () => {
     render(<MemoryRouter initialEntries={[CLARITY_CALL_CONTACT_HREF]}><PPSContact /></MemoryRouter>);
-    const details = document.querySelector("textarea") as HTMLTextAreaElement;
+    const details = screen.getByPlaceholderText(/Tell us what's on your mind/) as HTMLTextAreaElement;
     expect(details.value).toContain("Decision Clarity Session");
     expect(details.value.toLowerCase()).not.toContain("appraisal");
   });

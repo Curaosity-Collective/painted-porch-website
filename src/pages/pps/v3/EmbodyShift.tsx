@@ -172,7 +172,7 @@ export default function EmbodyShift() {
         }
         body={
           <>
-            Every journey starts with a Decision Clarity Session. If you're finishing Architect <ShIFt onDark />, the invitation to
+            New to working with us? Start with a Decision Clarity Session. If you're finishing Architect <ShIFt onDark />, the invitation to
             Embody opens at your retrospective.
           </>
         }

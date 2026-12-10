@@ -2,7 +2,9 @@
 // where its calls to action go.
 //
 // Governing decisions (pps-ops-hub docs/decisions):
-// - PPS-DEC-0018: public name "Epic ShIFt Organizational Appraisal", $24,000.
+// - PPS-DEC-0018: public name; PPS-DEC-0082: two tiers, Introductory ($11,000, six interviews on a
+//   defined question) and Full ($29,000, 8–12 cross-functional interviews). Prices from the PPS price
+//   book (PPS-DEC-0033); the old single $24,000 price is retired.
 // - PPS-DEC-0078: an appraisal inquiry goes to the Sales Lead's qualifying follow-up; the
 //   Decision Clarity Session is no longer the required first step. Item 14 sets the
 //   /envision-shift buttons: the main one opens the contact form for an appraisal inquiry, and
@@ -24,13 +26,22 @@ export const EPIC_SHIFT_APPRAISAL = {
   path: "/envision-shift",
   /** Label for buttons that open the appraisal page. */
   ctaLabel: "Envision Epic ShIFt",
-  priceUsd: 24000,
-  priceDisplay: "$24,000",
+  /** The two tiers (PPS-DEC-0082). */
+  tiers: {
+    introductory: { name: "Introductory", priceUsd: 11000, priceDisplay: "$11,000" },
+    full: { name: "Full", priceUsd: 29000, priceDisplay: "$29,000" },
+  },
+  /** Both prices, for the appraisal page. */
+  tierPriceDisplay: "Introductory $11,000 · Full $29,000",
+  /** Starting price, for cards elsewhere. */
+  priceDisplay: "From $11,000",
+  lowPriceUsd: 11000,
+  highPriceUsd: 29000,
   /** Short scope line used on cards and summaries. */
-  scope: "Six interviews, executives to the frontline",
+  scope: "Interview-led, executives to the frontline",
   /** One-sentence description used on cards, quiz results and emails. */
   summary:
-    "An interview-led organizational 360: six interviews, from executives to the frontline, read out as your P.A.T.H. Roadmap.",
+    "An interview-led organizational 360, from executives to the frontline, read out as your P.A.T.H. Roadmap.",
 } as const;
 
 /** What a Decision Clarity Session request is about, by the page it started from. */

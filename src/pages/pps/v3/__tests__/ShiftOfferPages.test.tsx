@@ -68,14 +68,21 @@ describe("ArchitectShift (draft)", () => {
     expectEveryIfStyled(container);
   });
 
-  it("starts with a Decision Clarity Session and offers the quiz as the quiet alternative", () => {
-    renderPage(ArchitectShift);
+  // PPS-DEC-0078 (interim amendment 2026-12-10): Architect ShIFt follows the Appraisal, so its close
+  // leads with the Appraisal inquiry and offers the session as the one text link, like /envision-shift.
+  it("leads with the Appraisal inquiry and offers the Decision Clarity Session as the text link", () => {
+    const { container } = renderPage(ArchitectShift);
+    expect(screen.getByRole("link", { name: /Inquire About the Appraisal/i })).toHaveAttribute(
+      "href",
+      "/contact?scope=Company&interest=blue-door#contact-form",
+    );
     expect(screen.getByRole("link", { name: /Start with a Decision Clarity Session/ })).toHaveAttribute(
       "href",
       "/?clarity=architect#clarity-call",
     );
-    fireEvent.click(screen.getByRole("button", { name: /^Find Your Next Sh ?IF ?t$/ }));
-    expect(openQuiz).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: /^Find Your Next Sh ?IF ?t$/ })).toBeNull();
+    expect(container.textContent ?? "").not.toMatch(/Every Journey Starts With a Decision Clarity Session/i);
+    expect(container.textContent ?? "").toMatch(/we'll set a 15-minute call to confirm scope and next steps/);
   });
 });
 
@@ -205,7 +212,7 @@ describe("The six trigger moments (ICP Intelligence §3; PPS Admin, 2026-11-06)"
 describe("Envision ShIFt calls to action (PPS-DEC-0078 item 14) and report name (PPS-DEC-0066)", () => {
   it("leads with an appraisal inquiry and offers the Decision Clarity Session as the one text link", () => {
     const { container } = renderPage(EnvisionShift);
-    expect(screen.getByRole("link", { name: /Ask About the Appraisal/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Inquire About the Appraisal/i })).toHaveAttribute(
       "href",
       "/contact?scope=Company&interest=blue-door#contact-form",
     );

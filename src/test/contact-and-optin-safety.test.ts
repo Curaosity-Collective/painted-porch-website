@@ -41,7 +41,8 @@ describe("Contact form (/contact)", () => {
     // Validation block sets errors.* and bails out before the fetch.
     expect(src).toMatch(/if\s*\(!firstName\.trim\(\)\)\s*errors\.firstName/);
     expect(src).toMatch(/if\s*\(!email\.trim\(\)\)\s*errors\.email/);
-    expect(src).toMatch(/if\s*\(!message\.trim\(\)\)\s*errors\.message/);
+    // The message is required unless the session or Appraisal intake fields carry the request (2026-12-10).
+    expect(src).toMatch(/if\s*\(!message\.trim\(\)\s*&&\s*!showSessionIntake\s*&&\s*!showAppraisalIntake\)\s*errors\.message/);
     expect(src).toMatch(/if\s*\(Object\.keys\(errors\)\.length\s*>\s*0\)/);
   });
 

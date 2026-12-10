@@ -65,7 +65,10 @@ describe("Retired Blue Door — prerendered HTML (PPS-DEC-0017)", () => {
       prerender.indexOf('"/partner": {'),
     );
     expect(block).toContain('name: "The Organizational Appraisal"');
-    expect(block).toContain('price: "24000"');
+    // Two tiers (PPS-DEC-0082): Introductory $11,000 and Full $29,000.
+    expect(block).toContain('lowPrice: "11000"');
+    expect(block).toContain('highPrice: "29000"');
+    expect(block).not.toContain('price: "24000"');
     // Not sold directly: an inquiry goes to a qualifying follow-up and a proposal (PPS-DEC-0078), so no purchase availability.
     expect(block).not.toContain("availability");
   });

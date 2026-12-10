@@ -500,7 +500,7 @@ export default function PhaseZeroNext() {
 
       <CTABand
         title="Every Future Begins With a Clearer Understanding of Who You're Becoming"
-        body="Phase Zero starts with a Decision Clarity Session: 60 minutes with Amy to see where your organization stands and what makes sense next."
+        body="The simplest way in is a Decision Clarity Session: 60 minutes with Amy to see where your organization stands and what makes sense next."
         to={clarityCallSectionHref()}
         label="Start with a Decision Clarity Session"
         image={phaseZeroHero}

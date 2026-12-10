@@ -136,8 +136,8 @@ const ORG_REF = { "@id": `${SITE}/#organization` };
 
 // The self-guided Blue Door is retired (PPS-DEC-0017); its old /blue-door
 // address redirects to the Organizational Appraisal (PPS-DEC-0018), which is not
-// sold directly: it begins with a Decision Clarity Session, so its Offer carries a price
-// but no purchase availability. Verified by src/test/blue-door-offer-schema.test.ts.
+// sold directly: it starts with an inquiry (PPS-DEC-0078), so its offer carries the two tier
+// prices (PPS-DEC-0082) but no purchase availability. Verified by src/test/blue-door-offer-schema.test.ts.
 const SERVICE_LD = {
   "/envision-shift": {
     "@type": "Service",
@@ -147,8 +147,10 @@ const SERVICE_LD = {
     provider: ORG_REF,
     areaServed: { "@type": "Country", name: "United States" },
     offers: {
-      "@type": "Offer",
-      price: "24000",
+      "@type": "AggregateOffer",
+      lowPrice: "11000",
+      highPrice: "29000",
+      offerCount: 2,
       priceCurrency: "USD",
       url: `${SITE}/envision-shift`,
     },

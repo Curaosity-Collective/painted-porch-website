@@ -81,14 +81,14 @@ export const routes = [
       },
       {
         h2: "Who is your organization becoming?",
-        body: "The P.A.T.H.™ is the four stages of change: Prepare, Align, Take Off, Create Habits. It begins at Phase Zero™, which spans Prepare and Align. Envision ShIFt partners at Prepare, Architect ShIFt at Align, and Embody ShIFt from Take Off through Habits.",
+        body: "Every organization is becoming something. We walk that path with you in three ShIFts: name it, shape it, become it. Each one is its own decision. Envision and Architect together are Phase Zero™, spanning Prepare and Align: the work before the work. Envision ShIFt · Name It (Prepare): what are we actually built to carry? Architect ShIFt · Shape It (Align): does the team agree, on the same thing, and can we lead and design with confidence? Embody ShIFt · Become It (Take Off · Habits): how do we launch so the vision holds, and keep it from sliding back?",
       },
       {
         h2: "Start with a Decision Clarity Session",
-        body: "In 60 minutes with Amy, you'll read whether your current architecture can carry the shIFt, where misalignment would tax your momentum, and the first decisive move to make. A Decision Clarity Session stands on its own and is also the first step toward an Organizational Appraisal.",
+        body: "Bring your 3 AM question: the decision you keep turning over, the vision you haven't had the words for, or the roadblock everyone else has accepted as normal. In 60 minutes with Amy, you'll test the direction before you commit to it, see where misalignment would tax your momentum, and leave with your first decisive move and your Decision Clarity Brief.",
       },
       {
-        h2: "Other ways in",
+        h2: "Other ways onto the porch",
         body: "Team workshops for leadership and cross-functional teams; keynotes from Amy Yackowski, Rob Hunter and Sierra Cantrell; and mini courses, masterclasses, labs and assessments for individuals.",
       },
     ],
@@ -134,7 +134,7 @@ export const routes = [
     sections: [
       {
         h2: "The running tally",
-        body: "28 organizations and counting, $31,749 given to client-chosen charities, and 5% of every fee.",
+        body: "$31,749 given to client-chosen charities, and 5% of every fee.",
       },
       {
         h2: "5% of every fee goes to a charity of your choosing, in your name",
@@ -189,22 +189,22 @@ export const routes = [
     path: "/envision-shift",
     title: "The Organizational Appraisal | Painted Porch Strategies",
     description:
-      "An interview-led organizational 360 built on six interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Investment: $24,000.",
+      "An interview-led organizational 360 built on six to twelve interviews, from executives to the frontline. Your P.A.T.H. Roadmap clarifies which change and direction make sense to pursue NOW and what in your organization needs reinforcement first, so you can lead with clarity and build with confidence. Introductory $11,000; Full $29,000.",
     h1: "Envision ShIFt — The Organizational Appraisal",
     intro:
       "Every epic shIFt begins at a threshold: an honest appraisal of what your organization can realistically carry. The Organizational Appraisal is an interview-led organizational 360 that determines which change and direction make sense to pursue next.",
     sections: [
       {
         h2: "What it is",
-        body: "Six interviews across your organization, three with executives and three with people from mid-level through the frontline, appraise its current architecture: the leadership and culture, the systems and workflows, and the human capacity underneath them.",
+        body: "Interviews across your organization appraise its current architecture (Introductory: six interviews on a defined question, three with executives and three with people from mid-level through the frontline; Full: 8–12 cross-functional interviews): the leadership and culture, the systems and workflows, and the human capacity underneath them.",
       },
       {
         h2: "What it produces",
-        body: "Your P.A.T.H. Roadmap: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Investment: $24,000.",
+        body: "Your P.A.T.H. Roadmap: an architecture read, a capacity signal, a Move Now Map, and Reinforce First priorities across the three Painted Porch Pillars™. Investment: Introductory $11,000; Full $29,000.",
       },
     ],
     links: [
-      { href: "/contact?scope=Company&interest=blue-door#contact-form", label: "Ask About the Appraisal" },
+      { href: "/contact?scope=Company&interest=blue-door#contact-form", label: "Inquire About the Appraisal" },
       { href: "/#clarity-call", label: "Still choosing your direction? Start with a Decision Clarity Session" },
       { href: "/the-path", label: "The P.A.T.H." },
       { href: "/architect-shift", label: "Architect ShIFt" },
@@ -300,7 +300,8 @@ export const routes = [
       { href: "/the-path", label: "The P.A.T.H." },
       { href: "/envision-shift", label: "Envision ShIFt" },
       { href: "/embody-shift", label: "Embody ShIFt" },
-      { href: "/#clarity-call", label: "Start with a Decision Clarity Session" },
+      { href: "/contact?scope=Company&interest=blue-door#contact-form", label: "Inquire About the Appraisal" },
+      { href: "/#clarity-call", label: "Still choosing your direction? Start with a Decision Clarity Session" },
     ],
   },
   {
@@ -319,7 +320,7 @@ export const routes = [
       },
       {
         h2: "Investment",
-        body: "Starting at $5,900/mo, depending on advisory depth and need. Every journey starts with a Decision Clarity Session; if you're finishing Architect ShIFt, the invitation to Embody opens at your retrospective.",
+        body: "Starting at $5,900/mo, depending on advisory depth and need. New to working with us? Start with a Decision Clarity Session. If you're finishing Architect ShIFt, the invitation to Embody opens at your retrospective.",
       },
     ],
     links: [

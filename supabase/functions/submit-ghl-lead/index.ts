@@ -3,7 +3,7 @@ import { NEWSLETTER_TAG } from "../_shared/newsletter.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
-import { queueInquiryReceipt, inquiryReceiptData, salesInboxFor } from '../_shared/inquiry-email.ts';
+import { queueInquiryReceipt, inquiryReceiptData, salesInboxFor, nextStepFor } from '../_shared/inquiry-email.ts';
 import {
   NEWSLETTER_NEW_CONTACT_DND,
   existingContactAdditions,
@@ -661,7 +661,7 @@ Deno.serve(async (req) => {
       if (url && serviceKey) {
         const client = createClient(url, serviceKey);
         const eventId = body.submissionId ?? crypto.randomUUID();
-        const receiptInput = { ...body, interests: interests ? mapValues(interests, INTEREST_MAP) : undefined,
+        const receiptInput = { ...body, nextStep: nextStepFor(interests), interests: interests ? mapValues(interests, INTEREST_MAP) : undefined,
           inquiryFor: inquiryFor ? mapValues(inquiryFor, SCOPE_MAP) : undefined,
           budgetRange: budgetRange ? mapValue(budgetRange, BUDGET_MAP) : undefined,
           budgetAuthority: budgetAuthority ? mapValue(budgetAuthority, BUDGET_AUTH_MAP) : undefined,

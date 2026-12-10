@@ -118,8 +118,8 @@ const sitewideFaqCategories: FAQCategory[] = [
         question: "What's the Organizational Appraisal, and what's the P.A.T.H. Roadmap?",
         answer: (
           <>
-            The appraisal is an interview-led organizational 360: six interviews, three with executives and three with people
-            from mid-level through the frontline, read across the three Painted Porch Pillars™. It produces your P.A.T.H.
+            The appraisal is an interview-led organizational 360, with interviews from executives to the frontline (six
+            for the Introductory Appraisal, 8–12 for the Full), read across the three Painted Porch Pillars™. It produces your P.A.T.H.
             Roadmap, which shows where you can move now, what needs reinforcement first, and your recommended next step.{" "}
             <FaqLink to="/envision-shift">How the appraisal works</FaqLink>
           </>
