@@ -33,8 +33,11 @@ describe("Phase Zero is Prepare and Align, never Prepare alone (PPS-DEC-0027)", 
   }
 
   it("says so where Phase Zero's scope is described", () => {
-    expect(read("src/pages/pps/v3/HomeNext.tsx")).toMatch(/Phase Zero™, which spans Prepare and Align/);
-    expect(read("scripts/prerender-content.mjs")).toMatch(/Phase Zero™, which spans Prepare and Align/);
+    // The homepage no longer explains the stages (PPS Admin, 2026-12-10: the P.A.T.H. section names the three
+    // ShIFts and leaves stage detail to /the-path and /phase-zero). Where it still names Phase Zero, it is
+    // Prepare and Align.
+    expect(read("src/pages/pps/v3/HomeNext.tsx")).toMatch(/Phase Zero: Prepare and Align/);
+    expect(read("src/pages/pps/v3/HomeNext.tsx")).not.toMatch(/Phase Zero[^.]*\bPrepare\b(?! and Align)/);
     expect(read("src/pages/pps/resources/FAQPage.tsx")).toMatch(/It spans Prepare and Align, the first two stages of\s+our <FaqLink to="\/the-path">P\.A\.T\.H\. framework/);
     expect(read("src/pages/pps/about/OurApproach.tsx")).toMatch(/Prepare and Align are Phase Zero\./);
     expect(read("supabase/functions/generate-page-seo/index.ts")).toMatch(/Phase Zero™ \([^)]*Prepare and Align, never Prepare alone\)/);

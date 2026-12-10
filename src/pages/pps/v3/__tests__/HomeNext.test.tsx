@@ -74,22 +74,25 @@ describe("HomeNext (draft go-forward homepage)", () => {
     }
   });
 
-  it("shows the P.A.T.H. as four stages and the three ShIFts with no prices", () => {
+  // Session 1 direction "Option A", refined (PPS Admin, 2026-12-10: "Approve both"): three ShIFt columns, each
+  // with its stage tag, action word and buyer question; no separate stage list or "One map" slogan.
+  it("answers Who Is Your Organization Becoming with the three ShIFts and no prices", () => {
     renderHome();
     const path = sectionByHeading(/Who Is Your Organization Becoming\?/);
-    const stages = within(path).getByRole("list", { name: "The four stages of change" });
-    expect(within(stages).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
-      expect.stringContaining("Prepare"),
-      expect.stringContaining("Align"),
-      expect.stringContaining("Take Off"),
-      expect.stringContaining("Habits"),
-    ]);
-    const offers = within(path).getByRole("list", { name: "How we partner on each stage" });
-    const text = offers.textContent ?? "";
-    for (const name of ["Envision ShIFt", "Architect ShIFt", "Embody ShIFt"]) expect(text).toContain(name);
+    expect(within(path).queryByRole("list", { name: "The four stages of change" })).toBeNull();
+    expect(path.textContent).not.toMatch(/One map/);
+    expect(path.textContent).toMatch(/Every organization is becoming something/);
+    const shifts = within(path).getByRole("list", { name: "The three ShIFts" });
+    const items = within(shifts).getAllByRole("listitem").map((li) => li.textContent ?? "");
+    expect(items).toHaveLength(3);
+    expect(items[0]).toMatch(/Prepare[\s\S]*Envision ShIFt · Name It[\s\S]*What are we actually built to carry\?/);
+    expect(items[1]).toMatch(/Align[\s\S]*Architect ShIFt · Shape It[\s\S]*can we lead and design with confidence\?/);
+    expect(items[2]).toMatch(/Take Off · Habits[\s\S]*Embody ShIFt · Become It/);
     // Offer names drop "Epic" (PPS-DEC-0018); "Epic ShIFt" may still describe the work in body copy.
-    expect(text).not.toMatch(/(Envision|Architect|Embody) Epic/);
+    expect(items.join(" ")).not.toMatch(/(Envision|Architect|Embody) Epic/);
     expect(path.textContent).not.toMatch(/\$\s?\d/);
+    expect(path.textContent).not.toMatch(/Not sure where you are/);
+    expect(path.textContent).toMatch(/Weighing which shIFt comes first\?/);
   });
 
   it("lists Other Ways Onto the Porch without prices; workshop prices live on the Workshops page", () => {
@@ -108,7 +111,7 @@ describe("HomeNext (draft go-forward homepage)", () => {
     // The form opens at the form, not the top of the contact page (PPS Admin, 2026-11-06).
     expect(CLARITY_CALL_CONTACT_HREF).toMatch(/#contact-form$/);
     fireEvent.click(screen.getByRole("button", { name: /^Find Your Next Sh ?IF ?t$/ }));
-    fireEvent.click(screen.getByRole("button", { name: /^Not sure yet\? Find Your Next Sh ?IF ?t$/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Want a quick read first\? Find Your Next Sh ?IF ?t$/ }));
     expect(openQuiz).toHaveBeenCalledTimes(2);
   });
 

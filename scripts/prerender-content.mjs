@@ -81,14 +81,14 @@ export const routes = [
       },
       {
         h2: "Who is your organization becoming?",
-        body: "The P.A.T.H.™ is the four stages of change: Prepare, Align, Take Off, Create Habits. It begins at Phase Zero™, which spans Prepare and Align. Envision ShIFt partners at Prepare, Architect ShIFt at Align, and Embody ShIFt from Take Off through Habits.",
+        body: "Every organization is becoming something. We walk that path with you in three ShIFts: name it, shape it, become it. Each one is its own decision. Envision ShIFt · Name It (Prepare): what are we actually built to carry? Architect ShIFt · Shape It (Align): does the team agree, on the same thing, and can we lead and design with confidence? Embody ShIFt · Become It (Take Off · Habits): how do we launch so the vision holds, and keep it from sliding back?",
       },
       {
         h2: "Start with a Decision Clarity Session",
-        body: "In 60 minutes with Amy, you'll read whether your current architecture can carry the shIFt, where misalignment would tax your momentum, and the first decisive move to make. A Decision Clarity Session stands on its own and is also the first step toward an Organizational Appraisal.",
+        body: "Bring your 3 AM question: the decision you keep turning over, the vision you haven't had the words for, or the roadblock everyone else has accepted as normal. In 60 minutes with Amy, you'll test the direction before you commit to it, see where misalignment would tax your momentum, and leave with your first decisive move and your Decision Clarity Brief.",
       },
       {
-        h2: "Other ways in",
+        h2: "Other ways onto the porch",
         body: "Team workshops for leadership and cross-functional teams; keynotes from Amy Yackowski, Rob Hunter and Sierra Cantrell; and mini courses, masterclasses, labs and assessments for individuals.",
       },
     ],

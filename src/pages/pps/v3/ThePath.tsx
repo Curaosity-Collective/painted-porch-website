@@ -62,7 +62,7 @@ const STAGES = [
     name: "Align",
     subtitle: "The agreement phase",
     outcome: "A coalition that owns the work, not just approves it.",
-    question: "Does the room actually agree, on the same thing?",
+    question: "Does the team agree, on the same thing, and can we lead and design with confidence?",
     body: "Alignment isn't a survey where everyone picks “strongly agree.” It's your senior team working from the same evidence in the executive strategy & authorship intensive to decide which pillars need reinforcement first. A strategic sprint then fortifies them before you execute your change.",
     example:
       "In the intensive, a leadership team discovers that two executives hold opposite definitions of success. Having that argument in week one saves the eighteen months it would have cost in week forty.",

@@ -103,23 +103,18 @@ const PILLARS = [
   },
 ];
 
-const STAGES = [
-  { letter: "P", name: "Prepare", question: "What are we actually built to carry?", bar: "border-prepare", ink: "text-prepare-deep" },
-  { letter: "A", name: "Align", question: "Does the team actually agree, on the same thing?", bar: "border-align", ink: "text-align-deep" },
-  { letter: "T", name: "Take Off", question: "How do we launch so the vision holds?", bar: "border-gold", ink: "text-[#8A5A00]" },
-  { letter: "H", name: "Create Habits", question: "What keeps this moving forward vs. backsliding?", bar: "border-habits", ink: "text-habits-deep" },
-];
-
 const OFFERS = [
   {
-    tag: "Prepare · Name It",
+    tag: "Prepare",
+    action: "Name It",
+    question: "What are we actually built to carry?",
     band: "bg-prepare",
     tagInk: "text-[#073B4C]",
     name: "Envision",
     to: "/envision-shift",
     body: (
       <>
-        An 360-degree read of what your organization can carry before you commit. Our&nbsp;Organizational Appraisal:
+        A 360-degree read of what your organization can carry before you commit. Our&nbsp;Organizational Appraisal:
         interviews from executives to the frontline.
       </>
     ),
@@ -127,7 +122,9 @@ const OFFERS = [
     cta: "Explore Envision",
   },
   {
-    tag: "Align · Shape It",
+    tag: "Align",
+    action: "Shape It",
+    question: "Does the team agree, on the same thing, and can we lead and design with confidence?",
     band: "bg-align",
     tagInk: "text-[#5A1420]",
     name: "Architect",
@@ -137,7 +134,9 @@ const OFFERS = [
     cta: "Explore Architect",
   },
   {
-    tag: "Take Off and Habits · Become It",
+    tag: "Take Off · Habits",
+    action: "Become It",
+    question: "How do we launch so the vision holds, and keep it from sliding back?",
     band: "bg-habits",
     tagInk: "text-[#1F3A0C]",
     name: "Embody",
@@ -398,29 +397,17 @@ export default function HomeNext() {
             <h2 id="home-path" className={H2}>
               Who Is Your Organization Becoming?
             </h2>
+            {/* Session 1 direction "Option A", refined; label convention (PPS Admin, 2026-12-10: "Approve both"):
+                the action word travels with its ShIFt; stages appear only as small tags. */}
             <p className="max-w-[40em] text-[17px] leading-relaxed">
-              The P.A.T.H. is the four stages of change: Prepare, Align, Take Off, Create Habits. It begins at
-              Phase Zero™, which spans Prepare and Align: the first act of becoming, while your next major decision
-              is still taking shape.
+              Every organization is becoming something. We walk that path with you in three <ShIFt plural />: name
+              it, shape it, become it. Each one is its own decision.
             </p>
             <SmartLink to="/the-path" className={`self-start text-[15px] ${LINK}`}>
               <span>See the full P.A.T.H. →</span>
             </SmartLink>
           </div>
-          <ol aria-label="The four stages of change" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {STAGES.map((s) => (
-              <li key={s.name} className={`flex flex-col gap-1.5 border-t-[6px] pt-3.5 ${s.bar}`}>
-                <span className="font-display text-xl font-bold leading-tight text-foreground">
-                  <span className={s.ink}>{s.letter}</span> · {s.name}
-                </span>
-                <span className="text-[15px] italic leading-normal">{s.question}</span>
-              </li>
-            ))}
-          </ol>
-          <h3 className={H3}>
-            Four stages. Three <ShIFt plural />. One map.
-          </h3>
-          <ul aria-label="How we partner on each stage" className="-mt-4 grid gap-6 lg:grid-cols-3">
+          <ul aria-label="The three ShIFts" className="grid gap-6 lg:grid-cols-3">
             {OFFERS.map((o) => (
               <li key={o.name} className="rounded flex flex-col border border-[#E6E1D6] bg-white">
                 <div className={`px-6 py-4 ${o.band}`}>
@@ -428,8 +415,9 @@ export default function HomeNext() {
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-6">
                   <span className="font-display text-2xl font-semibold leading-tight text-foreground">
-                    {o.name} <ShIFt />
+                    {o.name} <ShIFt /> · {o.action}
                   </span>
+                  <p className="text-[17px] italic leading-normal">{o.question}</p>
                   <p className="text-base leading-relaxed">{o.body}</p>
                   <p className="mt-auto pt-2 text-[15px] font-semibold text-foreground">{o.note}</p>
                   <SmartLink to={o.to} className={`self-start text-[15px] ${LINK}`}>
@@ -446,7 +434,10 @@ export default function HomeNext() {
             >
               Start with a Decision Clarity Session
             </a>
-            <span className="text-[15px]">Not sure where you are? Start with a 60-minute conversation.</span>
+            <span className="text-[15px]">
+              Weighing which <ShIFt lowercase /> comes first? Sixty minutes with Amy to get clear on the decision in
+              front of you.
+            </span>
           </div>
         </div>
       </section>
@@ -546,10 +537,10 @@ export default function HomeNext() {
               What's Your Organization Built to Lead Next?
             </h2>
             <p className="max-w-[36em] text-[17px] leading-relaxed text-[#E3EFF1]">
-              Bring the vision you haven't had the words for, or the roadblock everyone else has accepted as normal. In
-              60 minutes with Amy, you'll have clarity on whether your current architecture can carry the{" "}
-              <ShIFt lowercase onDark />, where misalignment would tax your momentum, and the first decisive move to
-              make.
+              Bring your 3 AM question: the decision you keep turning over, the vision you haven't had the words for, or
+              the roadblock everyone else has accepted as normal. In 60 minutes with Amy, you'll test the direction
+              before you commit to it, see where misalignment would tax your momentum, and leave with your first
+              decisive move and your Decision Clarity Brief.
             </p>
             <p className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
               <span className="font-display text-[40px] font-bold leading-none text-[#F4C05E]">$1,100</span>
@@ -575,7 +566,7 @@ export default function HomeNext() {
                 onClick={openQuiz}
                 className="font-semibold text-white underline underline-offset-4 hover:text-white/85"
               >
-                Not sure yet? Find Your Next <ShIFt onDark />
+                Want a quick read first? Find Your Next <ShIFt onDark />
               </button>
             </div>
             <p className="font-display text-[22px] font-semibold italic text-[#F4C05E]">The porch is open.</p>
