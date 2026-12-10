@@ -193,7 +193,7 @@ export default function EnvisionShift() {
               carry the one you're imagining.
             </p>
             <p className="text-body text-foreground">
-              Our P.A.T.H. Roadmap isn't designed to funnel every organization toward the same next step. It may point you toward moving now, reinforcing a foundation first, resequencing the initiative, or choosing not
+              The P.A.T.H. Roadmap isn't designed to funnel every organization toward the same next step. It may point you toward moving now, reinforcing a foundation first, resequencing the initiative, or choosing not
               to proceed. Clarity is valuable even when it changes the plan.
             </p>
           </div>
