@@ -3,6 +3,7 @@ import { NEWSLETTER_TAG } from "../_shared/newsletter.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
+import { opportunityTypes } from '../_shared/ghl-opportunity-type.ts';
 import { queueInquiryReceipt, inquiryReceiptData, salesInboxFor, nextStepFor, interestLabels } from '../_shared/inquiry-email.ts';
 import {
   NEWSLETTER_NEW_CONTACT_DND,
@@ -79,19 +80,6 @@ function sanitizeTags(input: unknown): string[] {
 }
 
 // ── Value Mappings: Form → GHL ──────────────────────────────────────────
-
-const INTEREST_MAP: Record<string, string> = {
-  "assessments": "Assessment",
-  "self-paced": "Self-Paced",
-  "leadership-lab": "Leadership Lab",
-  "blue-door": "Blue Door",
-  "workshops": "Workshop/Deep Dive",
-  "strategic-partnership": "Partnership",
-  "organizational-advisory": "Organizational Advisory",
-  "1on1-advisory": "Coaching (1:1)",
-  "speaking": "Speaking",
-  "general": "General/Other",
-};
 
 const SCOPE_MAP: Record<string, string> = {
   "Yourself": "Self",
@@ -432,7 +420,7 @@ async function createOpportunity(
     customFields.push({ key: "contact_form_details", field_value: details });
   }
   if (payload.interests?.length) {
-    customFields.push({ key: "opportunity_type", field_value: mapValues(payload.interests, INTEREST_MAP) });
+    customFields.push({ key: "opportunity_type", field_value: opportunityTypes(payload.interests) });
   }
   if (payload.inquiryFor?.length) {
     const mapped = mapValues(
