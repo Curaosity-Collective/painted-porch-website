@@ -410,8 +410,7 @@ export default function HomeNext() {
               <SmartLink to="/phase-zero" className={LINK}>
                 Phase Zero™
               </SmartLink>
-              , spanning Prepare and Align: the work before the work, while your next major decision is still taking
-              shape.
+              : the work before the work, while your next major decision is still taking shape.
             </p>
             <SmartLink to="/the-path" className={`self-start text-[15px] ${LINK}`}>
               <span>See the full P.A.T.H. →</span>
