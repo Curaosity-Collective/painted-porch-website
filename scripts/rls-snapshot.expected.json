@@ -931,10 +931,10 @@
     {
       "cmd": "SELECT",
       "permissive": "PERMISSIVE",
-      "policyname": "Site video slots publicly readable",
-      "qual": "true",
+      "policyname": "Admins or editors can view slots",
+      "qual": "( SELECT is_admin_or_editor(( SELECT auth.uid() AS uid)) AS is_admin_or_editor)",
       "roles": [
-        "public"
+        "authenticated"
       ],
       "schemaname": "public",
       "tablename": "site_video_slots",
