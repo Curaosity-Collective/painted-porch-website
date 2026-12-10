@@ -9,8 +9,7 @@ import { GhostLayer, StickyMedia } from "@/components/v3/Motion";
 import { ShIFt } from "@/components/v3/ShIFt";
 import { PartnershipPromiseNote } from "@/components/v3/PartnershipPromiseNote";
 import { SmartLink } from "@/components/pps/SmartLink";
-import { usePathFinderQuiz } from "@/components/pps/quiz/PathFinderQuizProvider";
-import { clarityCallSectionHref } from "@/config/epicShiftAppraisal";
+import { APPRAISAL_INQUIRY_HREF, clarityCallSectionHref } from "@/config/epicShiftAppraisal";
 import { useDocumentSeo } from "@/hooks/useDocumentSeo";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -149,7 +148,6 @@ const faqs: { q: ReactNode; a: ReactNode; key: string }[] = [
 ];
 
 export default function ArchitectShift() {
-  const { open: openQuiz } = usePathFinderQuiz();
 
   useDocumentSeo({
     title: TITLE,
@@ -435,28 +433,36 @@ export default function ArchitectShift() {
 
       <CTABand
         tone="align"
-        title="Every Journey Starts With a Decision Clarity Session"
-        body={
+        title={
           <>
-            Architect <ShIFt onDark /> follows the Organizational Appraisal.
+            Architect <ShIFt onDark /> Begins With the Organizational Appraisal
           </>
         }
-        to={clarityCallSectionHref("architect")}
-        label="Start with a Decision Clarity Session"
+        body={
+          <>
+            Architect <ShIFt onDark /> follows the Organizational Appraisal. Tell us about the decision or change in front of you, and we'll set a 15-minute call to confirm scope and next steps.
+          </>
+        }
+        to={APPRAISAL_INQUIRY_HREF}
+        label="Inquire About the Appraisal"
+        secondary={
+          <>
+            Still choosing your direction?{" "}
+            <Link
+              to={clarityCallSectionHref("architect")}
+              className="underline underline-offset-4 transition-colors hover:text-gold"
+            >
+              Start with a Decision Clarity Session
+            </Link>
+            .
+          </>
+        }
         image={fortifyFramework.url}
         imagePositionClassName="object-[50%_50%]"
         photoProfile="cta-photo-charcoal cta-photo-bright"
         imageAlt="Painted teal, lime, gold, purple and raspberry timber members joined and braced over an organizational plan"
         imageWidth={1672}
         imageHeight={941}
-        secondary={
-          <>
-            Not sure where to begin?{" "}
-            <button type="button" onClick={openQuiz} className="font-semibold underline underline-offset-4">
-              Find Your Next <ShIFt onDark />
-            </button>
-          </>
-        }
       />
     </div>
   );

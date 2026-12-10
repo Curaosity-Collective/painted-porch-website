@@ -204,7 +204,7 @@ export const routes = [
       },
     ],
     links: [
-      { href: "/contact?scope=Company&interest=blue-door#contact-form", label: "Ask About the Appraisal" },
+      { href: "/contact?scope=Company&interest=blue-door#contact-form", label: "Inquire About the Appraisal" },
       { href: "/#clarity-call", label: "Still choosing your direction? Start with a Decision Clarity Session" },
       { href: "/the-path", label: "The P.A.T.H." },
       { href: "/architect-shift", label: "Architect ShIFt" },
@@ -300,7 +300,8 @@ export const routes = [
       { href: "/the-path", label: "The P.A.T.H." },
       { href: "/envision-shift", label: "Envision ShIFt" },
       { href: "/embody-shift", label: "Embody ShIFt" },
-      { href: "/#clarity-call", label: "Start with a Decision Clarity Session" },
+      { href: "/contact?scope=Company&interest=blue-door#contact-form", label: "Inquire About the Appraisal" },
+      { href: "/#clarity-call", label: "Still choosing your direction? Start with a Decision Clarity Session" },
     ],
   },
   {

@@ -23,7 +23,9 @@ import { getSiteUrl } from "@/lib/site-url";
  * Changes from the draft:
  * - The closing call to action follows PPS-DEC-0078 item 14: the main button opens the contact
  *   form for an appraisal inquiry, and one text link offers the Decision Clarity Session to
- *   visitors still choosing their direction. Nothing else.
+ *   visitors still choosing their direction. Nothing else. The Investment box shows the price only;
+ *   the closing band is one line naming the interim 15-minute call (PPS-DEC-0078, interim
+ *   amendment 2026-12-10). "Inquire" is interim until a no-call purchase path is built.
  * - The "After your Roadmap" note linking to /architect-shift returns when that
  *   page is brought over (plan Phase 2).
  */
@@ -262,9 +264,6 @@ export default function EnvisionShift() {
                 <p className="mt-4 font-display text-3xl font-semibold text-foreground">
                   {EPIC_SHIFT_APPRAISAL.priceDisplay}
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-foreground">
-                  It starts with an inquiry. We follow up with you personally to talk through the decision in front of you before you're sent the agreement.
-                </p>
               </div>
             </Reveal>
             <Reveal>
@@ -323,12 +322,11 @@ export default function EnvisionShift() {
         title="Ready to Begin?"
         body={
           <>
-            Tell us about the decision or change in front of you. We'll follow up to talk through where things
-            stand and what comes next.
+            Tell us about the decision or change in front of you, and we'll set a 15-minute call to confirm scope and next steps.
           </>
         }
         to={APPRAISAL_INQUIRY_HREF}
-        label="Ask About the Appraisal"
+        label="Inquire About the Appraisal"
         secondary={
           <>
             Still choosing your direction?{" "}
