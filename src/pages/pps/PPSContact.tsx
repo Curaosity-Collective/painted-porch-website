@@ -21,7 +21,7 @@ const allInterestOptions = [
   { value: "self-paced", label: "Self-Paced Learning" },
   { value: "leadership-lab", label: "Leadership Lab" },
   { value: "Clarity Call", label: "Decision Clarity Session" },
-  { value: "blue-door", label: "Organizational Appraisal" },
+  { value: "blue-door", label: "Envision ShIFt Organizational Appraisal" },
   { value: "workshops", label: "Team Workshops" },
   { value: "strategic-partnership", label: "Strategic Partnership" },
   { value: "organizational-advisory", label: "Organizational Advisory" },
@@ -359,7 +359,7 @@ export default function PPSContact() {
                 Drop Us a Line
               </h2>
               <p className="text-body text-muted-foreground">
-                Choose a Decision Clarity Session, an Organizational Appraisal, or another interest below, and we'll start a conversation on the porch.
+                Choose a Decision Clarity Session, an Envision <ShIFt /> Organizational Appraisal, or another interest below, and we'll start a conversation on the porch.
               </p>
             </div>
 
@@ -634,7 +634,7 @@ export default function PPSContact() {
                   {/* Organizational Appraisal intake (PPS-DEC-0079 item 5, amended 2026-12-10): no authority or budget question */}
                   {showAppraisalIntake && (
                     <fieldset className="space-y-5 rounded-lg border border-border p-5">
-                      <legend className="px-1 text-base font-semibold text-navy">Your Organizational Appraisal</legend>
+                      <legend className="px-1 text-base font-semibold text-navy">Your Envision <ShIFt /> Organizational Appraisal</legend>
                       <p className="text-sm text-foreground/80">
                         Introductory {EPIC_SHIFT_APPRAISAL.tiers.introductory.priceDisplay}: six interviews on a defined question. Full {EPIC_SHIFT_APPRAISAL.tiers.full.priceDisplay}: 8–12 cross-functional interviews.
                       </p>

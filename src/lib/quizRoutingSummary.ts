@@ -69,7 +69,7 @@ export function routingSummaryForTier(tier: string): RoutingSummary {
         headline: "Blue Door — always present on every B2B result",
         placement: "always",
         rules: [
-          "Appears in the 'Deeper Option — Blue Door Organizational Appraisal' group on RT-A through RT-E.",
+          "Appears in the 'Deeper Option — Envision ShIFt Organizational Appraisal' group on RT-A through RT-E.",
           "Promoted to 'Strongest Next Step' for RT-D (architectural signal) and any B2B branch where Blue Door scores stronger than workshops.",
           "Not surfaced on B2C results.",
         ],

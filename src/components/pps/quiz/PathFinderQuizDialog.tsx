@@ -72,7 +72,7 @@ function BoldShiftName({ name }: { name: string }) {
  * aren't shown publicly (PPS-DEC-0025); every AMPLIFY offering in the quiz is a Leadership Lab.
  */
 const TIER_LABELS: Record<string, string> = {
-  "Blue Door": "Organizational Appraisal",
+  "Blue Door": "Envision ShIFt Organizational Appraisal",
   IGNITE: "Self-Led",
   AMPLIFY: "Leadership Lab",
 };
@@ -82,24 +82,24 @@ export function displayTier(tier: string): string {
 
 /** Links each mention of the appraisal in result copy to its admin-set URL. */
 function BlueDoorInlineLink({ text, href }: { text: string; href: string }) {
-  const phrase = "Organizational Appraisal";
-  const parts = text.split(phrase);
+  // The whole name, stage included, is the link ("Envision ShIFt Organizational Appraisal").
+  const parts = text.split(/((?:Envision ShIFt )?Organizational Appraisal)/);
   if (parts.length === 1) return <>{text}</>;
   return (
     <>
-      {parts.map((part, i) => (
-        <span key={i}>
-          {part}
-          {i < parts.length - 1 && (
-            <Link
-              to={href}
-              className="font-bold text-bluedoor underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bluedoor focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
-            >
-              {phrase}
-            </Link>
-          )}
-        </span>
-      ))}
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <Link
+            key={i}
+            to={href}
+            className="font-bold text-bluedoor underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bluedoor focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+          >
+            {part}
+          </Link>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
     </>
   );
 }
@@ -630,7 +630,7 @@ export default function PathFinderQuizDialog({ open, onOpenChange }: Props) {
                 </p>
                 <p className="text-[11px] italic text-foreground/70 mb-2">
                   Why: {result.strongestNextStep.kind === "blueDoor"
-                    ? "Your answers point to an organization-level question — not a training gap. The Organizational Appraisal is your best next step, and a Decision Clarity Session is where it begins."
+                    ? "Your answers point to an organization-level question — not a training gap. The Envision ShIFt Organizational Appraisal is your best next step."
                     : `Your answers point most strongly to ${(result.headline || "this area").toLowerCase()} — and this is the tightest match.`}
                 </p>
                 {(result.strongestNextStep.offering as { isComingSoon?: boolean }).isComingSoon && (
@@ -731,7 +731,7 @@ export default function PathFinderQuizDialog({ open, onOpenChange }: Props) {
                 effectivePrimary = { ...result.primaryGroup, offerings: parallelSafe };
                 if (bdr.length > 0) {
                   bdrGroup = {
-                    heading: "Once the Organizational Appraisal Is Complete",
+                    heading: "Once the Envision ShIFt Organizational Appraisal Is Complete",
                     offerings: bdr,
                   };
                 }
@@ -795,8 +795,8 @@ export default function PathFinderQuizDialog({ open, onOpenChange }: Props) {
                 const h = heading.toLowerCase();
                 if (/\(launching soon\)/.test(h))
                   return "The program your answers point to. Join its launch list to hear first when it opens.";
-                if (/once the organizational appraisal|once the epic shift (organizational )?appraisal|once the blue door|after the blue door|after blue door/.test(h))
-                  return "These build on the Organizational Appraisal, so they can be sequenced to what it surfaces about your organization.";
+                if (/once the (envision shift )?organizational appraisal|once the epic shift (organizational )?appraisal|once the blue door|after the blue door|after blue door/.test(h))
+                  return "These build on the Envision ShIFt Organizational Appraisal, so they can be sequenced to what it surfaces about your organization.";
                 if (/organizational appraisal|epic shift (organizational )?appraisal|blue.?door|deeper/.test(h))
                   return "The best next step toward any deeper, organization-wide engagement.";
                 if (/speaking|keynote/.test(h))

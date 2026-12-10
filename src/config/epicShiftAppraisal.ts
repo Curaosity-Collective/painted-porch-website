@@ -1,4 +1,4 @@
-// Epic ShIFt Organizational Appraisal: single source of truth for public naming, price, and
+// Envision ShIFt Organizational Appraisal: single source of truth for public naming, price, and
 // where its calls to action go.
 //
 // Governing decisions (pps-ops-hub docs/decisions):
@@ -22,6 +22,9 @@
 export const EPIC_SHIFT_APPRAISAL = {
   /** Public offering name. */
   name: "Organizational Appraisal",
+  /** Website name: the offer with its stage, so visitors know what it is and where it happens
+   *  (PPS Admin, 2026-12-10). "Organizational Appraisal (via Envision ShIFt)" is the other allowed form. */
+  publicName: "Envision ShIFt Organizational Appraisal",
   /** Canonical page ("Envision ShIFt"; "Epic" is dropped in titles and menus, PPS-DEC-0018). */
   path: "/envision-shift",
   /** Label for buttons that open the appraisal page. */
@@ -46,7 +49,7 @@ export const EPIC_SHIFT_APPRAISAL = {
 
 /** What a Decision Clarity Session request is about, by the page it started from. */
 export const CLARITY_CALL_TOPICS = {
-  appraisal: "the Organizational Appraisal",
+  appraisal: "the Envision ShIFt Organizational Appraisal",
   architect: "Architect ShIFt",
   embody: "Embody ShIFt",
   path: "where we are on the P.A.T.H.",

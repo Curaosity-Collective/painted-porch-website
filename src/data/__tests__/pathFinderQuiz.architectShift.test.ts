@@ -25,7 +25,7 @@ describe("Architect ShIFt replaces Architect Change in the quiz", () => {
       expect(arch, JSON.stringify(answers)).toBeDefined();
       expect(arch!.url).toBe("/architect-shift");
       // PPS-DEC-0078: the session is no longer the required first step; Architect ShIFt builds on the appraisal.
-      expect(arch!.blurb).toMatch(/^Builds on the Organizational Appraisal\./);
+      expect(arch!.blurb).toMatch(/^Builds on the Envision ShIFt Organizational Appraisal\./);
       expect(arch!.tier).toBe("Engagement");
     }
   });

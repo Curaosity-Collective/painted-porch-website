@@ -216,7 +216,7 @@ export const sitemapData: SitemapNode[] = [
     ],
   },
   {
-    label: "Organizational Appraisal",
+    label: "Envision ShIFt Organizational Appraisal",
     path: "/envision-shift",
     children: [
     ],
