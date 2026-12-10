@@ -175,18 +175,6 @@ export default function EnvisionShift() {
               <p>
                 It shows what your organization can realistically pursue before your next initiative begins, so you commit to a direction you can actually carry, not one that only looks right on a slide.
               </p>
-              <p>
-                Your P.A.T.H. Roadmap isn't designed to funnel every organization toward the same next step. It may point toward
-                moving now, reinforcing a foundation first, resequencing the initiative, or choosing not to proceed.
-                Clarity is valuable even when it changes the plan.
-              </p>
-              <p>
-                Every epic <ShIFt lowercase /> starts with seeing clearly, including whether your organization can
-                carry the one you're imagining.
-              </p>
-              <p>
-                That clarity informs your best next step on the journey to do Epic <ShIFt />. If reinforcement is the right next move, your findings become the starting point for the executive strategy & authorship intensive in Architect <ShIFt />.
-              </p>
             </Prose>
           </div>
         </StickyMedia>
@@ -199,9 +187,25 @@ export default function EnvisionShift() {
           <h2 className={`mt-5 max-w-2xl ${V3_H2}`}>
             Your P.A.T.H. Roadmap
           </h2>
+          <div className="mt-6 max-w-2xl space-y-5">
+            <p className="text-body text-foreground">
+              Every epic <ShIFt lowercase /> starts with seeing clearly, including whether your organization can
+              carry the one you're imagining.
+            </p>
+            <p className="text-body text-foreground">
+              Your P.A.T.H. Roadmap isn't designed to funnel every organization toward the same next step. It may
+              point toward moving now, reinforcing a foundation first, resequencing the initiative, or choosing not
+              to proceed. Clarity is valuable even when it changes the plan.
+            </p>
+          </div>
           <div className="mt-10">
             <NumberedList items={produces} tone="prepare" />
           </div>
+          <p className="text-body mt-8 max-w-2xl text-foreground">
+            This clarity informs your best next step on the journey to do Epic <ShIFt />. If reinforcement is the
+            right next move, your findings become the starting point for the executive strategy & authorship
+            intensive in Architect <ShIFt />.
+          </p>
         </div>
       </section>
 
