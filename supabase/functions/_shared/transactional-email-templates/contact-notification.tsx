@@ -24,6 +24,16 @@ interface ContactNotificationProps {
   newsletter?: boolean
 }
 
+// The form joins its detail answers as "Intro: - Question: answer - Question: answer", with or
+// without line breaks; split them so each answer reads on its own line.
+function messageLines(message: string): string[] {
+  return message
+    .replace(/\s+-\s+(?=[A-Z][^:]{0,79}:)/g, '\n- ')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+}
+
 const ContactNotificationEmail = (props: ContactNotificationProps) => (
   <Html lang="en" dir="ltr">
     <Head />
@@ -74,7 +84,12 @@ const ContactNotificationEmail = (props: ContactNotificationProps) => (
         {props.message && (
           <Section style={detailsSection}>
             <Text style={sectionLabel}>Message</Text>
-            <Text style={detailRow}>{props.message}</Text>
+            {messageLines(props.message).map((line, i) => {
+              const m = line.match(/^-\s*([^:]{1,80}):\s*(.*)$/)
+              return m
+                ? <Text key={i} style={detailRow}><strong>{m[1]}:</strong> {m[2]}</Text>
+                : <Text key={i} style={i === 0 ? messageIntro : detailRow}>{line}</Text>
+            })}
           </Section>
         )}
 
@@ -102,7 +117,7 @@ export const template = {
     company: 'Acme Corp',
     inquiryFor: ['Team / Department', 'Company'],
     interests: ['Organizational Advisory', 'Team Workshops'],
-    message: 'We are looking to partner on an organizational transformation initiative.',
+    message: 'Decision Clarity Session intake:\n- Your one big question: Should we restructure?\n- Annual revenue: $40M–$150M',
     budgetAuthority: 'Yes',
     budgetRange: '$8,000 – $14,999',
     timeline: 'Within 31–90 Days',
@@ -119,5 +134,6 @@ const text = { fontSize: '15px', color: '#545454', lineHeight: '1.6', margin: '0
 const detailsSection = { backgroundColor: '#f8f9fa', borderRadius: '8px', padding: '16px 20px', margin: '0 0 16px' }
 const sectionLabel = { fontSize: '14px', fontWeight: '600' as const, color: '#00006B', margin: '0 0 8px', fontFamily: "'Poppins', Arial, sans-serif" }
 const detailRow = { fontSize: '14px', color: '#545454', lineHeight: '1.5', margin: '0 0 6px' }
+const messageIntro = { fontSize: '14px', color: '#00006B', fontWeight: '600' as const, lineHeight: '1.5', margin: '0 0 10px' }
 const hr = { borderColor: '#e5e7eb', margin: '24px 0' }
 const footer = { fontSize: '12px', color: '#999999', margin: '0' }
