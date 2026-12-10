@@ -37,6 +37,7 @@ describe("Phase Zero is Prepare and Align, never Prepare alone (PPS-DEC-0027)", 
     // ShIFts and leaves stage detail to /the-path and /phase-zero). Where it still names Phase Zero, it is
     // Prepare and Align.
     expect(read("src/pages/pps/v3/HomeNext.tsx")).toMatch(/Phase Zero: Prepare and Align/);
+    expect(read("src/pages/pps/v3/HomeNext.tsx")).toMatch(/Phase Zero™\s*<\/SmartLink>\s*, spanning Prepare and Align/);
     expect(read("src/pages/pps/v3/HomeNext.tsx")).not.toMatch(/Phase Zero[^.]*\bPrepare\b(?! and Align)/);
     expect(read("src/pages/pps/resources/FAQPage.tsx")).toMatch(/It spans Prepare and Align, the first two stages of\s+our <FaqLink to="\/the-path">P\.A\.T\.H\. framework/);
     expect(read("src/pages/pps/about/OurApproach.tsx")).toMatch(/Prepare and Align are Phase Zero\./);

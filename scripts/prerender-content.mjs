@@ -81,7 +81,7 @@ export const routes = [
       },
       {
         h2: "Who is your organization becoming?",
-        body: "Every organization is becoming something. We walk that path with you in three ShIFts: name it, shape it, become it. Each one is its own decision. Envision ShIFt · Name It (Prepare): what are we actually built to carry? Architect ShIFt · Shape It (Align): does the team agree, on the same thing, and can we lead and design with confidence? Embody ShIFt · Become It (Take Off · Habits): how do we launch so the vision holds, and keep it from sliding back?",
+        body: "Every organization is becoming something. We walk that path with you in three ShIFts: name it, shape it, become it. Each one is its own decision. Envision and Architect together are Phase Zero™, spanning Prepare and Align: the work before the work. Envision ShIFt · Name It (Prepare): what are we actually built to carry? Architect ShIFt · Shape It (Align): does the team agree, on the same thing, and can we lead and design with confidence? Embody ShIFt · Become It (Take Off · Habits): how do we launch so the vision holds, and keep it from sliding back?",
       },
       {
         h2: "Start with a Decision Clarity Session",

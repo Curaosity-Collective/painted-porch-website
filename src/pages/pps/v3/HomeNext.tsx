@@ -403,6 +403,16 @@ export default function HomeNext() {
               Every organization is becoming something. We walk that path with you in three <ShIFt plural />: name
               it, shape it, become it. Each one is its own decision.
             </p>
+            {/* A small Phase Zero mention (PPS Admin, 2026-12-10: "We can still incorporate a small mention of Phase
+                Zero in that becoming section"). Phase Zero is Prepare and Align (PPS-DEC-0027). */}
+            <p className="max-w-[40em] text-[15px] leading-relaxed">
+              Envision and Architect together are{" "}
+              <SmartLink to="/phase-zero" className={LINK}>
+                Phase Zero™
+              </SmartLink>
+              , spanning Prepare and Align: the work before the work, while your next major decision is still taking
+              shape.
+            </p>
             <SmartLink to="/the-path" className={`self-start text-[15px] ${LINK}`}>
               <span>See the full P.A.T.H. →</span>
             </SmartLink>
