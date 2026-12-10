@@ -126,7 +126,7 @@ export const OFFERINGS = {
   // Blue Door
   // Organizational Appraisal (PPS-DEC-0018). Internal key and tier keep the legacy
   // "blueDoor" / "Blue Door" names; only client-facing words changed.
-  blueDoor: { key: "blueDoor", name: "The Organizational Appraisal", tier: "Blue Door", url: "/envision-shift", blurb: "Begins with a Decision Clarity Session. Six interviews, from executives to the frontline, read out as your P.A.T.H. Compass: architecture, capacity signal, Move Now Map, Reinforce First priorities." },
+  blueDoor: { key: "blueDoor", name: "The Organizational Appraisal", tier: "Blue Door", url: "/envision-shift", blurb: "Begins with a Decision Clarity Session. Six interviews, from executives to the frontline, read out as your P.A.T.H. Roadmap: architecture, capacity signal, Move Now Map, Reinforce First priorities." },
   // Architect ShIFt (PPS-DEC-0020), the engagement that follows the appraisal and,
   // like every engagement, begins with a Decision Clarity Session. It replaces Architect Change,
   // which is the workshop inside it (PPS Admin, 2026-11-05). Its page leads with
@@ -896,7 +896,7 @@ function b2bResult(rt: B2BResultType, answers: Answers, strongest: "workshop" | 
     topicArea: meta?.topicArea,
     contactPrefill: meta ? { scope: meta.scope, interests: meta.interests } : undefined,
     whatComesNext: rt === "RT-D"
-      ? "The Organizational Appraisal begins with a Decision Clarity Session and produces your P.A.T.H. Compass: the organizational roadmap that informs everything that follows, including the engagement that fits."
+      ? "The Organizational Appraisal begins with a Decision Clarity Session and produces your P.A.T.H. Roadmap: the organizational roadmap that informs everything that follows, including the engagement that fits."
       : "A workshop is a powerful starting point. Organizations that go deeper often find the work surfaces something more structural that a single workshop addresses symptomatically but not architecturally. The Organizational Appraisal is there when you're ready for that conversation, and it begins with a Decision Clarity Session.",
   };
 
