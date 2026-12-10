@@ -143,7 +143,7 @@ const OFFERS = [
     to: "/embody-shift",
     body: (
       <>
-        The invitation at Take Off. Retained advisory while your team designs and leads its own Epic <ShIFt />,
+        Retained advisory while your team designs and leads its own Epic <ShIFt />,
         reinforcing the habits that make it not just how you work, but the innovative identity you're creating.
       </>
     ),
@@ -410,8 +410,7 @@ export default function HomeNext() {
               <SmartLink to="/phase-zero" className={LINK}>
                 Phase Zero™
               </SmartLink>
-              , spanning Prepare and Align: the work before the work, while your next major decision is still taking
-              shape.
+              : the work before the work, while your next major decision is still taking shape.
             </p>
             <SmartLink to="/the-path" className={`self-start text-[15px] ${LINK}`}>
               <span>See the full P.A.T.H. →</span>
@@ -465,7 +464,7 @@ export default function HomeNext() {
               will name it with them, test it honestly, and co-architect the organization capable of carrying it.
             </p>
             <p className="text-[17px] font-semibold leading-relaxed">
-              5% of every fee goes to a charity of the client's choosing, in their name.
+              Plus, 5% of every fee goes to a charity of our client's choosing, in their name.
             </p>
             <SmartLink to="/about/impact" className={`self-start text-[15px] ${LINK}`}>
               See results and impact →

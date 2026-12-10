@@ -85,3 +85,17 @@ describe('what the visitor is told happens next', () => {
     expect(page).toContain('What decision or change is in front of you?');
   });
 });
+
+import { interestLabels } from '../../supabase/functions/_shared/inquiry-email';
+describe('what the receipt and the sales notice call each interest', () => {
+  it('uses the contact form labels, never the GHL option values', () => {
+    expect(interestLabels(['blue-door', 'Clarity Call', 'speaking'])).toEqual(['Organizational Appraisal', 'Decision Clarity Session', 'Speaking']);
+    expect(interestLabels([])).toBeUndefined();
+    const fn = readFileSync('supabase/functions/submit-ghl-lead/index.ts', 'utf8');
+    expect(fn).toMatch(/interests: interestLabels\(interests\)/);
+  });
+  it('points the receipt at the resources page', () => {
+    const tpl = readFileSync('supabase/functions/_shared/transactional-email-templates/contact-confirmation.tsx', 'utf8');
+    expect(tpl).toContain('href="https://onthepaintedporch.com/resources"');
+  });
+});

@@ -29,6 +29,26 @@ export function nextStepFor(interests: readonly string[] | undefined): string | 
   return undefined;
 }
 
+// What a person reads in the receipt and the sales notice: the contact form's own labels, never the GHL
+// option values (GHL still files the Appraisal as "Blue Door" and the session as "Clarity Call"; PPS Admin,
+// 2026-12-10: "The email details still say Blue Door and Clarity Call"). Raw contact-form values.
+export const INTEREST_LABELS: Record<string, string> = {
+  "assessments": "Assessments",
+  "self-paced": "Self-Paced Learning",
+  "leadership-lab": "Leadership Lab",
+  "Clarity Call": "Decision Clarity Session",
+  "blue-door": "Organizational Appraisal",
+  "workshops": "Team Workshops",
+  "strategic-partnership": "Strategic Partnership",
+  "organizational-advisory": "Organizational Advisory",
+  "1on1-advisory": "1:1 Coaching",
+  "speaking": "Speaking",
+  "general": "General Inquiry/Other",
+};
+export function interestLabels(interests: readonly string[] | undefined): string[] | undefined {
+  return interests?.length ? interests.map((i) => INTEREST_LABELS[i] ?? i) : undefined;
+}
+
 export function inquiryReceiptData(input: Record<string, any>) {
   return {
     firstName: input.firstName, lastName: input.lastName, email: input.email,
