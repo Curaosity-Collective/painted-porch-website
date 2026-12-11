@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Navigate, useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -9,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { useDocumentSeo } from "@/hooks/useDocumentSeo";
 
 
 const formSchema = z.object({
@@ -28,13 +30,16 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 const EasterEggForm = () => {
+  const location = useLocation();
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
-  useEffect(() => {
-    document.title = "You Found Something | Painted Porch Strategies";
-  }, []);
+  useDocumentSeo({
+    title: "You Found Something | Painted Porch Strategies",
+    description: "A page for readers who discovered something on The Porch.",
+    robots: "noindex, nofollow, noarchive, nosnippet",
+  });
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -124,6 +129,9 @@ const EasterEggForm = () => {
       setSubmitting(false);
     }
   };
+
+  // Navigation state deters direct discovery, but is not proof of reading or authorization.
+  if (location.state?.discoveredFromTerms !== true) return <Navigate to="/terms" replace />;
 
   return (
     <div className="min-h-screen bg-white">

@@ -118,7 +118,7 @@ describe("router reading (robots.txt known pages)", () => {
     for (const p of ["/phase-zero", "/the-path", "/envision-shift", "/architect-shift", "/embody-shift"]) {
       expect(pages).toContain(p);
     }
-    for (const p of ["/media", "/blog", "/blue-door", "/burnout-access", "/stoic-field-guide-access", "/sitemap"]) {
+    for (const p of ["/media", "/blog", "/blue-door", "/burnout-access", "/stoic-field-guide-access", "/sitemap", "/found-it"]) {
       expect(pages).not.toContain(p);
     }
   });

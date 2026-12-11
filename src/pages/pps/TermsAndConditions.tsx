@@ -93,7 +93,7 @@ function TermsTabBody() {
               Most of us open Terms &amp; Conditions, see how long they are, and back away from the rabbit hole. We get it. We've made this one worth the trip down.
             </p>
             <p className="text-body text-foreground leading-relaxed">
-              The name "Painted Porch" didn't come from marketing. It came from a place, a colonnade in ancient Athens where serious thinkers gathered to reason carefully about how to live and work. That discipline applies here too. This document is the actual agreement between us: what we owe each other, stated plainly.
+              The name "Painted Porch" didn't come from marketing. It came from a place, a colonnade in ancient Athens where serious thinkers gathered to reason carefully about how to live and work. That discipline applies here, too. This document is the actual agreement between us: what we owe each other, stated plainly.
             </p>
             <p className="text-body text-foreground font-semibold">Read it like you mean it.</p>
           </div>
@@ -105,10 +105,10 @@ function TermsTabBody() {
           <div className="bg-muted/30 rounded p-8 border-l-4 border-gold space-y-4">
             <h2 className="text-3xl md:text-4xl font-poppins font-bold text-navy">A Note on Communications</h2>
             <p className="text-body text-foreground leading-relaxed">
-              When you purchase any product from us, free or paid, we'll add you to our communications database as part of the relationship we're forming. That means you'll hear from us when there's information directly related to your purchase, and when we have a company-wide note we think you'd want to know about (including updates to this very document, see <Link to="/terms?tab=privacy" className="text-primary font-semibold underline">Privacy</Link>).
+              When you engage in any offer or partnership with us, free or paid, we'll add you to our communications database as part of the relationship we're forming. That means you'll hear from us when there's information directly related to your purchase, and when we have a company-wide note we think you'd want to know about (including updates to this very document, see <Link to="/terms?tab=privacy" className="text-primary font-semibold underline">Privacy</Link>).
             </p>
             <p className="text-body text-foreground leading-relaxed">
-              We keep our emails worth opening: insights from our newsletter, the email series you sign up for, and news about what you've purchased, never a flood of sales pitches. You can unsubscribe at any time, though please know that unsubscribing means you'll also stop receiving updates directly related to products you've purchased.
+              We aim to keep our emails worth opening: insights from our newsletter, the email series you sign up for, and news about what you've intentionally chosen to engage with on the porch, never a flood of sales pitches. You can unsubscribe at any time, though please know that unsubscribing means you'll also stop receiving updates directly related to products you've purchased.
             </p>
           </div>
         </div>
@@ -118,7 +118,7 @@ function TermsTabBody() {
         <div className="container max-w-4xl mx-auto px-0 space-y-10">
 
           <Block title="Partners to This Agreement">
-            <p className="text-body">This writing, formally called a contract, outlines the intended legal relationship between Painted Porch Strategies, LLC (the "COMPANY") and you (the "CLIENT"). Together, we're the intended parties (the "PARTIES") to this AGREEMENT, which governs your purchase of any free or paid content or product (the "PROGRAM") from the COMPANY.</p>
+            <p className="text-body">This writing, formally called a contract, outlines the intended legal relationship between Painted Porch Strategies, LLC (the "COMPANY") and you (the "CLIENT"). Together, we're the intended parties (the "PARTIES") to this AGREEMENT, which governs your purchase of any free or paid content or offer (the "PROGRAM") from the COMPANY.</p>
           </Block>
 
           <Block title="On Becoming Official">
@@ -130,7 +130,7 @@ function TermsTabBody() {
               <li className="text-body">Sign this agreement on this page or the reverse</li>
               <li className="text-body">Enroll electronically, verbally, or otherwise in the PROGRAM</li>
             </ul>
-            <p className="text-body">This acceptance binds any individual, associate, and/or assign to the terms of this AGREEMENT. A facsimile, electronic, or emailed copy is legally binding with either a written or electronic signature and carries the same effect as an original signed document.</p>
+            <p className="text-body">This acceptance binds any individual, associate, and/or other person or entity assigned to the terms of this AGREEMENT. A facsimile, electronic, or emailed copy is legally binding with either a written or electronic signature and carries the same effect as an original signed document.</p>
           </Block>
 
           <Block title="Reasonable Expectations: Our Services">
@@ -149,7 +149,7 @@ function TermsTabBody() {
               <li className="text-body">Interfere with the site's operation: no probing, no flooding, no funny business.</li>
               <li className="text-body">Use our AI-assisted tools (assessments, etc.) to generate content for resale or to train another model.</li>
             </ul>
-            <p className="text-body italic text-muted-foreground">Inconceivable that we'd have to say it, but here we are.</p>
+            <p className="text-body italic text-muted-foreground">Inconceivable! that we'd have to say it, but here we are.</p>
           </Block>
 
           <Block title="Accounts & Admin Access">
@@ -301,10 +301,10 @@ function TermsTabBody() {
             <p className="text-body text-foreground italic"><PolicyLink /></p>
           </div>
 
-          <div className="pt-6 border-t border-border">
+          <div className="pt-6 border-t border-border" data-nosnippet>
             <p className="text-body text-muted-foreground -sm leading-relaxed italic">
               You made it to the end. That puts you in rare company. There are five things hidden across these three policies for the truly curious: references, callbacks, a Stoic phrase or two, and at least one moment where the legal language gets a little… galactic. If you found one and know what it means, there's a form waiting at{" "}
-              <Link to="/found-it" className="text-primary font-semibold underline underline-offset-2 hover:text-primary/80 transition-colors">
+              <Link to="/found-it" state={{ discoveredFromTerms: true }} rel="nofollow" className="text-primary font-semibold underline underline-offset-2 hover:text-primary/80 transition-colors">
                 onthepaintedporch.com/found-it
               </Link>
               . Find one, tell us what it is, and we'll donate $25 to a charity of your choice. So long, and thanks for all the fish.

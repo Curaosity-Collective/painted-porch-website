@@ -18,6 +18,7 @@ Disallow: /change-ready-team-assessment
 Disallow: /elements-mini
 Disallow: /eq-change-leader
 Disallow: /eq-change-leader-mini
+Disallow: /found-it
 Disallow: /home-archive-v2
 Disallow: /kick-the-habit-watch
 Disallow: /leadership-labs/stractical-leader/enroll
