@@ -423,12 +423,18 @@
   .if-blend-light { background-image: var(--v3-if-blend-light); }
   /* Raspberry labels and copy need both IF letters distinct from the surrounding text. */
   :is(.text-raspberry, .text-raspberry-bright, .text-berry, .text-berry-on-dark) .if-blend-light {
-    background-image: linear-gradient(100deg, hsl(var(--v3-teal-deep)) 0%, hsl(var(--bluedoor)) 100%);
+    background-image: linear-gradient(100deg, hsl(var(--lime)) 20%, hsl(var(--strategic)) 70%);
   }
   :is(.text-raspberry, .text-raspberry-bright, .text-berry, .text-berry-on-dark) .if-blend {
     background-image: linear-gradient(100deg,
-      color-mix(in srgb, hsl(var(--primary)) 45%, white) 0%,
-      color-mix(in srgb, hsl(var(--bluedoor)) 36%, white) 100%);
+      color-mix(in srgb, hsl(var(--lime)) 65%, white) 20%,
+      color-mix(in srgb, hsl(var(--strategic)) 45%, white) 70%);
+  }
+  /* Avoid raspberry disappearing into the Align/raspberry surfaces; light cards keep their own blend. */
+  :is(.bg-align-ink, .bg-align-deep, .bg-raspberry, .bg-raspberry-bright, .bg-berry) .if-blend {
+    background-image: linear-gradient(100deg,
+      color-mix(in srgb, hsl(var(--lime)) 65%, white) 20%,
+      color-mix(in srgb, hsl(var(--strategic)) 45%, white) 70%);
   }
 }
 @media (forced-colors: active) {
