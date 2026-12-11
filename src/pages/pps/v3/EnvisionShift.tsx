@@ -248,7 +248,7 @@ export default function EnvisionShift() {
       </section>
 
       <section className="bg-linen">
-        <div className="story-content-space mx-auto max-w-7xl px-6 !pb-0">
+        <div className="story-content-space mx-auto max-w-7xl px-6">
           <Reveal>
             <Kicker>How It Works</Kicker>
             <h2 className={`mt-5 max-w-2xl ${V3_H2}`}>
