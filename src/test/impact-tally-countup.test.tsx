@@ -73,6 +73,12 @@ describe("The Running Tally figures", () => {
     await waitFor(() => expect(animated().textContent).toBe("5%"));
   });
 
+  it("keeps the plus on the years figure", async () => {
+    render(<StatCounter end={20} suffix="+" duration={80} />);
+    expect(final().textContent).toBe("20+");
+    await waitFor(() => expect(animated().textContent).toBe("20+"));
+  });
+
   it("keeps the thousands comma on the organizations count", async () => {
     render(<StatCounter end={1250} duration={80} />);
     await waitFor(() => expect(animated().textContent).toBe("1,250"));

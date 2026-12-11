@@ -19,8 +19,10 @@ import { CLIENT_TESTIMONIALS } from "./testimonials";
  * It became /about/impact at the relaunch (plan Phase 5); the Our Impact page
  * before it is archived at /about/impact-archive.
  *
- * Figures: $31,749 given (the Our Impact counter) and 5% of every fee. The organization
- * count is removed site-wide (PPS Admin, 2026-12-10).
+ * Figures: 20+ years in the work, $31,749 given (the Our Impact counter) and 5% of every
+ * fee. The organization count is removed site-wide (PPS Admin, 2026-12-10); the years
+ * figure stands in its place (PPS Admin, 2026-12-11: "just to keep it simpler and not
+ * require constant update").
  * Images (PPS-DEC-0023): both come from the live Our Impact page and move
  * with it. Styling and the IF in shIFt: PPS-DEC-0022.
  */
@@ -32,6 +34,12 @@ const DESCRIPTION =
 const LINK = "font-semibold text-heading underline decoration-heading/40 underline-offset-4 hover:decoration-heading";
 
 const STATS = [
+  {
+    end: 20,
+    prefix: "",
+    suffix: "+",
+    label: "Years working in organizational systems design and operational process excellence",
+  },
   { end: 31749, prefix: "$", suffix: "", label: "Given to client-chosen charities to date" },
   { end: 5, prefix: "", suffix: "%", label: "Of every engagement donated, in the client's name" },
 ];
@@ -64,7 +72,7 @@ export default function ResultsImpact() {
           <h2 id="impact-tally" className={`mt-5 ${V3_H2}`}>
             The Running Tally
           </h2>
-          <dl className="mt-10 grid gap-10 sm:grid-cols-2">
+          <dl className="mt-10 grid gap-10 sm:grid-cols-3">
             {STATS.map((s, i) => (
               <div key={s.label} className="flex flex-col-reverse gap-3 border-t-2 border-heading pt-6">
                 <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-foreground">{s.label}</dt>

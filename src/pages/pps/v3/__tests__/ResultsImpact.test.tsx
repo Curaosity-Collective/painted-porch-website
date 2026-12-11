@@ -48,12 +48,14 @@ describe("ResultsImpact (draft)", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Proof, Not Promises$/);
     const tally = screen.getByRole("region", { name: "The Running Tally" });
-    for (const figure of ["$31,749", "5%"]) {
+    for (const figure of ["20+", "$31,749", "5%"]) {
       expect(within(tally).getByText(figure)).toBeInTheDocument();
     }
-    // The organization count is removed site-wide (PPS Admin, 2026-12-10).
+    // The client count stays off the page: it would need updating constantly
+    // (PPS Admin, 2026-12-10, restated 2026-12-11). The years figure stands in its place.
     expect(within(tally).queryByText("28")).toBeNull();
     expect(within(tally).queryByText(/Organizations we've worked with/)).toBeNull();
+    expect(within(tally).getByText(/Years working in organizational systems design/)).toBeInTheDocument();
   });
 
   it("has no case studies and no placeholder text", () => {
