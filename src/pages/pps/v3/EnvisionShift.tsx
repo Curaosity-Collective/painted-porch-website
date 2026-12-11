@@ -1,10 +1,11 @@
-import { Check, MessageSquare } from "lucide-react";
+import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import envisionPoster from "@/assets/v3/envision-hero-poster.jpg";
 import paintedGazebo from "@/assets/v3/envision-painted-gazebo.jpg.asset.json";
 import paintedCompass from "@/assets/v3/envision-painted-compass.jpg.asset.json";
 import paintedSteps from "@/assets/v3/envision-painted-steps.jpg.asset.json";
+import { Button } from "@/components/ui/button";
 import { CTABand, EvidenceNote, Kicker, NumberedList, PageHero, Prose, V3_H2 } from "@/components/v3/Bits";
 import { GhostLayer, ParallaxImage, StickyMedia } from "@/components/v3/Motion";
 import { Reveal } from "@/components/v3/Reveal";
@@ -23,7 +24,8 @@ import { getSiteUrl } from "@/lib/site-url";
  * Changes from the draft:
  * - The closing call to action follows PPS-DEC-0078 item 14: the main button opens the contact
  *   form for an appraisal inquiry, and one text link offers the Decision Clarity Session to
- *   visitors still choosing their direction. Nothing else. The Investment box shows the price only;
+ *   visitors still choosing their direction. Nothing else. The Practicalities cards give each tier's
+ *   price and scope;
  *   the closing band is one line naming the interim 15-minute call (PPS-DEC-0078, interim
  *   amendment 2026-12-10). "Inquire" is interim until a no-call purchase path is built.
  * - The "After your Roadmap" note linking to /architect-shift returns when that
@@ -89,12 +91,25 @@ const steps = [
   },
 ];
 
-const expect = [
-  "Introductory: six interviews on a defined question (three executives, and three people from mid-level through the frontline)",
-  "Full: 8–12 cross-functional interviews for a fuller read of conditions, competing perspectives and interdependencies",
-  "An organizational 360 and strategic appraisal",
-  "Your P.A.T.H. Roadmap and recommended next step",
+/** The two appraisal tiers (PPS-DEC-0082), each in its own card: price and scope. */
+const appraisalTiers = [
+  {
+    name: EPIC_SHIFT_APPRAISAL.tiers.introductory.name,
+    price: EPIC_SHIFT_APPRAISAL.tiers.introductory.priceDisplay,
+    scope:
+      "Six interviews on a defined question: three executives, and three people from mid-level through the frontline",
+  },
+  {
+    name: EPIC_SHIFT_APPRAISAL.tiers.full.name,
+    price: EPIC_SHIFT_APPRAISAL.tiers.full.priceDisplay,
+    scope:
+      "8–12 cross-functional interviews for a fuller read of conditions, competing perspectives and interdependencies",
+  },
 ];
+
+/** What both tiers produce, stated once rather than repeated in each card. */
+const tierOutcome =
+  "Every tier includes an organizational 360 and strategic appraisal, and your P.A.T.H. Roadmap and recommended next step.";
 
 const included = [
   "Interview-led perspectives on opportunity and capability",
@@ -262,29 +277,18 @@ export default function EnvisionShift() {
         <div className="mx-auto max-w-7xl px-6 pt-14 pb-20 md:pb-28">
           <Reveal>
             <h3 className="font-display text-2xl font-semibold text-foreground">Practicalities</h3>
+            <p className="text-body mt-3 max-w-2xl text-foreground">{tierOutcome}</p>
           </Reveal>
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
-            <Reveal>
-              <div className="h-full border-l-4 border-prepare p-6 md:p-8">
-                <h3 className="font-display text-xl font-semibold text-foreground">Investment</h3>
-                <p className="mt-4 font-display text-3xl font-semibold text-foreground">
-                  {EPIC_SHIFT_APPRAISAL.tierPriceDisplay}
-                </p>
-              </div>
-            </Reveal>
-            <Reveal>
-              <div className="h-full border-l-4 border-prepare p-6 md:p-8">
-                <h3 className="font-display text-xl font-semibold text-foreground">What to expect</h3>
-                <ul className="mt-5 space-y-3">
-                  {expect.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-foreground">
-                      <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-prepare-deep" aria-hidden />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+            {appraisalTiers.map((tier) => (
+              <Reveal key={tier.name}>
+                <div className="h-full border-l-4 border-prepare p-6 md:p-8">
+                  <h3 className="font-display text-xl font-semibold text-foreground">{tier.name}</h3>
+                  <p className="mt-4 font-display text-3xl font-semibold text-foreground">{tier.price}</p>
+                  <p className="text-body-sm mt-4 text-foreground">{tier.scope}</p>
+                </div>
+              </Reveal>
+            ))}
             <Reveal>
               <div className="h-full border-l-4 border-prepare p-6 md:p-8">
                 <h3 className="font-display text-xl font-semibold text-foreground">What's included</h3>
@@ -299,6 +303,13 @@ export default function EnvisionShift() {
               </div>
             </Reveal>
           </div>
+          <Reveal>
+            <div className="mt-8">
+              <Button asChild size="lg" className="bg-prepare-deep hover:bg-prepare-deep/90">
+                <Link to={APPRAISAL_INQUIRY_HREF}>Begin with an Organizational Appraisal</Link>
+              </Button>
+            </div>
+          </Reveal>
           <div className="rounded mt-12 max-w-3xl border-l-4 border-raspberry p-7 md:p-8">
             <Kicker>See the Cost in Your Own Numbers</Kicker>
             <h3 className="mt-3 font-display text-2xl font-semibold leading-tight text-foreground">
