@@ -42,7 +42,7 @@ describe("Organizational Appraisal tier cards", () => {
   // PPS Admin, 2026-12-11: a CTA button under the cards, above "What Clarity Is Worth".
   it("puts a call to action under the tier cards, above the calculator", () => {
     const cards = page.indexOf("appraisalTiers.map");
-    const cta = page.indexOf("Begin with an Organizational Appraisal");
+    const cta = page.indexOf("Get clarity with an Organizational Appraisal");
     const calculator = page.indexOf("What Clarity Is Worth");
     expect(cards).toBeGreaterThan(-1);
     expect(cta).toBeGreaterThan(cards);

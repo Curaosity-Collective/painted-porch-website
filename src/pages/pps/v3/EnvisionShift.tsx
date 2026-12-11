@@ -304,9 +304,9 @@ export default function EnvisionShift() {
             </Reveal>
           </div>
           <Reveal>
-            <div className="mt-8">
+            <div className="mt-8 flex justify-center">
               <Button asChild size="lg" className="bg-prepare-deep hover:bg-prepare-deep/90">
-                <Link to={APPRAISAL_INQUIRY_HREF}>Begin with an Organizational Appraisal</Link>
+                <Link to={APPRAISAL_INQUIRY_HREF}>Get clarity with an Organizational Appraisal</Link>
               </Button>
             </div>
           </Reveal>
