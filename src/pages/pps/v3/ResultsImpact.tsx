@@ -136,8 +136,7 @@ export default function ResultsImpact() {
           <div className="lg:col-span-7">
             <Prose>
               <p>
-                When an organization works with us, 5% of that investment goes straight to a cause the client chooses,
-                donated in their name, not ours. Good work should compound beyond the room it happened in.
+                When you work with us, 5% of that investment goes straight to a cause you choose, donated in your name, not ours. Good work should compound beyond the room where it happened.
               </p>
               <p>
                 Painted Porch Strategies was created to model the Stoic principles of Reason, Logic, Purpose, and
