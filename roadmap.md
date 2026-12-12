@@ -1,3 +1,4 @@
+- [x] Refine IF gradients: rich on light raspberry-text contexts, bright on raspberry fills, diagonal cap-height sweep showing gold through purple. Other existing palette blends use the same full-letter geometry; checked 1280, 1206 and 360px including italics. Needs publishing.
 - [x] Create and inspect real-browser Gold → Lime → Teal → Purple IF samples in rich and brighter shades, including raspberry background, raspberry eyebrow and italics.
 - [x] Apply selected A rich PPS Gold → Lime → Teal → Purple IF blend in raspberry text and backgrounds; browser checks at 1280, 1206 and 390px confirm exact sample colors and unclipped italics. Other IF treatments unchanged; needs publishing.
 - [x] Create and inspect four illustrative IF color samples on the Architect raspberry background: gold/ivory, ice blue/aqua, peach/champagne and solid ivory. Presented in Files; website unchanged, replacement awaits PPS Admin selection.

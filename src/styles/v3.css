@@ -39,7 +39,7 @@
      Admin, 2026-11-25: "How the font shows now is what's approved").
      Lime appears twice, once mid-blend and once at the base (PPS Admin, 2026-11-24). */
   --v3-footer-if-blend: linear-gradient(
-    100deg,
+    160deg in oklch,
     color-mix(in srgb, hsl(var(--primary)) 45%, white) 0%,
     color-mix(in srgb, hsl(var(--lime)) 65%, white) 22%,
     color-mix(in srgb, hsl(var(--gold)) 85%, white) 44%,
@@ -392,10 +392,11 @@
   background-color: hsl(var(--v3-footer-background));
 }
 :root {
-  /* Sample A: keep its rich PPS shades and stops across the visible letter edges. */
-  --v3-if-blend-raspberry: linear-gradient(100deg in oklch, #E8A231 15%, #8DC63F 35%, #007697 55%, #523387 75%);
+  /* Sweep down both glyphs rather than assigning one main color to each letter. */
+  --v3-if-blend-raspberry: linear-gradient(160deg in oklch, #E8A231 15%, #8DC63F 35%, #007697 55%, #523387 75%);
+  --v3-if-blend-on-raspberry: linear-gradient(160deg in oklch, #FFC65A 15%, #B6E657 35%, #49C7D5 55%, #AE8CEB 75%);
   --v3-if-blend-light: linear-gradient(
-    100deg,
+    160deg in oklch,
     hsl(var(--v3-teal-deep, var(--primary))) 0%,
     hsl(77 99% 25%) 22%,
     hsl(36 90% 34%) 44%,
@@ -415,7 +416,9 @@
     padding-inline: 0.15em;
     margin-inline: -0.15em;
     background-image: var(--v3-footer-if-blend);
-    background-size: 100% 100%;
+    /* Color the capitals, not the unused ascent/descent space around them. */
+    background-size: 100% 0.75em;
+    background-position: center 45%;
     background-repeat: no-repeat;
     background-clip: text;
     -webkit-background-clip: text;
@@ -432,7 +435,7 @@
   }
   /* Avoid raspberry disappearing into the Align/raspberry surfaces; light cards keep their own blend. */
   :is(.bg-align-ink, .bg-align-deep, .bg-raspberry, .bg-raspberry-bright, .bg-berry) .if-blend {
-    background-image: var(--v3-if-blend-raspberry);
+    background-image: var(--v3-if-blend-on-raspberry);
   }
 }
 @media (forced-colors: active) {
