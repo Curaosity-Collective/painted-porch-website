@@ -107,7 +107,7 @@ export default function SiteHeader() {
     >
       <div
         data-pill={scrolled || menuOpen ? "active" : "rest"}
-        className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 md:pl-5 lg:h-[68px] lg:gap-4 lg:pl-6 lg:pr-3 xl:gap-6 ${scrolled || menuOpen ? "nav-pill-active" : "nav-pill-rest"}`}
+        className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded-[12px] pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 md:pl-5 lg:h-[68px] lg:gap-4 lg:pl-6 lg:pr-3 xl:gap-6 ${scrolled || menuOpen ? "nav-pill-active" : "nav-pill-rest"}`}
       >
         <Link to="/" aria-label="Painted Porch Strategies home" className="shrink-0 rounded-full" onClick={closeMenu}>
           <img src={ppsLogo} alt="Painted Porch Strategies" width={640} height={276} className="h-9 w-auto lg:h-10" />

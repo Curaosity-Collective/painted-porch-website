@@ -139,7 +139,7 @@ describe("SiteHeader", () => {
     renderAt(<SiteHeader />);
     const pill = screen.getByTestId("site-header").querySelector("[data-pill]")!;
     expect(pill).toHaveAttribute("data-pill", "rest");
-    expect(pill).toHaveClass("rounded", "nav-pill-rest");
+    expect(pill).toHaveClass("rounded-[12px]", "nav-pill-rest");
     expect(pill).not.toHaveClass("rounded-full");
     Object.defineProperty(window, "scrollY", { value: 200, configurable: true });
     fireEvent.scroll(window);
@@ -256,7 +256,7 @@ describe("buttons and form fields have 4px corners", () => {
     const buttons = screen.getAllByRole("button").filter((b) => flat(b.textContent ?? "") === "FindYourNextShIFt");
     expect(buttons).toHaveLength(1);
     expect(cornerClasses(buttons[0])).toEqual(["rounded"]);
-    expect(cornerClasses(screen.getByTestId("site-header").querySelector("[data-pill]")!)).toEqual(["rounded"]);
+    expect(cornerClasses(screen.getByTestId("site-header").querySelector("[data-pill]")!)).toEqual(["rounded-[12px]"]);
   });
 
   it("the footer's Contact Us, email field and Subscribe", () => {
