@@ -210,6 +210,9 @@ export default function HomeNext() {
           alt="A modern portico with tall columns painted blue, purple, teal, gold and lime, opening onto a bright coastline and city at sunrise"
           width={1920}
           height={1280}
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-[78%_50%] md:object-[50%_44%]"
         />
         {/* The photo runs at full daylight. Only the text side carries a shade, so the bright columns on the
