@@ -392,6 +392,8 @@
   background-color: hsl(var(--v3-footer-background));
 }
 :root {
+  /* Sample A: keep its rich PPS shades and stops across the visible letter edges. */
+  --v3-if-blend-raspberry: linear-gradient(100deg in oklch, #E8A231 15%, #8DC63F 35%, #007697 55%, #523387 75%);
   --v3-if-blend-light: linear-gradient(
     100deg,
     hsl(var(--v3-teal-deep, var(--primary))) 0%,
@@ -423,16 +425,14 @@
   .if-blend-light { background-image: var(--v3-if-blend-light); }
   /* Raspberry labels and copy need both IF letters distinct from the surrounding text. */
   :is(.text-raspberry, .text-raspberry-bright, .text-berry, .text-berry-on-dark) .if-blend-light {
-    background-image: linear-gradient(100deg, hsl(var(--lime)) 0%, hsl(var(--lime)) 38%, hsl(var(--strategic)) 62%, hsl(var(--strategic)) 100%);
+    background-image: var(--v3-if-blend-raspberry);
   }
   :is(.text-raspberry, .text-raspberry-bright, .text-berry, .text-berry-on-dark) .if-blend {
-    /* Vivid lime into saturated violet (not white-mixed, which read as grey), spread across both letters. */
-    background-image: linear-gradient(100deg, hsl(80 90% 58%) 0%, hsl(80 90% 58%) 38%, hsl(272 100% 74%) 62%, hsl(272 100% 74%) 100%);
+    background-image: var(--v3-if-blend-raspberry);
   }
   /* Avoid raspberry disappearing into the Align/raspberry surfaces; light cards keep their own blend. */
   :is(.bg-align-ink, .bg-align-deep, .bg-raspberry, .bg-raspberry-bright, .bg-berry) .if-blend {
-    /* Vivid lime into saturated violet (not white-mixed, which read as grey), spread across both letters. */
-    background-image: linear-gradient(100deg, hsl(80 90% 58%) 0%, hsl(80 90% 58%) 38%, hsl(272 100% 74%) 62%, hsl(272 100% 74%) 100%);
+    background-image: var(--v3-if-blend-raspberry);
   }
 }
 @media (forced-colors: active) {
