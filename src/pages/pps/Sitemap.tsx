@@ -25,6 +25,7 @@ export interface SitemapNode {
   path?: string;
   children?: SitemapNode[];
   note?: string;
+  staffOnly?: boolean;
 }
 
 /** Flat list of every path in the sitemap tree (deduped). */
@@ -266,7 +267,7 @@ export const sitemapData: SitemapNode[] = [
     children: [
       { label: "Sitemap (this page)", path: "/sitemap" },
       { label: "Brand Library", path: "/brand-library", note: "Internal asset library: logos, colors, type, imagery, voice and terminology rules" },
-      { label: "Found It (Easter Egg)", path: "/found-it", note: "Hidden form linked secretly inside Terms & Conditions" },
+      { label: "Found It (Easter Egg)", path: "/found-it", staffOnly: true, note: "Hidden form linked secretly inside Terms & Conditions" },
     ],
   },
 ];
@@ -298,11 +299,13 @@ function SitemapBranch({
 
   // Hide drafts AND non-public categories from the public.
   if ((isDraft || isNonPublic) && !isStaff) return null;
+  if (node.staffOnly && !isStaff) return null;
 
   // Filter children too.
   const visibleChildren = node.children?.filter((child) => {
     if (!child.path) return true;
     if (isStaff) return true;
+    if (child.staffOnly) return false;
     if (resolvePageStatus(child.path, statusMap) === "draft") return false;
     if (resolveCategory(child.path, statusMap) !== "public") return false;
     return true;

@@ -443,11 +443,12 @@
   },
   "/found-it": {
     "title": "You Found Something | Painted Porch Strategies",
-    "description": "Most of us never make it this far. Tell us what you found and where, and we'll donate $25 to a charity of your choice.",
+    "description": "A page for readers who discovered something on The Porch.",
     "ogTitle": "You Found Something | Painted Porch Strategies",
-    "ogDescription": "Most of us never make it this far. Tell us what you found and where, and we'll donate $25 to a charity of your choice.",
+    "ogDescription": "A page for readers who discovered something on The Porch.",
     "source": "src/pages/pps/EasterEggForm.tsx",
-    "pageOwnsSeo": false
+    "pageOwnsSeo": true,
+    "robots": "noindex, nofollow, noarchive, nosnippet"
   },
   "/unsubscribe": {
     "title": "Email Preferences | Painted Porch Strategies",

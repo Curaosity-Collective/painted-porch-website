@@ -329,7 +329,7 @@ export default function ArchitectShift() {
           </p>
           <div className="rounded mt-12 grid gap-px overflow-hidden border border-teal-foreground/15 bg-teal-foreground/15 md:grid-cols-2">
             <div className="bg-align-ink p-6 md:p-8">
-              <p className="label-kicker text-teal-foreground/75">Implementation work</p>
+              <h3 className="font-display text-xl font-bold leading-snug text-teal-foreground md:text-2xl">Implementation work</h3>
               <ul className="mt-5 space-y-4">
                 {differenceRows.map((row) => (
                   <li key={row.traditional} className="text-sm leading-relaxed text-teal-foreground/85">
@@ -340,9 +340,9 @@ export default function ArchitectShift() {
             </div>
             {/* White, not the pink Align fill (PPS Admin, 2026-11-06). */}
             <div className="bg-white p-6 md:p-8">
-              <p className="label-kicker text-raspberry">
+              <h3 className="font-display text-xl font-bold leading-snug text-raspberry md:text-2xl">
                 Architect <ShIFt /> with Painted Porch
-              </p>
+              </h3>
               <ul className="mt-5 space-y-4">
                 {differenceRows.map((row) => (
                   <li key={row.sprint} className="text-sm font-medium leading-relaxed text-foreground">

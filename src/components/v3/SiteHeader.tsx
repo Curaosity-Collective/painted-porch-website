@@ -20,21 +20,23 @@ import { HEADER_MENU, type NavGroup } from "./siteNav";
  * the "Find Your Next ShIFt" button, which opens the directional guide (PPS-DEC-0026). Draft pages are
  * hidden from the public.
  *
- * Style (PPS Admin, 2026-11-07): the floating pill designed in pps-simplified. It floats over the page,
+ * Style (PPS Admin, 2026-11-07): the floating bar designed in pps-simplified. It floats over the page,
  * translucent at the top and firmer with a shadow once the page scrolls; menus open as floating cards;
- * the guide button is a gold pill. What the menu holds and how it works are unchanged: the same items,
+ * the guide button is gold. What the menu holds and how it works are unchanged: the same items,
  * arrow buttons that open each menu (so keyboard and touch users can reach them), and on phones the
  * same sections that expand when tapped, now in a floating card.
  *
  * Kept from the website rather than pps-simplified: labels in normal case, since uppercase turns the
- * ShIFt wordmark into SHIFT; and a more opaque pill at rest than pps-simplified's 55% (88%). The top-level labels are dark, with a plain
+ * ShIFt wordmark into SHIFT; and a translucent bar at rest (82%), firmer on scroll (92%). The top-level labels are dark, with a plain
  * bold IF and an underline for the current section, so they stay readable on the see-through pill over any hero
  * (PPS Admin, 2026-11-07; PPS-DEC-0022 exception). Heroes that run under the pill use
  * `.v3-under-header` (src/styles/v3.css).
+ *
+ * Shape (PPS Admin, 2026-12-12): the bar uses 8px corners; its guide button, dropdown cards
+ * and phone menu keep the site's 4px corners (plain `rounded`). Round icon buttons stay round.
  */
 
-// Between 1024 and 1279 px the menu runs a little tighter, so "The P.A.T.H. to ShIFt" fits beside the
-// Find Your Next ShIFt button without wrapping it.
+// Full navigation starts at 1280px; tablets keep the logo, search and hamburger bar.
 const TOP_LINK =
   "whitespace-nowrap rounded-full text-[14px] font-semibold xl:text-[15px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
@@ -57,7 +59,7 @@ function QuizButton({ onClick, className = "" }: { onClick: () => void; classNam
     <button
       type="button"
       onClick={onClick}
-      className={`cta-label inline-flex min-h-[44px] items-center justify-center rounded-full bg-gold px-5 text-[15px] font-bold lg:px-4 xl:px-5 text-[#1E2B30] transition-colors hover:bg-gold/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${className}`}
+      className={`cta-label inline-flex min-h-[44px] items-center justify-center rounded bg-gold px-5 text-[15px] font-bold lg:px-4 xl:px-5 text-[#1E2B30] transition-colors hover:bg-gold/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${className}`}
     >
       <span className="whitespace-nowrap">
         Find Your Next <ShIFt onFill />
@@ -99,18 +101,18 @@ export default function SiteHeader() {
   return (
     <header
       data-testid="site-header"
-      className="pps-v3 site-header sticky top-0 z-50 h-[var(--site-header-h)] px-3 pt-2 md:px-4 lg:pt-3"
+      className="pps-v3 site-header sticky top-0 z-50 h-[var(--site-header-h)] px-3 pt-2 md:px-4 xl:pt-3"
     >
       <div
         data-pill={scrolled || menuOpen ? "active" : "rest"}
-        className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded-full pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 md:pl-5 lg:h-[68px] lg:gap-4 lg:pl-6 lg:pr-3 xl:gap-6 ${scrolled || menuOpen ? "nav-pill-active" : "nav-pill-rest"}`}
+        className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded-[8px] pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 md:pl-5 xl:h-[68px] xl:pl-6 xl:pr-3 xl:gap-6 ${scrolled || menuOpen ? "nav-pill-active" : "nav-pill-rest"}`}
       >
         <Link to="/" aria-label="Painted Porch Strategies home" className="shrink-0 rounded-full" onClick={closeMenu}>
-          <img src={ppsLogo} alt="Painted Porch Strategies" width={640} height={276} className="h-9 w-auto lg:h-10" />
+          <img src={ppsLogo} alt="Painted Porch Strategies" width={640} height={276} className="h-9 w-auto xl:h-10" />
         </Link>
 
         {/* Desktop */}
-        <nav aria-label="Main" className="hidden items-center gap-3.5 lg:flex xl:gap-6">
+        <nav aria-label="Main" className="hidden items-center gap-6 xl:flex">
           {menu.map((group) => {
             const active = isActive(pathname, group.href) || group.children.some((c) => isActive(pathname, c.href));
             return (
@@ -137,7 +139,7 @@ export default function SiteHeader() {
                 <DropdownMenuContent
                   align="start"
                   sideOffset={18}
-                  className="pps-v3 w-64 rounded-xl border-border bg-background/95 p-2 shadow-lg backdrop-blur"
+                  className="pps-v3 w-64 rounded border-border bg-background/95 p-2 shadow-lg backdrop-blur"
                 >
                   {group.children.map((child) => (
                     <DropdownMenuItem key={`${group.href}-${child.href}`} asChild>
@@ -161,13 +163,13 @@ export default function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <SiteSearch />
           <QuizButton onClick={openQuiz} />
         </div>
 
         {/* Mobile and tablet */}
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
           <SiteSearch />
           <button
             type="button"
@@ -186,7 +188,7 @@ export default function SiteHeader() {
         <nav
           id="site-mobile-menu"
           aria-label="Main"
-          className="absolute inset-x-3 top-full mt-1 max-h-[calc(100svh-var(--site-header-h)-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-background/95 px-5 pb-5 pt-2 shadow-lg backdrop-blur md:inset-x-4 lg:hidden"
+          className="absolute inset-x-3 top-full mt-1 max-h-[calc(100svh-var(--site-header-h)-1.5rem)] overflow-y-auto overscroll-contain rounded border border-border bg-background/95 px-5 pb-5 pt-2 shadow-lg backdrop-blur md:inset-x-4 xl:hidden"
         >
           <ul>
             {menu.map((group) => {
