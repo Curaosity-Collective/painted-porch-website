@@ -20,9 +20,9 @@ import { HEADER_MENU, type NavGroup } from "./siteNav";
  * the "Find Your Next ShIFt" button, which opens the directional guide (PPS-DEC-0026). Draft pages are
  * hidden from the public.
  *
- * Style (PPS Admin, 2026-11-07): the floating pill designed in pps-simplified. It floats over the page,
+ * Style (PPS Admin, 2026-11-07): the floating bar designed in pps-simplified. It floats over the page,
  * translucent at the top and firmer with a shadow once the page scrolls; menus open as floating cards;
- * the guide button is a gold pill. What the menu holds and how it works are unchanged: the same items,
+ * the guide button is gold. What the menu holds and how it works are unchanged: the same items,
  * arrow buttons that open each menu (so keyboard and touch users can reach them), and on phones the
  * same sections that expand when tapped, now in a floating card.
  *
@@ -31,6 +31,10 @@ import { HEADER_MENU, type NavGroup } from "./siteNav";
  * bold IF and an underline for the current section, so they stay readable on the see-through pill over any hero
  * (PPS Admin, 2026-11-07; PPS-DEC-0022 exception). Heroes that run under the pill use
  * `.v3-under-header` (src/styles/v3.css).
+ *
+ * Shape (PPS Admin, 2026-11-12): the bar, its guide button, the dropdown cards and the phone menu all
+ * take the site's 4px corners (plain `rounded`), so the header matches the rest of the site instead of
+ * being the one pill exception recorded in PPS-DEC-0028. Round icon buttons stay round.
  */
 
 // Between 1024 and 1279 px the menu runs a little tighter, so "The P.A.T.H. to ShIFt" fits beside the
@@ -57,7 +61,7 @@ function QuizButton({ onClick, className = "" }: { onClick: () => void; classNam
     <button
       type="button"
       onClick={onClick}
-      className={`cta-label inline-flex min-h-[44px] items-center justify-center rounded-full bg-gold px-5 text-[15px] font-bold lg:px-4 xl:px-5 text-[#1E2B30] transition-colors hover:bg-gold/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${className}`}
+      className={`cta-label inline-flex min-h-[44px] items-center justify-center rounded bg-gold px-5 text-[15px] font-bold lg:px-4 xl:px-5 text-[#1E2B30] transition-colors hover:bg-gold/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${className}`}
     >
       <span className="whitespace-nowrap">
         Find Your Next <ShIFt onFill />
@@ -103,7 +107,7 @@ export default function SiteHeader() {
     >
       <div
         data-pill={scrolled || menuOpen ? "active" : "rest"}
-        className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded-full pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 md:pl-5 lg:h-[68px] lg:gap-4 lg:pl-6 lg:pr-3 xl:gap-6 ${scrolled || menuOpen ? "nav-pill-active" : "nav-pill-rest"}`}
+        className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 md:pl-5 lg:h-[68px] lg:gap-4 lg:pl-6 lg:pr-3 xl:gap-6 ${scrolled || menuOpen ? "nav-pill-active" : "nav-pill-rest"}`}
       >
         <Link to="/" aria-label="Painted Porch Strategies home" className="shrink-0 rounded-full" onClick={closeMenu}>
           <img src={ppsLogo} alt="Painted Porch Strategies" width={640} height={276} className="h-9 w-auto lg:h-10" />
@@ -137,7 +141,7 @@ export default function SiteHeader() {
                 <DropdownMenuContent
                   align="start"
                   sideOffset={18}
-                  className="pps-v3 w-64 rounded-xl border-border bg-background/95 p-2 shadow-lg backdrop-blur"
+                  className="pps-v3 w-64 rounded border-border bg-background/95 p-2 shadow-lg backdrop-blur"
                 >
                   {group.children.map((child) => (
                     <DropdownMenuItem key={`${group.href}-${child.href}`} asChild>
@@ -186,7 +190,7 @@ export default function SiteHeader() {
         <nav
           id="site-mobile-menu"
           aria-label="Main"
-          className="absolute inset-x-3 top-full mt-1 max-h-[calc(100svh-var(--site-header-h)-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-background/95 px-5 pb-5 pt-2 shadow-lg backdrop-blur md:inset-x-4 lg:hidden"
+          className="absolute inset-x-3 top-full mt-1 max-h-[calc(100svh-var(--site-header-h)-1.5rem)] overflow-y-auto overscroll-contain rounded border border-border bg-background/95 px-5 pb-5 pt-2 shadow-lg backdrop-blur md:inset-x-4 lg:hidden"
         >
           <ul>
             {menu.map((group) => {

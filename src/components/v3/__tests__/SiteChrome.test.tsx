@@ -135,11 +135,12 @@ describe("SiteHeader", () => {
     expect(document.body.style.pointerEvents).not.toBe("none");
   });
 
-  it("floats as a pill that firms up once the page scrolls (pps-simplified style, PPS Admin 2026-11-07)", () => {
+  it("floats as a 4px-cornered bar that firms up once the page scrolls (pps-simplified style, PPS Admin 2026-11-07; shape 2026-11-12)", () => {
     renderAt(<SiteHeader />);
     const pill = screen.getByTestId("site-header").querySelector("[data-pill]")!;
     expect(pill).toHaveAttribute("data-pill", "rest");
-    expect(pill).toHaveClass("rounded-full", "nav-pill-rest");
+    expect(pill).toHaveClass("rounded", "nav-pill-rest");
+    expect(pill).not.toHaveClass("rounded-full");
     Object.defineProperty(window, "scrollY", { value: 200, configurable: true });
     fireEvent.scroll(window);
     expect(pill).toHaveAttribute("data-pill", "active");
@@ -248,12 +249,14 @@ const cornerClasses = (el: HTMLElement) =>
   el.className.split(/\s+/).filter((t) => /^(?:[a-z0-9]+:)*rounded(?:-|$)/.test(t));
 
 describe("buttons and form fields have 4px corners", () => {
-  it("except the header's Find Your Next ShIFt, which matches the pill-shaped bar it sits in", () => {
-    // PPS Admin, 2026-11-07, on the header: "That one can match the shape of the header".
+  it("including the header's Find Your Next ShIFt and the bar it sits in (PPS Admin, 2026-11-12)", () => {
+    // The header was the one pill exception (PPS Admin, 2026-11-07: "I still like like the pill bar
+    // best"); on 2026-11-12 it moved to the site's 4px corners to match the rest of the site.
     renderAt(<SiteHeader />);
     const buttons = screen.getAllByRole("button").filter((b) => flat(b.textContent ?? "") === "FindYourNextShIFt");
     expect(buttons).toHaveLength(1);
-    expect(buttons[0]).toHaveClass("rounded-full");
+    expect(cornerClasses(buttons[0])).toEqual(["rounded"]);
+    expect(cornerClasses(screen.getByTestId("site-header").querySelector("[data-pill]")!)).toEqual(["rounded"]);
   });
 
   it("the footer's Contact Us, email field and Subscribe", () => {
