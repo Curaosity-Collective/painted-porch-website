@@ -46,7 +46,7 @@ function tree(entry: string) {
       <PathFinderQuizProvider>
         <div>page body</div>
       </PathFinderQuizProvider>
-    </MemoryRouter>,
+    </MemoryRouter>
   );
 }
 
