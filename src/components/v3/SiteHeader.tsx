@@ -32,9 +32,8 @@ import { HEADER_MENU, type NavGroup } from "./siteNav";
  * (PPS Admin, 2026-11-07; PPS-DEC-0022 exception). Heroes that run under the pill use
  * `.v3-under-header` (src/styles/v3.css).
  *
- * Shape (PPS Admin, 2026-11-12): the bar, its guide button, the dropdown cards and the phone menu all
- * take the site's 4px corners (plain `rounded`), so the header matches the rest of the site instead of
- * being the one pill exception recorded in PPS-DEC-0028. Round icon buttons stay round.
+ * Shape (PPS Admin, 2026-12-12): the bar uses 8px corners; its guide button, dropdown cards
+ * and phone menu keep the site's 4px corners (plain `rounded`). Round icon buttons stay round.
  */
 
 // Between 1024 and 1279 px the menu runs a little tighter, so "The P.A.T.H. to ShIFt" fits beside the
@@ -107,7 +106,7 @@ export default function SiteHeader() {
     >
       <div
         data-pill={scrolled || menuOpen ? "active" : "rest"}
-        className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded-[12px] pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 md:pl-5 lg:h-[68px] lg:gap-4 lg:pl-6 lg:pr-3 xl:gap-6 ${scrolled || menuOpen ? "nav-pill-active" : "nav-pill-rest"}`}
+        className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded-[8px] pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 md:pl-5 lg:h-[68px] lg:gap-4 lg:pl-6 lg:pr-3 xl:gap-6 ${scrolled || menuOpen ? "nav-pill-active" : "nav-pill-rest"}`}
       >
         <Link to="/" aria-label="Painted Porch Strategies home" className="shrink-0 rounded-full" onClick={closeMenu}>
           <img src={ppsLogo} alt="Painted Porch Strategies" width={640} height={276} className="h-9 w-auto lg:h-10" />
